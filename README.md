@@ -284,6 +284,8 @@ Rapidgator may appear as supported for TorBox, but it is frequently marked offli
 
 > **Warning:** Deepbrid users report downloads capped to a single connection that cannot resume, and some hosts listed as supported, such as Rapidgator, may not work. See [issue #43](https://github.com/fynks/debrid-services-comparison/issues/43) for details.
 
+> **Warning:** Torrin users reported file-hoster links failing; the provider reports a fix and most hosts worked on retest. See [issue #45](https://github.com/fynks/debrid-services-comparison/issues/45) for details.
+
 
 ### Complete Host List
 
