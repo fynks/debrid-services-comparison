@@ -820,7 +820,8 @@ For a more accurate assessment, follow these steps:
 | :--- | :---------- |
 | **[Debrid Media Manager](https://debridmediamanager.com/)** | Web UI to browse, manage, and stream your debrid torrent library with Trakt integration |
 | **[CineSync](https://github.com/sureshfizzy/CineSync)** | Automated media organization and symlink manager for Plex/Jellyfin/Emby with Bazarr support |
-| **[Zurg](https://github.com/debridmediamanager/zurg-public)** | Self-hosted Real-Debrid WebDAV server; can be paired with Rclone for media libraries |
+| **[zurg](https://zurg.debridmediamanager.com/)** | Every debrid account and Usenet in one folder that Plex, Jellyfin, Emby and Infuse read like a normal drive; mount it with Rclone. The [public release](https://github.com/debridmediamanager/zurg-public) is Real-Debrid only; nightlies with every supported debrid service and Usenet are for sponsors |
+| **[rex](https://rex.debridmediamanager.com/)** | Media server that owns no files: any source (zurg, Stremio add-ons or your own app) in every Plex app, with nothing to download or scan; free for personal use |
 | **[Rclone](https://rclone.org/)** | Mounts Zurg/debrid WebDAV storage as a local drive; use VFS cache for optimal Plex performance |
 | **[Riven](https://github.com/rivenmedia/riven)** | Automated media manager; symlinks debrid content into organized Plex/Jellyfin libraries - replaces Sonarr/Radarr workflow |
 | **[CLI-Debrid](https://github.com/godver3/cli_debrid)** | Lightweight CLI-based debrid downloader and media manager; alternative to Riven |
