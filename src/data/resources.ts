@@ -71,11 +71,18 @@ export const RESOURCE_GROUPS: ResourceGroup[] = [
         tags: ['Automation', 'Plex', 'Jellyfin'],
       },
       {
-        name: 'Zurg',
-        url: 'https://github.com/debridmediamanager/zurg-public',
+        name: 'zurg',
+        url: 'https://zurg.debridmediamanager.com/',
         description:
-          'WebDAV server that mounts Real-Debrid as a network drive for media servers',
-        tags: ['WebDAV', 'Mount'],
+          'Every debrid account and Usenet in one folder for Plex, Jellyfin, Emby and Infuse; public release is Real-Debrid only, the rest is for sponsors',
+        tags: ['WebDAV', 'Mount', 'Usenet'],
+      },
+      {
+        name: 'rex',
+        url: 'https://rex.debridmediamanager.com/',
+        description:
+          'Media server that owns no files: zurg, Stremio add-ons or your own app in every Plex app',
+        tags: ['Plex', 'Media Server'],
       },
       {
         name: 'CLI-Debrid',
