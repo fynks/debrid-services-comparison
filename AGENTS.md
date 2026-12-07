@@ -10,7 +10,7 @@ Static, backend-free Vite site comparing debrid services. `index.html` is the sh
 - `bun run verify`: typecheck + tests + build; run before any PR
 - `bun run build` / `bun run preview`: production build and preview
 
-Bun is the package manager. Use `bun run <script>` for anything in `package.json`. Toolchain versions are pinned in `.bun-version` (1.4.4) and `.nvmrc` / `.node-version` (26).
+Bun is the package manager. Use `bun run <script>` for anything in `package.json`. Toolchain versions are pinned in `.bun-version` and `.nvmrc` / `.node-version`.
 
 ## Where things live
 
