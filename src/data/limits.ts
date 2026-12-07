@@ -1,10 +1,19 @@
-import type { ServiceLimitRow } from '@/types/data';
+// Per-service limits and restrictions. "Not stated" means the provider does
+// not publish a figure on a page we could verify, not that no limit exists.
+// See the source links in README.md and CONTRIBUTING.md before changing values.
 
-/**
- * Per-service limits and restrictions. "Not stated" means the provider does
- * not publish a figure on a page we could verify, not that no limit exists.
- * See the source links in README.md and CONTRIBUTING.md before changing values.
- */
+import type { ServiceId } from './services.ts';
+
+export interface ServiceLimitRow {
+  service: ServiceId;
+  slots: string;
+  maxSize: string;
+  caps: string;
+  ipPolicy: string;
+  freeTier: string;
+  apiLimits: string;
+}
+
 export const SERVICE_LIMITS: ServiceLimitRow[] = [
   {
     service: 'AllDebrid',

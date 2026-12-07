@@ -7,13 +7,13 @@ import {
   extractHostnameFromURL,
   normalizeHostname,
   levenshteinDistance,
-} from '../src/lib/fuzzy.js';
+} from '../src/search.ts';
 import { PRICING_ROWS, PRICING_SERVICES, REFERRAL_LINKS } from '../src/data/pricing';
 import { POLICY_ROWS, STATUS_LINKS, USENET_SUPPORT } from '../src/data/policies';
 import { SERVICES, SERVICE_ORDER } from '../src/data/services';
 import { SERVICE_LIMITS } from '../src/data/limits';
 import { RESOURCE_GROUPS } from '../src/data/resources';
-import type { OptimizedHostsData } from '../src/types/data';
+import type { OptimizedHostsData } from '../src/types';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const read = (path: string) => readFileSync(resolve(ROOT, path), 'utf8');
@@ -95,7 +95,7 @@ describe('External links', () => {
   it('uses real URLs for referrals, policies and resources', () => {
     for (const link of REFERRAL_LINKS) expect(link.url).toMatch(/^http/);
     for (const row of POLICY_ROWS) {
-      if (row.terms) expect(row.terms).toMatch(/^http/);
+      if (row.terms.kind === 'link') expect(row.terms.href).toMatch(/^http/);
     }
     for (const group of RESOURCE_GROUPS) {
       expect(group.items.length).toBeGreaterThan(0);

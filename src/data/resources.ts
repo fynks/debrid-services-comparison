@@ -1,11 +1,28 @@
-import type { ResourceGroup } from '@/types/data';
+// Grouped resource / tool / community links.
 
+import type { IconName } from '../types.ts';
+
+export interface ResourceEntry {
+  name: string;
+  url: string;
+  description: string;
+  tags: string[];
+  /** Optional sub-links for resources that have multiple destinations. */
+  extraLinks?: Array<{ label: string; url: string }>;
+}
+
+export interface ResourceGroup {
+  id: string;
+  title: string;
+  icon: IconName;
+  items: ResourceEntry[];
+}
 
 export const RESOURCE_GROUPS: ResourceGroup[] = [
   {
     id: 'media-centers',
     title: 'Media Centers & Streaming Apps',
-    icon: 'Tv',
+    icon: 'tv',
     items: [
       {
         name: 'Stremio',
@@ -47,7 +64,7 @@ export const RESOURCE_GROUPS: ResourceGroup[] = [
   {
     id: 'media-management',
     title: 'Media Management & Automation',
-    icon: 'Database',
+    icon: 'database',
     items: [
       {
         name: 'Debrid Media Manager',
@@ -103,7 +120,7 @@ export const RESOURCE_GROUPS: ResourceGroup[] = [
   {
     id: 'streaming-addons',
     title: 'Streaming Add-ons',
-    icon: 'Play',
+    icon: 'play',
     items: [
       {
         name: 'Comet',
@@ -152,7 +169,7 @@ export const RESOURCE_GROUPS: ResourceGroup[] = [
   {
     id: 'download-managers',
     title: 'Download Managers',
-    icon: 'Download',
+    icon: 'download',
     items: [
       {
         name: 'RDT Client',
@@ -194,7 +211,7 @@ export const RESOURCE_GROUPS: ResourceGroup[] = [
   {
     id: 'browser-extensions',
     title: 'Browser Extensions',
-    icon: 'Globe',
+    icon: 'globe',
     items: [
       {
         name: 'Magnetar',
@@ -256,7 +273,7 @@ export const RESOURCE_GROUPS: ResourceGroup[] = [
   {
     id: 'mobile-applications',
     title: 'Mobile & Desktop Apps',
-    icon: 'Smartphone',
+    icon: 'smartphone',
     items: [
       {
         name: 'Syncler',
@@ -311,7 +328,7 @@ export const RESOURCE_GROUPS: ResourceGroup[] = [
   {
     id: 'proxy-infrastructure',
     title: 'Proxy & Infrastructure',
-    icon: 'Network',
+    icon: 'network',
     items: [
       {
         name: 'MediaFlow Proxy',
@@ -339,7 +356,7 @@ export const RESOURCE_GROUPS: ResourceGroup[] = [
   {
     id: 'reddit-communities',
     title: 'Reddit Communities',
-    icon: 'Users',
+    icon: 'users',
     items: [
       {
         name: 'r/Piracy',
@@ -436,7 +453,7 @@ export const RESOURCE_GROUPS: ResourceGroup[] = [
   {
     id: 'guides',
     title: 'Guides',
-    icon: 'FileText',
+    icon: 'file-text',
     items: [
       {
         name: 'Viren070 Guides',
@@ -455,7 +472,7 @@ export const RESOURCE_GROUPS: ResourceGroup[] = [
   {
     id: 'useful-links',
     title: 'Useful Resources',
-    icon: 'Star',
+    icon: 'star',
     items: [
       {
         name: 'Awesome Debrid',
