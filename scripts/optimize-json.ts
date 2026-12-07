@@ -1,45 +1,26 @@
 // Build-time JSON optimizer for host support matrices.
 //
 // Converts verbose per-host `{ [service]: "✅" | "❌" }` dictionaries in
-// `data/*.json` into compact indexed `{ services, supported }` payloads in
-// `src/json/*-optimized.json`.
+// `data/*.json` into compact `{ services, hostCount, supported }` payloads in
+// `src/json/*-optimized.json`, where `supported[host]` is a bitmask with bit
+// `i` set when `services[i]` supports the host.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, resolve, basename, extname } from 'node:path';
-import { SERVICES, SERVICE_ORDER } from '../src/data/services.ts';
-import type { OptimizedHostsData, ServiceId } from '../src/types/data.ts';
+import { basename, dirname, resolve } from 'node:path';
+import { SERVICES, SERVICE_ORDER, type ServiceId } from '../src/data/services.ts';
+import type { OptimizedHostsData } from '../src/types.ts';
 
 const ROOT = resolve(import.meta.dirname, '..');
 
 /** Known aliases in raw source files mapped to canonical ServiceId. */
-const SERVICE_ALIASES: Record<string, ServiceId> = {
-  RealDebrid: 'Real-Debrid',
-};
-
-export interface OptimizeResult {
-  inputPath: string;
-  outputPath: string;
-  hostCount: number;
-  serviceCount: number;
-  totalSupported: number;
-  originalBytes: number;
-  optimizedBytes: number;
-  reductionPercent: number;
-  updated: boolean;
-}
+const SERVICE_ALIASES: Record<string, ServiceId> = { RealDebrid: 'Real-Debrid' };
 
 export const DEFAULT_TARGETS: Array<{ input: string; output: string }> = [
-  {
-    input: resolve(ROOT, 'data/file-hosts.json'),
-    output: resolve(ROOT, 'src/json/file-hosts-optimized.json'),
-  },
-  {
-    input: resolve(ROOT, 'data/adult-hosts.json'),
-    output: resolve(ROOT, 'src/json/adult-hosts-optimized.json'),
-  },
+  { input: resolve(ROOT, 'data/file-hosts.json'), output: resolve(ROOT, 'src/json/file-hosts-optimized.json') },
+  { input: resolve(ROOT, 'data/adult-hosts.json'), output: resolve(ROOT, 'src/json/adult-hosts-optimized.json') },
 ];
 
-function resolveServiceId(rawName: string, sourceFile: string): ServiceId {
+function serviceIdOf(rawName: string, sourceFile: string): ServiceId {
   const canonical = (SERVICE_ALIASES[rawName] ?? rawName) as ServiceId;
   if (!(canonical in SERVICES)) {
     throw new Error(
@@ -49,124 +30,52 @@ function resolveServiceId(rawName: string, sourceFile: string): ServiceId {
   return canonical;
 }
 
-export function optimizeHostsFile(
-  inputPath: string,
-  outputPath: string,
-  { quiet = false }: { quiet?: boolean } = {}
-): OptimizeResult {
-  const rawContent = readFileSync(inputPath, 'utf8');
-  const rawData = JSON.parse(rawContent) as Record<
-    string,
-    Record<string, string | boolean | number>
-  >;
+export function optimizeHostsFile(inputPath: string, outputPath: string): void {
+  const rawText = readFileSync(inputPath, 'utf8');
+  const rawData = JSON.parse(rawText) as Record<string, Record<string, unknown>>;
 
-  const discoveredServices = new Set<ServiceId>();
-  for (const hostData of Object.values(rawData)) {
-    for (const key of Object.keys(hostData)) {
-      discoveredServices.add(resolveServiceId(key, inputPath));
-    }
+  const discovered = new Set<ServiceId>();
+  for (const row of Object.values(rawData)) {
+    for (const key of Object.keys(row)) discovered.add(serviceIdOf(key, inputPath));
   }
-
-  // Order services by canonical SERVICE_ORDER first, followed by any extras.
   const services: ServiceId[] = [
-    ...SERVICE_ORDER.filter((s) => discoveredServices.has(s)),
-    ...[...discoveredServices].filter((s) => !SERVICE_ORDER.includes(s)).sort(),
+    ...SERVICE_ORDER.filter((s) => discovered.has(s)),
+    ...[...discovered].filter((s) => !SERVICE_ORDER.includes(s)).sort(),
   ];
+  const serviceIndex = new Map<ServiceId, number>(services.map((s, i) => [s, i]));
 
-  const serviceToIndex = new Map<ServiceId, number>(
-    services.map((s, idx) => [s, idx])
-  );
-
-  // Pre-sort hosts using localeCompare so default ascending order is baked in.
-  const sortedHosts = Object.keys(rawData).sort((a, b) => a.localeCompare(b));
-
+  // Pre-sort hosts with localeCompare so default ascending order is baked in.
+  const hosts = Object.keys(rawData).sort((a, b) => a.localeCompare(b));
   const supported: Record<string, number> = {};
-  let totalSupported = 0;
 
-  for (const host of sortedHosts) {
-    const hostData = rawData[host] ?? {};
+  for (const host of hosts) {
     let mask = 0;
-    for (const [rawService, value] of Object.entries(hostData)) {
+    for (const [rawService, value] of Object.entries(rawData[host] ?? {})) {
       if (value === '✅' || value === true || value === 1) {
-        const serviceId = resolveServiceId(rawService, inputPath);
-        const idx = serviceToIndex.get(serviceId);
-        if (idx !== undefined) {
-          mask |= 1 << idx;
-          totalSupported++;
-        }
+        mask |= 1 << serviceIndex.get(serviceIdOf(rawService, inputPath))!;
       }
     }
     supported[host] = mask;
   }
 
-  const outputData: OptimizedHostsData = {
-    services,
-    hostCount: sortedHosts.length,
-    supported,
-  };
-
+  const outputData: OptimizedHostsData = { services, hostCount: hosts.length, supported };
   const serialized = JSON.stringify(outputData);
-  const outDir = dirname(outputPath);
-  if (!existsSync(outDir)) {
-    mkdirSync(outDir, { recursive: true });
-  }
+  mkdirSync(dirname(outputPath), { recursive: true });
+  const updated = (existsSync(outputPath) ? readFileSync(outputPath, 'utf8') : null) !== serialized;
+  if (updated) writeFileSync(outputPath, serialized, 'utf8');
 
-  const existing = existsSync(outputPath)
-    ? readFileSync(outputPath, 'utf8')
-    : null;
-  const updated = existing !== serialized;
-  if (updated) {
-    writeFileSync(outputPath, serialized, 'utf8');
-  }
-
-  const originalBytes = Buffer.byteLength(rawContent, 'utf8');
+  const originalBytes = Buffer.byteLength(rawText, 'utf8');
   const optimizedBytes = Buffer.byteLength(serialized, 'utf8');
-  const reductionPercent =
-    originalBytes > 0
-      ? Number((((originalBytes - optimizedBytes) / originalBytes) * 100).toFixed(1))
-      : 0;
-
-  if (!quiet) {
-    const status = updated ? 'wrote' : 'up-to-date';
-    console.log(
-      `[optimize-json] ${basename(inputPath)} → ${basename(outputPath)} (${status}): ` +
-        `${sortedHosts.length} hosts, ${services.length} services, ` +
-        `${originalBytes.toLocaleString()}B → ${optimizedBytes.toLocaleString()}B (-${reductionPercent}%)`
-    );
-  }
-
-  return {
-    inputPath,
-    outputPath,
-    hostCount: sortedHosts.length,
-    serviceCount: services.length,
-    totalSupported,
-    originalBytes,
-    optimizedBytes,
-    reductionPercent,
-    updated,
-  };
-}
-
-export function optimizeAllHosts(options: { quiet?: boolean } = {}): OptimizeResult[] {
-  return DEFAULT_TARGETS.map(({ input, output }) =>
-    optimizeHostsFile(input, output, options)
+  const reduction = originalBytes > 0 ? (((originalBytes - optimizedBytes) / originalBytes) * 100).toFixed(1) : '0';
+  console.log(
+    `[optimize-json] ${basename(inputPath)} → ${basename(outputPath)} (${updated ? 'wrote' : 'up-to-date'}): ` +
+      `${hosts.length} hosts, ${services.length} services, ` +
+      `${originalBytes.toLocaleString()}B → ${optimizedBytes.toLocaleString()}B (-${reduction}%)`
   );
 }
 
-// Run as CLI when executed directly.
-if (import.meta.main) {
-  const [inputArg, outputArg] = process.argv.slice(2);
-  if (!inputArg) {
-    optimizeAllHosts();
-  } else {
-    const inputPath = resolve(process.cwd(), inputArg);
-    const defaultOutput = (() => {
-      const ext = extname(inputPath) || '.json';
-      const base = basename(inputPath, ext);
-      return resolve(process.cwd(), `${base}-optimized${ext}`);
-    })();
-    const outputPath = outputArg ? resolve(process.cwd(), outputArg) : defaultOutput;
-    optimizeHostsFile(inputPath, outputPath);
-  }
+export function optimizeAllHosts(): void {
+  for (const { input, output } of DEFAULT_TARGETS) optimizeHostsFile(input, output);
 }
+
+if (import.meta.main) optimizeAllHosts();

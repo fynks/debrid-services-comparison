@@ -1,4 +1,15 @@
-import type { PricingRow, ServiceId } from '@/types/data';
+// Public pricing grid and referral links.
+
+import type { ServiceId } from './services.ts';
+
+export interface PricingRow {
+  /** Display label, e.g. "30 Days". */
+  plan: string;
+  /** Per-service value; a missing cell means no price is listed for this term. */
+  cells: Partial<Record<ServiceId, string>>;
+  /** Visually highlighted row. */
+  isHighlight?: boolean;
+}
 
 export const PRICING_SERVICES: ServiceId[] = [
   'AllDebrid',
@@ -116,29 +127,9 @@ export const REFERRAL_LINKS: Array<{
   url: string;
   benefit: string;
 }> = [
-  {
-    service: 'AllDebrid',
-    url: 'https://alldebrid.com/?uid=3wvya&lang=en',
-    benefit: '€2.99 / 30 days recurring',
-  },
-  {
-    service: 'Real-Debrid',
-    url: 'https://real-debrid.com/?id=10990901',
-    benefit: 'Previously listed: €3 / 15 days',
-  },
-  {
-    service: 'LinkSnappy',
-    url: 'https://linksnappy.com/?ref=774668',
-    benefit: '$4.99 / 7 days',
-  },
-  {
-    service: 'Debrid-Link',
-    url: 'https://debrid-link.com/id/7B3BO',
-    benefit: '€3 / 15 days',
-  },
-  {
-    service: 'Deepbrid',
-    url: 'https://www.deepbrid.com/aff/go/upward1971',
-    benefit: '€4.99 / 30 days',
-  },
+  { service: 'AllDebrid', url: 'https://alldebrid.com/?uid=3wvya&lang=en', benefit: '€2.99 / 30 days recurring' },
+  { service: 'Real-Debrid', url: 'https://real-debrid.com/?id=10990901', benefit: 'Previously listed: €3 / 15 days' },
+  { service: 'LinkSnappy', url: 'https://linksnappy.com/?ref=774668', benefit: '$4.99 / 7 days' },
+  { service: 'Debrid-Link', url: 'https://debrid-link.com/id/7B3BO', benefit: '€3 / 15 days' },
+  { service: 'Deepbrid', url: 'https://www.deepbrid.com/aff/go/upward1971', benefit: '€4.99 / 30 days' },
 ];

@@ -25,16 +25,12 @@
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
 
-    "paths": {
-      "@/*": ["./src/*"]
-    },
-
     "types": ["vite/client", "node"]
   },
   "include": [
     "src",
     "scripts/optimize-json.ts",
-    "vite.config.js"
+    "vite.config.ts"
   ],
   "exclude": ["node_modules", "dist"]
 }
