@@ -87,13 +87,13 @@ export function initServiceComparison(slot: HTMLElement | null, data: OptimizedH
 
     switch (sel.kind) {
       case 'incomplete':
-        statusText.textContent = 'Choose two services to see a side-by-side host breakdown.';
+        statusText.textContent = '';
         body.innerHTML =
-          '<div class="flex items-center justify-center rounded-lg border border-dashed border-border px-6 py-8 text-center text-sm text-muted-foreground">Pick two services above to start the comparison.</div>';
+          '<div class="flex items-center justify-center rounded-lg border border-dashed border-border px-6 py-8 text-center text-sm text-muted-foreground">Choose two services above to compare their host lists.</div>';
         return;
       case 'same':
         statusText.innerHTML = comparing(sel.service, sel.service);
-        body.innerHTML = warningAlert('Please select two different services.');
+        body.innerHTML = warningAlert('Pick two different services.');
         return;
       case 'pair': {
         statusText.innerHTML = comparing(sel.a, sel.b);

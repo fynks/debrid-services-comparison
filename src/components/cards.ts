@@ -52,18 +52,18 @@ export function initSpeedTestGrid(slot: HTMLElement | null): void {
 const DISCLAIMERS: Array<{ icon: IconName; title: string; body: string }> = [
   {
     icon: 'file-text',
-    title: 'Services change frequently',
-    body: 'Pricing, host support, refund policies, and features may be updated without notice. Always verify details on the official service websites before purchasing.',
+    title: 'Services change often',
+    body: 'Pricing, host support, refunds, and features change without notice. Check the official site before buying.',
   },
   {
     icon: 'banknote',
     title: 'Final cost may vary',
-    body: 'Displayed prices are subject to exchange rates, regional taxes, or payment processing fees. Your actual charge may differ slightly.',
+    body: 'Exchange rates, regional taxes, and payment fees can change what you actually pay.',
   },
   {
     icon: 'check',
     title: 'Data accuracy',
-    body: 'While we strive for completeness, this comparison reflects community reports and public information. We do not guarantee uptime, speed, download success, or feature availability.',
+    body: 'This comparison is built from community reports and public information. Uptime, speed, and feature availability are not guaranteed.',
   },
   {
     icon: 'heart',
@@ -72,13 +72,13 @@ const DISCLAIMERS: Array<{ icon: IconName; title: string; body: string }> = [
   },
   {
     icon: 'alert-triangle',
-    title: 'Use at your own discretion',
-    body: 'Choosing a debrid service involves personal judgment. Test short-term plans first and review terms carefully.',
+    title: 'Use your own judgment',
+    body: 'Test a short-term plan first and read the terms before committing.',
   },
   {
     icon: 'scale',
-    title: 'Legal information',
-    body: 'The legal status of a service or a particular use depends on jurisdiction, content, authorization, and other facts. This guide is not legal advice; review local law and provider terms.',
+    title: 'Not legal advice',
+    body: 'Legality depends on jurisdiction, content, and authorization. Review local law and the provider’s terms yourself.',
   },
 ];
 

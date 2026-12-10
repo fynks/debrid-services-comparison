@@ -1,6 +1,6 @@
 # Contributing to Debrid Services Comparison
 
-Thank you for your interest in improving this project! Your contributions help keep the comparison accurate and up to date.
+Thanks for helping keep this comparison accurate and up to date.
 
 ## How to Contribute
 
@@ -10,15 +10,15 @@ Thank you for your interest in improving this project! Your contributions help k
 3. Include:
    - Service name
    - Change observed (e.g., "AllDebrid now supports Terabox")
-   - Proof: **Link to official page or screenshot**
-   - Date of observation
-4. Submit - maintainers will review and update
+   - Proof: **link to the official page or a screenshot**
+   - Date you saw it
+4. Submit — maintainers review and update
 
 ### Submit a Pull Request
 1. Fork the repository
 2. Edit the relevant file (`README.md`, `Adult-hosts.md`, etc.)
 3. **Update the `Last updated date`** at the bottom
-4. Create a pull request with a clear description
+4. Open a pull request describing the change
 
 ## Guidelines
 
@@ -29,4 +29,4 @@ Thank you for your interest in improving this project! Your contributions help k
 
 ---
 
-**Thanks for helping make this resource better for everyone! 🚀**
+**Thanks for keeping this accurate — it only works because people chip in. 🚀**
