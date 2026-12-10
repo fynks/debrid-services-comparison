@@ -28,35 +28,35 @@ export const RESOURCE_GROUPS: ResourceGroup[] = [
         name: 'Stremio',
         url: 'https://www.stremio.com/downloads',
         description:
-          'Modern media center with a large debrid add-on ecosystem for streaming',
+          'Media center with a large debrid add-on ecosystem',
         tags: ['All Platforms', 'Add-ons'],
       },
       {
         name: 'Kodi',
         url: 'https://kodi.tv/',
         description:
-          'Veteran media center with powerful debrid add-ons like Seren, Fen Light, Umbrella',
+          'Established media center with mature debrid add-ons (Seren, Fen Light, Umbrella)',
         tags: ['All Platforms', 'Add-ons'],
       },
       {
         name: 'Plex',
         url: 'https://www.plex.tv/',
         description:
-          'Premium media server with debrid integration via Zurg + Rclone mount',
+          'Media server with debrid integration via Zurg + Rclone',
         tags: ['All Platforms', 'Zurg/Rclone'],
       },
       {
         name: 'Jellyfin',
         url: 'https://jellyfin.org/',
         description:
-          'Free open-source media server; perfect alternative to Plex with debrid support',
+          'Free open-source media server; a common Plex alternative with debrid support',
         tags: ['Open-source', 'Self-hosted'],
       },
       {
         name: 'Infuse',
         url: 'https://firecore.com/infuse',
         description:
-          'Premium Apple media player with WebDAV debrid streaming',
+          'Apple media player with WebDAV debrid streaming',
         tags: ['Apple TV', 'iOS/macOS'],
       },
     ],
@@ -77,7 +77,7 @@ export const RESOURCE_GROUPS: ResourceGroup[] = [
         name: 'Riven',
         url: 'https://github.com/rivenmedia/riven',
         description:
-          'All-in-one media automation: list polling, indexer search, debrid integration, symlinks',
+          'Media automation: list polling, indexer search, debrid fetch, symlinks',
         tags: ['Automation', 'Plex/Jellyfin'],
       },
       {
@@ -279,7 +279,7 @@ export const RESOURCE_GROUPS: ResourceGroup[] = [
         name: 'Syncler',
         url: 'https://syncler.net/',
         description:
-          'Android TV app with native debrid support and beautiful Netflix-like interface',
+          'Android TV app with native debrid support and a Netflix-style interface',
         tags: ['Android/ATV', 'Netflix UI'],
       },
       {
@@ -478,13 +478,13 @@ export const RESOURCE_GROUPS: ResourceGroup[] = [
         name: 'Awesome Debrid',
         url: 'https://github.com/debridmediamanager/awesome-debrid',
         description:
-          'Comprehensive curated list of 200+ debrid tools, services, and resources',
+          'Curated list of 200+ debrid tools, services, and resources',
         tags: ['Curated', 'GitHub'],
       },
       {
         name: 'TorrentFreak',
         url: 'https://torrentfreak.com/',
-        description: 'News and updates about debrid and torrent landscape',
+        description: 'News from the debrid and torrent scene',
         tags: ['News'],
       },
       {
@@ -510,7 +510,7 @@ export const RESOURCE_GROUPS: ResourceGroup[] = [
       {
         name: 'Is Real-Debrid Down',
         url: 'https://debridmediamanager.com/is-real-debrid-down-or-just-me',
-        description: 'Community-driven Real-Debrid service status checker',
+        description: 'Community-run Real-Debrid status checker',
         tags: ['Status'],
       },
       {
@@ -534,7 +534,7 @@ export const RESOURCE_GROUPS: ResourceGroup[] = [
       {
         name: 'TorBox Help Center',
         url: 'https://support.torbox.app/en/',
-        description: 'Official answers on TorBox limits, features, and troubleshooting',
+        description: 'Official docs on TorBox limits, features, and troubleshooting',
         tags: ['Official', 'Documentation'],
       },
       {

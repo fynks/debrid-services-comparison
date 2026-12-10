@@ -1,6 +1,6 @@
 # Debrid Services Comparison
 
-> Compare pricing, 329 supported file hosts, Usenet, refund policies, speed tests and published limits across 12 debrid services. Interactive web app with open-source, human-verified data.
+> Compare pricing, 329 supported file hosts, Usenet, refund policies, speed tests, and published limits across 12 debrid services. Interactive web app; data is open-source and verified by hand.
 
 ## Site
 
