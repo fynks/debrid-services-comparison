@@ -52,18 +52,20 @@ export function initServiceComparison(slot: HTMLElement | null, data: OptimizedH
       ${selectHtml('compare-second', 'Second service', services, b)}
     </div>
   </div>
-  <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-x-3 gap-y-2 text-center">
-    <p data-status aria-live="polite" class="min-w-0 flex-1 text-xs text-muted-foreground"></p>
-    <label data-diff-toggle class="inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-md px-2 text-xs font-medium sm:h-8 text-muted-foreground hover:bg-accent hover:text-accent-foreground">
-      <input type="checkbox" data-diff class="h-3.5 w-3.5 accent-primary"${diffOnly ? ' checked' : ''}>
-      Differences only
-    </label>
-    <button type="button" data-copy
-      class="inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md px-3 text-xs font-medium sm:h-8 text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1">
-      ${icon('external-link', 'h-3.5 w-3.5')}<span data-copy-label>Copy link</span></button>
-    <button type="button" data-reset
-      class="inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md px-3 text-xs font-medium sm:h-8 text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1">
-      ${icon('rotate-ccw', 'h-3.5 w-3.5')}Reset</button>
+  <div class="mx-auto flex max-w-3xl flex-col items-center gap-3">
+    <p data-status aria-live="polite" class="min-w-0 text-center text-xs text-muted-foreground"></p>
+    <div class="flex flex-wrap items-center justify-center gap-2">
+      <label data-diff-toggle class="inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-md border border-input bg-background px-3 text-xs font-medium sm:h-8 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-1">
+        <input type="checkbox" data-diff class="h-3.5 w-3.5 accent-primary"${diffOnly ? ' checked' : ''}>
+        Differences only
+      </label>
+      <button type="button" data-copy
+        class="inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-input bg-background px-3 text-xs font-medium sm:h-8 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1">
+        ${icon('external-link', 'h-3.5 w-3.5')}<span data-copy-label>Copy link</span></button>
+      <button type="button" data-reset
+        class="inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-input bg-background px-3 text-xs font-medium sm:h-8 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1">
+        ${icon('rotate-ccw', 'h-3.5 w-3.5')}Reset</button>
+    </div>
   </div>
   <div data-body></div>
 </div>`;

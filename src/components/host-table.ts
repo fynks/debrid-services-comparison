@@ -44,17 +44,9 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
   // Search text is mirrored to the URL so a filtered view can be shared or
   // reloaded. File and adult tables use distinct params (?q= and ?aq=).
   const QUERY_PARAM = source === 'adult' ? 'aq' : 'q';
-  const SERVICE_PARAM = source === 'adult' ? 'asvc' : 'svc';
-  const initialParams = new URLSearchParams(window.location.search);
-  const paramService = initialParams.get(SERVICE_PARAM);
-  const initialService =
-    paramService && (services as string[]).includes(paramService)
-      ? (paramService as ServiceId)
-      : '';
 
-  const state: { query: string; service: ServiceId | ''; sort: Sort; expanded: boolean } = {
-    query: initialParams.get(QUERY_PARAM) ?? '',
-    service: initialService,
+  const state: { query: string; sort: Sort; expanded: boolean } = {
+    query: new URLSearchParams(window.location.search).get(QUERY_PARAM) ?? '',
     sort: { key: 'host', dir: 'asc' },
     expanded: false,
   };
@@ -64,8 +56,6 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
     const term = state.query.trim();
     if (term) params.set(QUERY_PARAM, term);
     else params.delete(QUERY_PARAM);
-    if (state.service) params.set(SERVICE_PARAM, state.service);
-    else params.delete(SERVICE_PARAM);
     const query = params.toString();
     const hash = window.location.hash;
     try {
@@ -89,16 +79,6 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
         ${icon('x', 'h-3.5 w-3.5')}
       </button>
     </div>
-    <label class="flex items-center gap-2 text-xs text-muted-foreground">
-      <span>Supported by</span>
-      <select data-service-filter aria-label="Filter hosts by service"
-        class="h-9 rounded-md border border-input bg-background px-2 pr-7 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1">
-        <option value="">Any service</option>
-        ${services
-          .map((s) => `<option value="${esc(s)}"${s === state.service ? ' selected' : ''}>${esc(SERVICES[s].name)}</option>`)
-          .join('')}
-      </select>
-    </label>
     <p data-counter aria-live="polite"
       class="mx-auto w-fit rounded-full border border-border bg-card px-3 py-0.5 text-center text-xs text-muted-foreground tabular-nums"></p>
   </div>
@@ -131,7 +111,6 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
 
   const input = slot.querySelector<HTMLInputElement>(`#${source}-host-search`)!;
   const clearBtn = slot.querySelector<HTMLButtonElement>('[data-clear]')!;
-  const serviceFilter = slot.querySelector<HTMLSelectElement>('[data-service-filter]')!;
   const counter = slot.querySelector<HTMLElement>('[data-counter]')!;
   const thead = slot.querySelector('thead')!;
   const tbody = slot.querySelector('tbody')!;
@@ -142,11 +121,6 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
     input.value = state.query;
     clearBtn.style.display = 'inline-flex';
   }
-  serviceFilter.addEventListener('change', () => {
-    state.service = serviceFilter.value as ServiceId | '';
-    syncQuery();
-    render();
-  });
   let rafId = 0;
   input.addEventListener('input', () => {
     state.query = input.value;
@@ -160,8 +134,6 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
     if (target?.closest?.('[data-clear]')) {
       input.value = '';
       state.query = '';
-      state.service = '';
-      serviceFilter.value = '';
       clearBtn.style.display = 'none';
       syncQuery();
       render();
@@ -285,37 +257,32 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
   }
 
   function render(): void {
-    // Filter (service mask, then fuzzy URL match > substring), preserving sort.
+    // Filter (fuzzy URL match > substring), preserving the current sort order.
     const term = state.query.trim();
-    const serviceBit = state.service ? 1 << (serviceIndex.get(state.service) ?? 0) : 0;
-    const base = serviceBit
-      ? entries.filter((entry) => (entry.mask & serviceBit) !== 0)
-      : entries;
     let extracted: string | null = null;
     let filtered: HostEntry[];
     if (!term) {
-      filtered = sorted(base);
+      filtered = sorted(entries);
     } else {
       extracted = extractHostnameFromURL(term);
       if (extracted) {
         const needle = normalizeHostname(extracted);
-        filtered = sorted(base)
+        filtered = sorted(entries)
           .map((entry) => ({ entry, score: similarityScore(entry.norm, needle) }))
           .filter((m) => m.score >= 60)
           .sort((a, b) => b.score - a.score)
           .map((m) => m.entry);
       } else {
         const needle = normalizeText(term);
-        filtered = sorted(base).filter((entry) => entry.lower.includes(needle));
+        filtered = sorted(entries).filter((entry) => entry.lower.includes(needle));
       }
     }
     highlightTerm = term && !extracted ? term : '';
-    const hasFilters = term !== '' || state.service !== '';
 
     const showAll = state.expanded || term !== '';
     const visible = showAll ? filtered : filtered.slice(0, initialLimit);
 
-    counter.textContent = hasFilters
+    counter.textContent = term !== ''
       ? `${filtered.length} of ${hostCount} host${filtered.length === 1 ? '' : 's'}`
       : `${hostCount} host${hostCount === 1 ? '' : 's'} · ${services.length} services`;
 
