@@ -60,7 +60,7 @@ for (const slot of document.querySelectorAll<HTMLElement>(
   initHostTable(slot, {
     source: 'adult',
     data: adultHosts,
-    initialLimit: adultHosts.hostCount,
+    initialLimit: 20,
   });
 }
 

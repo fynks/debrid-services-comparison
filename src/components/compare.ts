@@ -42,7 +42,10 @@ export function initServiceComparison(slot: HTMLElement | null, data: OptimizedH
       <label for="compare-first" class="mb-1.5 block text-center text-xs font-medium text-muted-foreground">First service</label>
       ${selectHtml('compare-first', 'First service', services, a)}
     </div>
-    <div class="hidden text-center text-xs font-semibold uppercase tracking-widest text-muted-foreground @md:block @md:pb-2">vs</div>
+    <button type="button" data-swap aria-label="Swap services" title="Swap services"
+      class="inline-flex h-11 w-11 items-center justify-center justify-self-center rounded-md border border-input bg-background text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 sm:h-9 sm:w-9">
+      ${icon('rotate-ccw', 'h-4 w-4')}
+    </button>
     <div>
       <label for="compare-second" class="mb-1.5 block text-center text-xs font-medium text-muted-foreground">Second service</label>
       ${selectHtml('compare-second', 'Second service', services, b)}
@@ -50,6 +53,9 @@ export function initServiceComparison(slot: HTMLElement | null, data: OptimizedH
   </div>
   <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-x-3 gap-y-2 text-center">
     <p data-status aria-live="polite" class="min-w-0 flex-1 text-xs text-muted-foreground"></p>
+    <button type="button" data-copy
+      class="inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md px-3 text-xs font-medium sm:h-8 text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1">
+      ${icon('external-link', 'h-3.5 w-3.5')}<span data-copy-label>Copy link</span></button>
     <button type="button" data-reset
       class="inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md px-3 text-xs font-medium sm:h-8 text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1">
       ${icon('rotate-ccw', 'h-3.5 w-3.5')}Reset</button>
@@ -59,6 +65,10 @@ export function initServiceComparison(slot: HTMLElement | null, data: OptimizedH
 
   const statusText = slot.querySelector<HTMLElement>('[data-status]')!;
   const resetBtn = slot.querySelector<HTMLButtonElement>('[data-reset]')!;
+  const copyBtn = slot.querySelector<HTMLButtonElement>('[data-copy]')!;
+  const copyLabel = slot.querySelector<HTMLElement>('[data-copy-label]')!;
+  const firstSelect = slot.querySelector<HTMLSelectElement>('#compare-first')!;
+  const secondSelect = slot.querySelector<HTMLSelectElement>('#compare-second')!;
   const body = slot.querySelector<HTMLElement>('[data-body]')!;
 
   slot.addEventListener('change', (e) => {
@@ -77,6 +87,24 @@ export function initServiceComparison(slot: HTMLElement | null, data: OptimizedH
     syncUrl();
     render();
   });
+  slot.querySelector('[data-swap]')!.addEventListener('click', () => {
+    [a, b] = [b, a];
+    firstSelect.value = a;
+    secondSelect.value = b;
+    syncUrl();
+    render();
+  });
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      copyLabel.textContent = 'Copied!';
+    } catch {
+      copyLabel.textContent = 'Copy failed';
+    }
+    setTimeout(() => {
+      copyLabel.textContent = 'Copy link';
+    }, 1500);
+  });
   // Back/forward navigation restores the selection from the URL.
   window.addEventListener('popstate', () => {
     a = readSelection('compare');
@@ -94,6 +122,7 @@ export function initServiceComparison(slot: HTMLElement | null, data: OptimizedH
       `Comparing <span class="font-medium text-foreground">${esc(SERVICES[x].name)}</span> with <span class="font-medium text-foreground">${esc(SERVICES[y].name)}</span> · <span class="tabular-nums">${hosts.length} hosts analyzed</span>`;
 
     resetBtn.style.display = a !== '' || b !== '' ? '' : 'none';
+    copyBtn.style.display = sel.kind === 'pair' ? '' : 'none';
 
     switch (sel.kind) {
       case 'incomplete':

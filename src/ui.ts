@@ -26,11 +26,13 @@ export function initThemeToggle(): void {
   };
 
   paint(getTheme());
+  if (storedTheme()) setThemeColorMeta(getTheme());
   btn.addEventListener('click', () => {
     const next = getTheme() === 'dark' ? 'light' : 'dark';
     const commit = (): void => {
       setTheme(next);
       paint(next);
+      setThemeColorMeta(next);
     };
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduced && typeof document.startViewTransition === 'function') {
@@ -46,6 +48,7 @@ export function initThemeToggle(): void {
     const theme = e.matches ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', theme);
     paint(theme);
+    setThemeColorMeta(null);
   });
 }
 
@@ -53,6 +56,22 @@ function getTheme(): 'light' | 'dark' {
   const attr = document.documentElement.getAttribute('data-theme');
   if (attr === 'dark' || attr === 'light') return attr;
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+// The media-based theme-color metas follow the OS scheme; add an unqualified
+// meta when the user explicitly overrides the theme.
+function setThemeColorMeta(theme: 'light' | 'dark' | null): void {
+  let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]:not([media])');
+  if (!theme) {
+    meta?.remove();
+    return;
+  }
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    document.head.append(meta);
+  }
+  meta.content = theme === 'dark' ? '#0b1220' : '#ffffff';
 }
 
 function setTheme(theme: 'light' | 'dark'): void {

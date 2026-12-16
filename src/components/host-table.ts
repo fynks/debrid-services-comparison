@@ -161,6 +161,35 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
     }
   });
 
+  input.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (!input.value) {
+      input.blur();
+      return;
+    }
+    e.preventDefault();
+    input.value = '';
+    state.query = '';
+    clearBtn.style.display = 'none';
+    syncQuery();
+    render();
+  });
+  if (source === 'file') {
+    document.addEventListener('keydown', (e) => {
+      const typing = (e.target as Element | null)?.closest?.('input, textarea, select, [contenteditable]');
+      if (typing) return;
+      if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        input.focus();
+        input.select();
+      } else if (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        input.focus();
+        input.select();
+      }
+    });
+  }
+
   // ---- rendering ----
   function sortTh(labelText: string, key: SortKey, sticky: boolean, extra = ''): string {
     const active = state.sort.key === key;
@@ -262,6 +291,11 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
   }
 
   render();
+
+  // Re-align the hash target after the initial query filter changes the layout.
+  if (state.query && window.location.hash === `#${slot.closest('section')?.id}`) {
+    requestAnimationFrame(() => slot.scrollIntoView({ block: 'start' }));
+  }
 }
 
 function legendItem(labelText: string, symbol: string, symbolClasses: string): string {
