@@ -21,36 +21,36 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
-  --color-background: hsl(0 0% 100%);
-  --color-foreground: hsl(222 47% 11%);
+  --color-background: light-dark(hsl(0 0% 100%), hsl(222 47% 6%));
+  --color-foreground: light-dark(hsl(222 47% 11%), hsl(210 40% 98%));
 
-  --color-card: hsl(0 0% 100%);
+  --color-card: light-dark(hsl(0 0% 100%), hsl(222 47% 8%));
 
-  --color-primary: hsl(192 91% 25%);
-  --color-primary-foreground: hsl(0 0% 100%);
+  --color-primary: light-dark(hsl(192 91% 25%), hsl(187 95% 43%));
+  --color-primary-foreground: light-dark(hsl(0 0% 100%), hsl(222 47% 6%));
 
-  --color-muted: hsl(210 40% 96%);
-  --color-muted-foreground: hsl(215 16% 47%);
+  --color-muted: light-dark(hsl(210 40% 96%), hsl(217 33% 14%));
+  --color-muted-foreground: light-dark(hsl(215 16% 47%), hsl(215 20% 70%));
 
-  --color-accent: hsl(210 40% 96%);
-  --color-accent-foreground: hsl(222 47% 11%);
+  --color-accent: light-dark(hsl(210 40% 96%), hsl(217 33% 14%));
+  --color-accent-foreground: light-dark(hsl(222 47% 11%), hsl(210 40% 98%));
 
-  --color-border: hsl(214 32% 91%);
-  --color-input: hsl(214 32% 91%);
-  --color-ring: hsl(192 91% 25%);
+  --color-border: light-dark(hsl(214 32% 91%), hsl(217 33% 18%));
+  --color-input: light-dark(hsl(214 32% 91%), hsl(217 33% 18%));
+  --color-ring: light-dark(hsl(192 91% 25%), hsl(187 95% 43%));
 
   /* Default radius. Used by Tailwind's `rounded-md` and `rounded-lg`. */
   --radius: 0.5rem;
 
   /* Domain semantic tokens */
-  --color-success: hsl(158 64% 30%);
-  --color-success-muted: hsl(152 76% 95%);
+  --color-success: light-dark(hsl(158 64% 30%), hsl(158 64% 50%));
+  --color-success-muted: light-dark(hsl(152 76% 95%), hsl(158 64% 12%));
 
-  --color-warning: hsl(32 95% 36%);
-  --color-warning-muted: hsl(38 95% 95%);
+  --color-warning: light-dark(hsl(32 95% 36%), hsl(38 95% 56%));
+  --color-warning-muted: light-dark(hsl(38 95% 95%), hsl(38 70% 14%));
 
-  --color-info: hsl(221 83% 53%);
-  --color-info-muted: hsl(214 95% 96%);
+  --color-info: light-dark(hsl(221 83% 53%), hsl(217 91% 70%));
+  --color-info-muted: light-dark(hsl(214 95% 96%), hsl(217 60% 16%));
 
   /* Typography */
   --font-sans:
@@ -78,37 +78,14 @@
 
 @layer base {
   :root {
+    color-scheme: light dark;
+  }
+
+  [data-theme="light"] {
     color-scheme: light;
   }
 
   [data-theme="dark"] {
-    --color-background: hsl(222 47% 6%);
-    --color-foreground: hsl(210 40% 98%);
-
-    --color-card: hsl(222 47% 8%);
-
-    --color-primary: hsl(187 95% 43%);
-    --color-primary-foreground: hsl(222 47% 6%);
-
-    --color-muted: hsl(217 33% 14%);
-    --color-muted-foreground: hsl(215 20% 70%);
-
-    --color-accent: hsl(217 33% 14%);
-    --color-accent-foreground: hsl(210 40% 98%);
-
-    --color-border: hsl(217 33% 18%);
-    --color-input: hsl(217 33% 18%);
-    --color-ring: hsl(187 95% 43%);
-
-    --color-success: hsl(158 64% 50%);
-    --color-success-muted: hsl(158 64% 12%);
-
-    --color-warning: hsl(38 95% 56%);
-    --color-warning-muted: hsl(38 70% 14%);
-
-    --color-info: hsl(217 91% 70%);
-    --color-info-muted: hsl(217 60% 16%);
-
     color-scheme: dark;
   }
 }
@@ -227,6 +204,36 @@
 /* ============================================================================
    Component utilities
    ============================================================================ */
+@utility cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
+}
+
+/* Back-to-top: revealed by scroll position via a scroll-driven animation,
+   no scroll listener. Browsers without scroll timelines just show it. */
+@supports (animation-timeline: scroll()) {
+  #back-to-top {
+    animation: back-to-top-reveal linear both;
+    animation-timeline: scroll(root);
+    animation-range: 600px 700px;
+  }
+
+  @keyframes back-to-top-reveal {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      visibility: visible;
+      pointer-events: auto;
+    }
+  }
+}
+
 @utility container-page {
   margin-inline: auto;
   width: 100%;

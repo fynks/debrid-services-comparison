@@ -36,20 +36,20 @@ export function initServiceComparison(slot: HTMLElement | null, data: OptimizedH
   }
 
   slot.innerHTML = `
-<div class="space-y-6 pb-4 sm:pb-6">
-  <div class="mx-auto grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-end">
+<div class="@container space-y-6 pb-4 sm:pb-6">
+  <div class="mx-auto grid max-w-3xl grid-cols-1 gap-4 @md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] @md:items-end">
     <div>
       <label for="compare-first" class="mb-1.5 block text-center text-xs font-medium text-muted-foreground">First service</label>
       ${selectHtml('compare-first', 'First service', services, a)}
     </div>
-    <div class="hidden text-center text-xs font-semibold uppercase tracking-widest text-muted-foreground sm:block sm:pb-2">vs</div>
+    <div class="hidden text-center text-xs font-semibold uppercase tracking-widest text-muted-foreground @md:block @md:pb-2">vs</div>
     <div>
       <label for="compare-second" class="mb-1.5 block text-center text-xs font-medium text-muted-foreground">Second service</label>
       ${selectHtml('compare-second', 'Second service', services, b)}
     </div>
   </div>
   <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-x-3 gap-y-2 text-center">
-    <p data-status class="min-w-0 flex-1 text-xs text-muted-foreground"></p>
+    <p data-status aria-live="polite" class="min-w-0 flex-1 text-xs text-muted-foreground"></p>
     <button type="button" data-reset
       class="inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md px-3 text-xs font-medium sm:h-8 text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1">
       ${icon('rotate-ccw', 'h-3.5 w-3.5')}Reset</button>
@@ -75,6 +75,16 @@ export function initServiceComparison(slot: HTMLElement | null, data: OptimizedH
     a = '';
     b = '';
     syncUrl();
+    render();
+  });
+  // Back/forward navigation restores the selection from the URL.
+  window.addEventListener('popstate', () => {
+    a = readSelection('compare');
+    b = readSelection('with');
+    const first = slot.querySelector<HTMLSelectElement>('#compare-first');
+    const second = slot.querySelector<HTMLSelectElement>('#compare-second');
+    if (first) first.value = a;
+    if (second) second.value = b;
     render();
   });
 
@@ -104,13 +114,14 @@ export function initServiceComparison(slot: HTMLElement | null, data: OptimizedH
         }));
         const count = (f: (r: (typeof rows)[number]) => boolean) => rows.filter(f).length;
         body.innerHTML = `
-<div class="grid grid-cols-1 gap-3 pb-4 sm:grid-cols-3">
+<div class="grid grid-cols-1 gap-3 pb-4 @xl:grid-cols-3">
   ${statCard('Both', count((r) => r.a && r.b), 'border-success/30 bg-success-muted/40')}
   ${statCard(`${SERVICES[sel.a].name} only`, count((r) => r.a && !r.b), 'border-info/30 bg-info-muted/40')}
   ${statCard(`${SERVICES[sel.b].name} only`, count((r) => !r.a && r.b), 'border-warning/30 bg-warning-muted/40')}
 </div>
 <div class="overflow-x-auto rounded-lg border border-border">
   <table class="w-full min-w-max text-sm tabular-nums" aria-label="Comparing ${esc(SERVICES[sel.a].name)} and ${esc(SERVICES[sel.b].name)}">
+    <caption class="sr-only">Comparing ${esc(SERVICES[sel.a].name)} and ${esc(SERVICES[sel.b].name)}</caption>
     <thead><tr class="border-b border-border bg-muted/40">
       ${th('Host', 'sticky left-0 z-20 border-r border-border bg-muted')}
       ${th(SERVICES[sel.a].name, 'text-center')}
@@ -143,11 +154,15 @@ export function initServiceComparison(slot: HTMLElement | null, data: OptimizedH
     else params.delete('with');
     const query = params.toString();
     const hash = window.location.hash;
-    window.history.replaceState(
-      null,
-      '',
-      query ? `?${query}${hash}` : `${window.location.pathname}${hash}`
-    );
+    try {
+      window.history.replaceState(
+        null,
+        '',
+        query ? `?${query}${hash}` : `${window.location.pathname}${hash}`
+      );
+    } catch {
+      /* history updates can be throttled (Safari); comparison still works. */
+    }
   }
 
   render();

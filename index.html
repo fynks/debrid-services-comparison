@@ -57,7 +57,6 @@
                 var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
                 var theme = saved || (prefersDark ? 'dark' : 'light');
                 document.documentElement.setAttribute('data-theme', theme);
-                document.documentElement.style.colorScheme = theme;
             } catch (e) { }
         })();
     </script>
@@ -445,7 +444,7 @@
                     <h3 class="text-2xl font-semibold tracking-tight sm:text-3xl">Help keep this resource free</h3>
                     <p class="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">Some links are referrals — signing up through one may benefit the project. The provider sets the price; taxes, payment fees, and currency conversion may still apply.</p>
                 </header>
-                <div data-mount="referral-links"></div>
+                <div class="@container" data-mount="referral-links"></div>
             </div>
         </section>
 
@@ -465,7 +464,7 @@
         </section>
 
         <!-- File hosts -->
-        <section id="supported-file-hosts" aria-labelledby="hosts-title" class="container-page border-t border-border bg-muted/30 py-14 sm:py-20">
+        <section id="supported-file-hosts" aria-labelledby="hosts-title" class="container-page border-t border-border bg-muted/30 py-14 sm:py-20 cv-auto">
             <header class="mx-auto mb-8 max-w-2xl text-center">
                 <h2 id="hosts-title" class="text-2xl font-semibold tracking-tight sm:text-3xl">Supported file hosts</h2>
                 <p class="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">Search any host or paste a URL to find which services support it. Click a checkmark to open the service's live status page.</p>
@@ -479,7 +478,7 @@
                 <h2 id="compare-title" class="text-2xl font-semibold tracking-tight sm:text-3xl">Compare any two services</h2>
                 <p class="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">See which hosts two services share, and which each covers alone.</p>
             </header>
-            <div data-mount="service-comparison"></div>
+            <div class="@container" data-mount="service-comparison"></div>
             <div class="mt-6 space-y-3">
                 <div role="alert" class="flex items-start gap-3 rounded-md border border-warning/40 bg-warning-muted/70 px-4 py-3 text-sm leading-relaxed text-foreground">
                     <svg class="h-5 w-5 shrink-0 text-warning" aria-hidden="true"><use href="#i-alert-triangle"/></svg>
@@ -517,7 +516,7 @@
         </section>
 
         <!-- Adult hosts -->
-        <section id="adult-content-file-hosts" aria-labelledby="adult-hosts-title" class="container-page border-t border-border py-14 sm:py-20">
+        <section id="adult-content-file-hosts" aria-labelledby="adult-hosts-title" class="container-page border-t border-border py-14 sm:py-20 cv-auto">
             <header class="mx-auto mb-8 max-w-2xl text-center">
                 <h2 id="adult-hosts-title" class="text-2xl font-semibold tracking-tight sm:text-3xl">Adult content file hosts</h2>
                 <p class="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">Which services support major adult file hosts.</p>
@@ -531,7 +530,7 @@
                 <h2 id="speed-title" class="text-2xl font-semibold tracking-tight sm:text-3xl">Speed test & performance</h2>
                 <p class="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">Test download speeds from each provider's own network.</p>
             </header>
-            <div data-mount="speed-test-grid"></div>
+            <div class="@container" data-mount="speed-test-grid"></div>
             <div class="mt-4">
                 <div role="status" class="flex items-start gap-3 rounded-md border border-info/30 bg-info-muted/70 px-4 py-3 text-sm leading-relaxed text-foreground">
                     <svg class="h-5 w-5 shrink-0 text-info" aria-hidden="true"><use href="#i-info"/></svg>
@@ -546,7 +545,7 @@
                 <h2 id="status-title" class="text-2xl font-semibold tracking-tight sm:text-3xl">Service status</h2>
                 <p class="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">Official status pages, uptime history, and supported-host lists for all services.</p>
             </header>
-            <div data-mount="status-grid"></div>
+            <div class="@container" data-mount="status-grid"></div>
             <div class="mt-4">
                 <div role="status" class="flex items-start gap-3 rounded-md border border-primary/25 bg-primary/[0.04] px-4 py-3 text-sm leading-relaxed text-foreground">
                     <svg class="h-5 w-5 shrink-0 text-primary" aria-hidden="true"><use href="#i-lightbulb"/></svg>
@@ -576,7 +575,7 @@
                 <h2 id="resources-title" class="text-2xl font-semibold tracking-tight sm:text-3xl">Tools, apps, & community resources</h2>
                 <p class="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">Apps, add-ons, and communities that work with debrid services.</p>
             </header>
-            <div class="space-y-2" data-mount="resource-groups"></div>
+            <div class="@container space-y-2" data-mount="resource-groups"></div>
             <div class="mt-8">
                 <div role="status" class="flex items-start gap-3 rounded-md border border-primary/25 bg-primary/[0.04] px-4 py-3 text-sm leading-relaxed text-foreground">
                     <svg class="h-5 w-5 shrink-0 text-primary" aria-hidden="true"><use href="#i-lightbulb"/></svg>
@@ -591,7 +590,7 @@
                 <h2 id="disclaimers-title" class="text-2xl font-semibold tracking-tight sm:text-3xl">Important information</h2>
                 <p class="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">We update this regularly, but services change fast — verify details on official sites.</p>
             </header>
-            <div data-mount="disclaimer-cards"></div>
+            <div class="@container" data-mount="disclaimer-cards"></div>
             <div class="mt-6 space-y-3">
                 <div role="alert" class="flex items-start gap-3 rounded-md border border-warning/40 bg-warning-muted/70 px-4 py-3 text-sm leading-relaxed text-foreground">
                     <svg class="h-5 w-5 shrink-0 text-warning" aria-hidden="true"><use href="#i-alert-triangle"/></svg>
@@ -650,7 +649,7 @@
         </div>
     </footer>
 
-    <button id="back-to-top" type="button" aria-label="Back to top" tabindex="-1" class="fixed bottom-5 right-5 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-input bg-background text-foreground opacity-0 ring-1 ring-foreground/5 transition-all duration-300 ease-out translate-y-2 pointer-events-none hover:-translate-y-1 hover:bg-accent hover:text-accent-foreground hover:shadow-lg hover:shadow-foreground/10 sm:bottom-6 sm:right-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+    <button id="back-to-top" type="button" aria-label="Back to top" class="fixed bottom-5 right-5 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-input bg-background text-foreground ring-1 ring-foreground/5 transition-colors hover:bg-accent hover:text-accent-foreground hover:shadow-lg hover:shadow-foreground/10 sm:bottom-6 sm:right-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
         <svg class="h-5 w-5" aria-hidden="true"><use href="#i-arrow-up"/></svg>
     </button>
 </body>

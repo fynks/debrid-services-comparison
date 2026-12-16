@@ -126,6 +126,15 @@ self.addEventListener('fetch',e=>{
     url.pathname.startsWith('/fonts/')||
     STATIC_EXT_RE.test(url.pathname);
   if(isStatic){
+    // Stale-while-revalidate: cached assets answer immediately, and a
+    // background revalidation refreshes the cache for the next visit.
+    e.waitUntil(caches.open(STATIC_CACHE).then(async cache=>{
+      if(!(await cache.match(req)))return;
+      try{
+        const res=await fetch(req);
+        if(res&&(res.ok||res.type==='opaque'))cache.put(req,res.clone());
+      }catch{}
+    }));
     e.respondWith((async()=>{
       const cache=await caches.open(STATIC_CACHE);
       const cached=await cache.match(req);

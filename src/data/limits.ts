@@ -14,7 +14,7 @@ export interface ServiceLimitRow {
   apiLimits: string;
 }
 
-export const SERVICE_LIMITS: ServiceLimitRow[] = [
+export const SERVICE_LIMITS = [
   {
     service: 'AllDebrid',
     slots: '30 active magnets (1,000 total)',
@@ -123,4 +123,4 @@ export const SERVICE_LIMITS: ServiceLimitRow[] = [
     freeTier: '1 download per 30 days for eligible accounts',
     apiLimits: 'Not published',
   },
-];
+] satisfies ServiceLimitRow[];

@@ -6,7 +6,7 @@
 // starts blurred behind an age gate.
 
 import { esc, icon } from '../dom.ts';
-import { extractHostnameFromURL, normalizeHostname, similarityScore } from '../search.ts';
+import { extractHostnameFromURL, normalizeHostname, normalizeText, similarityScore } from '../search.ts';
 import { SERVICES, type ServiceId } from '../data/services.ts';
 import type { OptimizedHostsData } from '../types.ts';
 
@@ -29,7 +29,7 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
 
   const entries: HostEntry[] = Object.entries(data.supported).map(([host, mask]) => ({
     host,
-    lower: host.toLowerCase(),
+    lower: normalizeText(host),
     norm: normalizeHostname(host),
     mask,
   }));
@@ -41,11 +41,31 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
       ? 'Search adult hosts or paste a URL…'
       : `Search ${hostCount} hosts or paste a URL…`;
 
+  // Search text is mirrored to the URL so a filtered view can be shared or
+  // reloaded. File and adult tables use distinct params (?q= and ?aq=).
+  const QUERY_PARAM = source === 'adult' ? 'aq' : 'q';
+  const readQuery = (): string =>
+    new URLSearchParams(window.location.search).get(QUERY_PARAM) ?? '';
+
   const state: { query: string; sort: Sort; expanded: boolean } = {
-    query: '',
+    query: readQuery(),
     sort: { key: 'host', dir: 'asc' },
     expanded: false,
   };
+
+  function syncQuery(): void {
+    const params = new URLSearchParams(window.location.search);
+    const term = state.query.trim();
+    if (term) params.set(QUERY_PARAM, term);
+    else params.delete(QUERY_PARAM);
+    const query = params.toString();
+    const hash = window.location.hash;
+    try {
+      window.history.replaceState(null, '', query ? `?${query}${hash}` : `${window.location.pathname}${hash}`);
+    } catch {
+      /* Safari throttles history updates; the filter still works. */
+    }
+  }
 
   // ---- static shell (built once; only thead/tbody/counter repaint) ----
   slot.innerHTML = `
@@ -55,7 +75,7 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
       ${icon('search', 'pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground')}
       <input type="search" id="${source}-host-search" name="${source}-host-search"
         class="flex h-11 w-full rounded-md border border-input bg-background px-3 py-1 pl-8 pr-8 text-sm shadow-none sm:h-9 transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1"
-        placeholder="${esc(placeholder)}" aria-label="${esc(label)}" aria-controls="${source}-hosts-region">
+        placeholder="${esc(placeholder)}" aria-label="${esc(label)}" aria-controls="${source}-hosts-region" enterkeyhint="search">
       <button type="button" data-clear aria-label="Clear search" style="display: none"
         class="absolute right-0 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground sm:right-1.5 sm:h-6 sm:w-6">
         ${icon('x', 'h-3.5 w-3.5')}
@@ -65,11 +85,12 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
       class="mx-auto w-fit rounded-full border border-border bg-card px-3 py-0.5 text-center text-xs text-muted-foreground tabular-nums"></p>
   </div>
   <div class="relative">
-    <div id="${source}-hosts-region" role="region" aria-live="polite" aria-label="${esc(label)}"
+    <div id="${source}-hosts-region" role="region" aria-label="${esc(label)}"
       class="relative z-0 overflow-x-auto rounded-lg border border-border bg-card${source === 'adult' ? ' blur-sm' : ''}"
       ${source === 'adult' ? 'inert aria-hidden="true"' : ''}>
       <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 z-30 w-8 bg-gradient-to-l from-card to-transparent md:hidden"></div>
       <table class="w-full min-w-max text-sm tabular-nums" aria-label="${esc(label)}">
+        <caption class="sr-only">${esc(label)}</caption>
         <thead></thead><tbody></tbody>
       </table>
     </div>
@@ -98,10 +119,15 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
   const bottom = slot.querySelector<HTMLElement>('[data-bottom]')!;
 
   // ---- interactions (delegated) ----
+  if (state.query) {
+    input.value = state.query;
+    clearBtn.style.display = 'inline-flex';
+  }
   let rafId = 0;
   input.addEventListener('input', () => {
     state.query = input.value;
     clearBtn.style.display = state.query ? 'inline-flex' : 'none';
+    syncQuery();
     cancelAnimationFrame(rafId);
     rafId = requestAnimationFrame(render);
   });
@@ -111,6 +137,7 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
       input.value = '';
       state.query = '';
       clearBtn.style.display = 'none';
+      syncQuery();
       render();
     } else if (target?.closest?.('[data-load-all]')) {
       state.expanded = true;
@@ -195,7 +222,7 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
           .sort((a, b) => b.score - a.score)
           .map((m) => m.entry);
       } else {
-        const needle = term.toLowerCase();
+        const needle = normalizeText(term);
         filtered = sorted().filter((entry) => entry.lower.includes(needle));
       }
     }

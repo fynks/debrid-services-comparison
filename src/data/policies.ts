@@ -20,7 +20,7 @@ const link = (href: string, label: string): Doc => ({ kind: 'link', href, label 
 const note = (text: string): Doc => ({ kind: 'note', text });
 const none: Doc = { kind: 'none' };
 
-export const POLICY_ROWS: PolicyRow[] = [
+export const POLICY_ROWS = [
   {
     service: 'AllDebrid',
     terms: link('https://alldebrid.com/tos/', 'Terms'),
@@ -105,7 +105,7 @@ export const POLICY_ROWS: PolicyRow[] = [
     refund: link('https://members.cocoleech.com/refund-policy', '14-day money-back'),
     support: link('https://members.cocoleech.com/support', 'Support'),
   },
-];
+] satisfies PolicyRow[];
 
 export const USENET_SUPPORT: Array<{ service: ServiceId; supported: boolean }> = [
   { service: 'AllDebrid', supported: false },

@@ -31,7 +31,6 @@ import {
   initMobileNav,
   initScrollSpy,
   initBackToTop,
-  handleDeepLinks,
   registerServiceWorker,
 } from './ui.ts';
 
@@ -82,6 +81,5 @@ initMobileNav();
 initScrollSpy();
 initBackToTop();
 
-// ---- 4. Hash deep links + service worker ----
-handleDeepLinks();
+// ---- 4. Service worker (deep links are native) ----
 registerServiceWorker();

@@ -6,7 +6,7 @@ import { SPEED_TEST_LINKS, STATUS_LINKS } from '../data/policies.ts';
 import { RESOURCE_GROUPS } from '../data/resources.ts';
 import type { IconName } from '../types.ts';
 
-const GRID = 'grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3';
+const GRID = 'grid grid-cols-1 gap-3 @md:grid-cols-2 @3xl:grid-cols-3';
 
 export function initStatusGrid(slot: HTMLElement | null): void {
   if (!slot) return;

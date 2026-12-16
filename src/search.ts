@@ -45,10 +45,17 @@ export function extractHostnameFromURL(input: string): string | null {
   return parts.at(-2) ?? null;
 }
 
+/** Case-fold and strip diacritics so "Méga" matches "mega". */
+export function normalizeText(value: string): string {
+  return value
+    .normalize('NFKD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLocaleLowerCase();
+}
+
 /** Strip non-alphanumerics, common host prefixes, and trailing digits. */
 export function normalizeHostname(hostname: string): string {
-  return hostname
-    .toLowerCase()
+  return normalizeText(hostname)
     .replace(NON_ALNUM_RE, '')
     .replace(HOST_PREFIX_RE, '')
     .replace(TRAILING_DIGITS_RE, '');

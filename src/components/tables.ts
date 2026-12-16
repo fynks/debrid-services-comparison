@@ -26,6 +26,7 @@ export function initPricingTable(slot: HTMLElement | null): void {
   slot.innerHTML = `
 <div class="${WRAP}">
   <table class="${TABLE} tabular-nums" aria-label="Pricing comparison">
+    <caption class="sr-only">Pricing comparison</caption>
     <thead><tr class="border-b border-border bg-muted/40">
       ${th('Plan', 'sticky left-0 z-20 border-r border-border bg-muted')}
       ${PRICING_SERVICES.map((s) => th(SERVICES[s].name, 'whitespace-nowrap')).join('')}
@@ -46,7 +47,7 @@ export function initPricingTable(slot: HTMLElement | null): void {
 export function initReferralLinks(slot: HTMLElement | null): void {
   if (!slot) return;
   slot.innerHTML = `
-<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+<div class="grid grid-cols-1 gap-3 @md:grid-cols-2 @4xl:grid-cols-4">
   ${REFERRAL_LINKS.map((ref) => {
     const name = SERVICES[ref.service].name;
     return `<a href="${esc(ref.url)}" target="_blank" rel="noopener noreferrer sponsored"
@@ -81,6 +82,7 @@ export function initLimitsTable(slot: HTMLElement | null): void {
   slot.innerHTML = `
 <div class="${WRAP}">
   <table class="${TABLE}" aria-label="Debrid service limits and restrictions comparison">
+    <caption class="sr-only">Debrid service limits and restrictions comparison</caption>
     <thead><tr class="border-b border-border">
       ${headCell('Service', true)}
       ${columns.map((c) => headCell(c.label, false)).join('')}
@@ -100,6 +102,7 @@ export function initUsenetTable(slot: HTMLElement | null): void {
   slot.innerHTML = `
 <div class="${WRAP}">
   <table class="${TABLE}" aria-label="Usenet support comparison">
+    <caption class="sr-only">Usenet support comparison</caption>
     <thead><tr class="border-b border-border">
       <th scope="col" class="sticky left-0 z-20 border-r border-border bg-muted px-3 py-2 text-left text-xs font-medium text-muted-foreground">Service</th>
       ${USENET_SUPPORT.map((u) => `<th scope="col" class="px-3 py-2 text-center text-xs font-medium text-muted-foreground">${esc(SERVICES[u.service].name)}</th>`).join('')}
@@ -132,6 +135,7 @@ export function initPoliciesTable(slot: HTMLElement | null): void {
   slot.innerHTML = `
 <div class="${WRAP}">
   <table class="${TABLE}" aria-label="Policies and legal information">
+    <caption class="sr-only">Policies and legal information</caption>
     <thead><tr class="border-b border-border">
       ${th('Service', 'sticky left-0 z-20 border-r border-border bg-muted')}
       ${['Terms', 'Privacy', 'Refund', 'Support'].map((label) => th(label)).join('')}

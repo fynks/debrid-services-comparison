@@ -26,7 +26,7 @@ export const PRICING_SERVICES: ServiceId[] = [
   'Cocoleech',
 ];
 
-export const PRICING_ROWS: PricingRow[] = [
+export const PRICING_ROWS = [
   {
     plan: 'Free / Trial',
     cells: {
@@ -120,7 +120,7 @@ export const PRICING_ROWS: PricingRow[] = [
       Cocoleech: '$79.99 (one-time)',
     },
   },
-];
+] satisfies PricingRow[];
 
 export const REFERRAL_LINKS: Array<{
   service: ServiceId;

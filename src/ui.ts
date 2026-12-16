@@ -1,9 +1,19 @@
 // Page chrome: theme toggle, mobile drawer, scroll-spy, back-to-top button,
-// hash deep links, and service worker registration. All of these widgets are
-// static markup in index.html; this module only wires their behaviour.
+// and service worker registration. All of these widgets are static markup in
+// index.html; this module only wires their behaviour. Hash deep links are
+// native (sections are static, anchored with scroll-padding-top + smooth).
 
 const THEME_KEY = 'theme';
 const SCROLL_SPY_LINE = 120; // sticky header height + breathing room
+
+function storedTheme(): 'light' | 'dark' | null {
+  try {
+    const value = window.localStorage.getItem(THEME_KEY);
+    return value === 'light' || value === 'dark' ? value : null;
+  } catch {
+    return null;
+  }
+}
 
 export function initThemeToggle(): void {
   const btn = document.getElementById('theme-toggle');
@@ -18,8 +28,24 @@ export function initThemeToggle(): void {
   paint(getTheme());
   btn.addEventListener('click', () => {
     const next = getTheme() === 'dark' ? 'light' : 'dark';
-    setTheme(next);
-    paint(next);
+    const commit = (): void => {
+      setTheme(next);
+      paint(next);
+    };
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced && typeof document.startViewTransition === 'function') {
+      document.startViewTransition(commit);
+    } else {
+      commit();
+    }
+  });
+
+  // Follow OS scheme changes unless the user picked a theme explicitly.
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    if (storedTheme()) return;
+    const theme = e.matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+    paint(theme);
   });
 }
 
@@ -31,7 +57,6 @@ function getTheme(): 'light' | 'dark' {
 
 function setTheme(theme: 'light' | 'dark'): void {
   document.documentElement.setAttribute('data-theme', theme);
-  document.documentElement.style.colorScheme = theme;
   try {
     window.localStorage.setItem(THEME_KEY, theme);
   } catch {
@@ -65,21 +90,24 @@ export function initMobileNav(): void {
 }
 
 export function initScrollSpy(): void {
-  const links = document.querySelectorAll('[data-nav-link]');
-  const sections = [
-    ...new Set([...links].map((a) => (a as HTMLElement).dataset.navLink)),
-  ]
-    .map((id) => document.getElementById(id ?? ''))
+  const links = [...document.querySelectorAll<HTMLElement>('[data-nav-link]')];
+  const ids = [...new Set(links.map((a) => a.dataset.navLink ?? ''))];
+  const sections = ids
+    .map((id) => document.getElementById(id))
     .filter((el): el is HTMLElement => el !== null);
   if (!links.length || !sections.length) return;
 
-  /** section id -> has its top edge passed the highlight line? */
-  const reached = new Set<string>();
+  let activeId: string | null = null;
   const paint = (): void => {
+    // Last section whose top edge has crossed the highlight line.
     let active = '';
-    for (const sec of sections) if (reached.has(sec.id)) active = sec.id;
+    for (const sec of sections) {
+      if (sec.getBoundingClientRect().top <= SCROLL_SPY_LINE) active = sec.id;
+    }
+    if (active === activeId) return;
+    activeId = active;
     for (const a of links) {
-      const isActive = (a as HTMLElement).dataset.navLink === active;
+      const isActive = a.dataset.navLink === active;
       a.classList.toggle('text-foreground', isActive);
       a.classList.toggle('text-muted-foreground', !isActive);
       a.classList.toggle('bg-accent', isActive);
@@ -88,55 +116,29 @@ export function initScrollSpy(): void {
     }
   };
 
-  // Shrink the root so it starts at the highlight line; sections above it are
-  // reported as not intersecting, but their (negative) top still marks them as
-  // reached — which keeps the last-passed section highlighted once it has
-  // scrolled out of view.
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.boundingClientRect.top <= SCROLL_SPY_LINE) reached.add(entry.target.id);
-        else reached.delete(entry.target.id);
-      }
+  let raf = 0;
+  const onScroll = (): void => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
       paint();
-    },
-    { rootMargin: `-${SCROLL_SPY_LINE}px 0px 0px 0px`, threshold: 0 }
-  );
-  for (const sec of sections) observer.observe(sec);
+    });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('hashchange', onScroll);
+  paint();
 }
 
 export function initBackToTop(): void {
   const btn = document.getElementById('back-to-top');
   if (!btn) return;
-
-  let visible = false;
-  const paint = (): void => {
-    const next = window.scrollY > 600;
-    if (next === visible) return;
-    visible = next;
-    btn.classList.toggle('opacity-100', next);
-    btn.classList.toggle('translate-y-0', next);
-    btn.classList.toggle('pointer-events-auto', next);
-    btn.classList.toggle('opacity-0', !next);
-    btn.classList.toggle('translate-y-2', !next);
-    btn.classList.toggle('pointer-events-none', !next);
-    btn.tabIndex = next ? 0 : -1;
-  };
-
+  // Visibility is handled by a CSS scroll-driven animation; only the click
+  // behaviour needs JS.
   btn.addEventListener('click', () => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
   });
-  window.addEventListener('scroll', paint, { passive: true });
-  paint();
-}
-
-/** Scroll to the section named in the URL hash once components have mounted. */
-export function handleDeepLinks(): void {
-  if (!window.location.hash) return;
-  setTimeout(() => {
-    document.querySelector(window.location.hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, 50);
 }
 
 /** Register the PWA service worker. Silent on failure — it is a progressive enhancement. */
