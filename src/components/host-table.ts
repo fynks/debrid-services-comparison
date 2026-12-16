@@ -251,6 +251,7 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
 
   // ---- rendering ----
   let highlightTerm = '';
+  let autoOpenHosts = new Set<string>();
   function highlightHost(host: string): string {
     if (!highlightTerm) return esc(host);
     const escapedTerm = highlightTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -323,7 +324,7 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
       })
       .join('');
     const count = supported.length;
-    return `<details class="group rounded-lg border border-border bg-card">
+    return `<details class="group rounded-lg border border-border bg-card"${autoOpenHosts.has(entry.host) ? ' open' : ''}>
       <summary class="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-3 [&::-webkit-details-marker]:hidden">
         <span class="min-w-0 truncate text-sm font-medium text-foreground">${highlightHost(entry.host)}</span>
         <span class="flex shrink-0 items-center gap-1 text-2xs tabular-nums text-muted-foreground">${count} service${count === 1 ? '' : 's'}
@@ -358,6 +359,27 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
 
     const showAll = state.expanded || term !== '';
     const visible = showAll ? filtered : filtered.slice(0, initialLimit);
+
+    // On mobile, expand exact matches, or the closest match when none is exact.
+    autoOpenHosts = new Set<string>();
+    if (term && filtered.length > 0) {
+      const needle = normalizeText(term);
+      const exact = filtered.filter((entry) => normalizeText(entry.host) === needle);
+      if (exact.length > 0) {
+        for (const entry of exact) autoOpenHosts.add(entry.host);
+      } else {
+        let best = filtered[0]!;
+        let bestScore = similarityScore(best.lower, needle);
+        for (const entry of filtered) {
+          const score = similarityScore(entry.lower, needle);
+          if (score > bestScore) {
+            best = entry;
+            bestScore = score;
+          }
+        }
+        autoOpenHosts.add(best.host);
+      }
+    }
 
     counter.textContent = term !== ''
       ? `${filtered.length} of ${hostCount} host${filtered.length === 1 ? '' : 's'}`
