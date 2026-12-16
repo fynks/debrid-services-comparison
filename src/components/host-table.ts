@@ -27,6 +27,40 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
   const services = data.services;
   const serviceIndex = new Map<ServiceId, number>(services.map((s, i) => [s, i]));
 
+  const STORAGE_KEY = `host-table:${source}`;
+  let stored: { sort?: Sort; expanded?: boolean } = {};
+  try {
+    stored = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? '{}') as typeof stored;
+  } catch {
+    /* storage unavailable or malformed */
+  }
+  const storedSort: Sort =
+    stored.sort &&
+    (stored.sort.key === 'host' || (services as string[]).includes(stored.sort.key)) &&
+    (stored.sort.dir === 'asc' || stored.sort.dir === 'desc')
+      ? stored.sort
+      : { key: 'host', dir: 'asc' };
+  const saveState = (): void => {
+    try {
+      window.localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ sort: state.sort, expanded: state.expanded })
+      );
+    } catch {
+      /* storage unavailable */
+    }
+  };
+
+  let ageConfirmed = false;
+  if (source === 'adult') {
+    try {
+      ageConfirmed = window.sessionStorage.getItem('adult-age-ok') === '1';
+    } catch {
+      /* storage unavailable */
+    }
+  }
+  const gated = source === 'adult' && !ageConfirmed;
+
   const entries: HostEntry[] = Object.entries(data.supported).map(([host, mask]) => ({
     host,
     lower: normalizeText(host),
@@ -47,8 +81,8 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
 
   const state: { query: string; sort: Sort; expanded: boolean } = {
     query: new URLSearchParams(window.location.search).get(QUERY_PARAM) ?? '',
-    sort: { key: 'host', dir: 'asc' },
-    expanded: false,
+    sort: storedSort,
+    expanded: stored.expanded === true,
   };
 
   function syncQuery(): void {
@@ -83,16 +117,19 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
       class="mx-auto w-fit rounded-full border border-border bg-card px-3 py-0.5 text-center text-xs text-muted-foreground tabular-nums"></p>
   </div>
   <div class="relative">
-    <div id="${source}-hosts-region" role="region" aria-label="${esc(label)}"
-      class="relative z-0 overflow-x-auto rounded-lg border border-border bg-card${source === 'adult' ? ' blur-sm' : ''}"
-      ${source === 'adult' ? 'inert aria-hidden="true"' : ''}>
+    <div id="${source}-hosts-region" data-host-surface="${source}" role="region" aria-label="${esc(label)}"
+      class="relative z-0 hidden overflow-x-auto rounded-lg border border-border bg-card sm:block${gated ? ' blur-sm' : ''}"
+      ${gated ? 'inert aria-hidden="true"' : ''}>
       <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 z-30 w-8 bg-gradient-to-l from-card to-transparent md:hidden"></div>
       <table class="w-full min-w-max text-sm tabular-nums" aria-label="${esc(label)}">
         <caption class="sr-only">${esc(label)}</caption>
         <thead></thead><tbody></tbody>
       </table>
     </div>
-    ${source === 'adult' ? `
+    <div data-host-surface="${source}" data-mobile-list role="region" aria-label="${esc(label)}"
+      class="space-y-2 sm:hidden${gated ? ' blur-sm' : ''}"
+      ${gated ? 'inert aria-hidden="true"' : ''}></div>
+    ${gated ? `
     <div data-age-gate class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 rounded-lg bg-background/75 px-4 text-center backdrop-blur-sm"
       role="group" aria-label="Age confirmation">
       <p class="text-sm font-medium text-foreground">Confirm you are 18 or older to view these hosts.</p>
@@ -115,6 +152,15 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
   const thead = slot.querySelector('thead')!;
   const tbody = slot.querySelector('tbody')!;
   const bottom = slot.querySelector<HTMLElement>('[data-bottom]')!;
+  const mobileList = slot.querySelector<HTMLElement>('[data-mobile-list]')!;
+
+  // Phones render compact expandable cards; tablet/desktop keep the matrix.
+  const mobileMql = window.matchMedia('(max-width: 639px)');
+  let isMobile = mobileMql.matches;
+  mobileMql.addEventListener('change', () => {
+    isMobile = mobileMql.matches;
+    render();
+  });
 
   // ---- interactions (delegated) ----
   if (state.query) {
@@ -146,12 +192,19 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
       render();
     } else if (target?.closest?.('[data-load-all]')) {
       state.expanded = true;
+      saveState();
       render();
     } else if (target?.closest?.('[data-age-confirm]')) {
-      const region = slot.querySelector<HTMLElement>(`#${source}-hosts-region`)!;
-      region.classList.remove('blur-sm');
-      region.inert = false;
-      region.removeAttribute('aria-hidden');
+      try {
+        window.sessionStorage.setItem('adult-age-ok', '1');
+      } catch {
+        /* storage unavailable */
+      }
+      for (const surface of slot.querySelectorAll<HTMLElement>('[data-host-surface]')) {
+        surface.classList.remove('blur-sm');
+        surface.inert = false;
+        surface.removeAttribute('aria-hidden');
+      }
       slot.querySelector('[data-age-gate]')?.remove();
     } else {
       const btn = target?.closest?.<HTMLElement>('[data-sort]');
@@ -161,6 +214,7 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
           state.sort.key === key
             ? { key, dir: state.sort.dir === 'asc' ? 'desc' : 'asc' }
             : { key, dir: 'asc' };
+        saveState();
         render();
       }
     }
@@ -256,6 +310,29 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
     </tr>`;
   }
 
+  function mobileCardHtml(entry: HostEntry): string {
+    const supported = services.filter((_, idx) => (entry.mask & (1 << idx)) !== 0);
+    const chips = supported
+      .map((service) => {
+        const name = SERVICES[service].name;
+        const url = SERVICES[service].statusPage;
+        const content = `${icon('check', 'h-3 w-3 shrink-0')}${esc(name)}`;
+        return url
+          ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-md border border-transparent bg-success-muted px-2 py-1 text-2xs font-medium text-success focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1">${content}</a>`
+          : `<span class="inline-flex items-center gap-1 rounded-md border border-transparent bg-success-muted px-2 py-1 text-2xs font-medium text-success">${content}</span>`;
+      })
+      .join('');
+    const count = supported.length;
+    return `<details class="group rounded-lg border border-border bg-card">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-3 [&::-webkit-details-marker]:hidden">
+        <span class="min-w-0 truncate text-sm font-medium text-foreground">${highlightHost(entry.host)}</span>
+        <span class="flex shrink-0 items-center gap-1 text-2xs tabular-nums text-muted-foreground">${count} service${count === 1 ? '' : 's'}
+          ${icon('chevron-down', 'h-4 w-4 transition-transform group-open:rotate-180')}</span>
+      </summary>
+      <div class="flex flex-wrap gap-1.5 border-t border-border p-3">${chips || '<span class="text-xs text-muted-foreground">No services listed</span>'}</div>
+    </details>`;
+  }
+
   function render(): void {
     // Filter (fuzzy URL match > substring), preserving the current sort order.
     const term = state.query.trim();
@@ -291,6 +368,7 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
       ${services.map((s) => sortTh(SERVICES[s].name, s, false, 'text-center')).join('')}
     </tr>`;
 
+    let emptyMessage = `<p class="px-4 py-16 text-center text-sm text-muted-foreground">No hosts match your search.</p>`;
     if (visible.length === 0) {
       let suggestions: HostEntry[] = [];
       if (term) {
@@ -302,20 +380,29 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
           .filter((m) => m.score > 20)
           .map((m) => m.entry);
       }
-      tbody.innerHTML =
-        suggestions.length > 0
-          ? `<tr><td colspan="${services.length + 1}" class="px-4 py-12 text-center text-sm text-muted-foreground">
-              <p>No hosts match your search. Did you mean:</p>
-              <div class="mt-3 flex flex-wrap justify-center gap-2">${suggestions
-                .map(
-                  (entry) =>
-                    `<button type="button" data-suggest="${esc(entry.host)}" class="rounded-md border border-input bg-background px-2.5 py-1.5 text-xs font-medium hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1">${esc(entry.host)}</button>`
-                )
-                .join('')}</div>
-            </td></tr>`
-          : `<tr><td colspan="${services.length + 1}" class="px-4 py-16 text-center text-sm text-muted-foreground">No hosts match your search.</td></tr>`;
+      if (suggestions.length > 0) {
+        emptyMessage = `<div class="px-4 py-12 text-center text-sm text-muted-foreground">
+          <p>No hosts match your search. Did you mean:</p>
+          <div class="mt-3 flex flex-wrap justify-center gap-2">${suggestions
+            .map(
+              (entry) =>
+                `<button type="button" data-suggest="${esc(entry.host)}" class="rounded-md border border-input bg-background px-2.5 py-1.5 text-xs font-medium hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1">${esc(entry.host)}</button>`
+            )
+            .join('')}</div>
+        </div>`;
+      }
+    }
+
+    if (isMobile) {
+      tbody.innerHTML = '';
+      mobileList.innerHTML =
+        visible.length === 0 ? emptyMessage : visible.map(mobileCardHtml).join('');
     } else {
-      tbody.innerHTML = visible.map(rowHtml).join('');
+      mobileList.innerHTML = '';
+      tbody.innerHTML =
+        visible.length === 0
+          ? `<tr><td colspan="${services.length + 1}">${emptyMessage}</td></tr>`
+          : visible.map(rowHtml).join('');
     }
 
     bottom.innerHTML =

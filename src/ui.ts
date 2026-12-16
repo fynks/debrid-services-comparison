@@ -85,26 +85,31 @@ function setTheme(theme: 'light' | 'dark'): void {
 
 export function initMobileNav(): void {
   const toggle = document.getElementById('mobile-nav-toggle');
-  const drawer = document.getElementById('mobile-nav');
+  const drawer = document.getElementById('mobile-nav') as HTMLDialogElement | null;
   if (!toggle || !drawer) return;
 
   toggle.setAttribute('aria-controls', 'mobile-nav');
-  const setOpen = (open: boolean): void => {
-    drawer.classList.toggle('hidden', !open);
-    toggle.setAttribute('aria-expanded', String(open));
+  const close = (): void => {
+    if (drawer.open) drawer.close();
   };
-
-  toggle.addEventListener('click', () => setOpen(drawer.classList.contains('hidden')));
-  drawer.addEventListener('click', (e) => {
-    if ((e.target as Element | null)?.closest?.('a[href^="#"]')) setOpen(false);
-  });
-  // Escape closes the drawer and returns focus to the toggle so keyboard
-  // users are not stranded after dismissing it.
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !drawer.classList.contains('hidden')) {
-      setOpen(false);
-      toggle.focus();
+  toggle.addEventListener('click', () => {
+    if (drawer.open) {
+      close();
+      return;
     }
+    if (typeof drawer.showModal === 'function') drawer.showModal();
+    else drawer.setAttribute('open', '');
+    toggle.setAttribute('aria-expanded', 'true');
+  });
+  // Native <dialog> handles focus trap, Escape, and backdrop; clicking the
+  // backdrop (the dialog element itself) or a link closes it.
+  drawer.addEventListener('click', (e) => {
+    const target = e.target as Element | null;
+    if (target === drawer || target?.closest?.('a[href^="#"]')) close();
+  });
+  drawer.addEventListener('close', () => {
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.focus();
   });
 }
 
