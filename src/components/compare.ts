@@ -23,6 +23,7 @@ export function initServiceComparison(slot: HTMLElement | null, data: OptimizedH
 
   let a: ServiceId | '' = readSelection('compare');
   let b: ServiceId | '' = readSelection('with');
+  let diffOnly = new URLSearchParams(window.location.search).get('diff') === '1';
 
   function readSelection(param: string): ServiceId | '' {
     const value = new URLSearchParams(window.location.search).get(param);
@@ -53,6 +54,10 @@ export function initServiceComparison(slot: HTMLElement | null, data: OptimizedH
   </div>
   <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-x-3 gap-y-2 text-center">
     <p data-status aria-live="polite" class="min-w-0 flex-1 text-xs text-muted-foreground"></p>
+    <label data-diff-toggle class="inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-md px-2 text-xs font-medium sm:h-8 text-muted-foreground hover:bg-accent hover:text-accent-foreground">
+      <input type="checkbox" data-diff class="h-3.5 w-3.5 accent-primary"${diffOnly ? ' checked' : ''}>
+      Differences only
+    </label>
     <button type="button" data-copy
       class="inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md px-3 text-xs font-medium sm:h-8 text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1">
       ${icon('external-link', 'h-3.5 w-3.5')}<span data-copy-label>Copy link</span></button>
@@ -65,6 +70,8 @@ export function initServiceComparison(slot: HTMLElement | null, data: OptimizedH
 
   const statusText = slot.querySelector<HTMLElement>('[data-status]')!;
   const resetBtn = slot.querySelector<HTMLButtonElement>('[data-reset]')!;
+  const diffToggle = slot.querySelector<HTMLElement>('[data-diff-toggle]')!;
+  const diffInput = slot.querySelector<HTMLInputElement>('[data-diff]')!;
   const copyBtn = slot.querySelector<HTMLButtonElement>('[data-copy]')!;
   const copyLabel = slot.querySelector<HTMLElement>('[data-copy-label]')!;
   const firstSelect = slot.querySelector<HTMLSelectElement>('#compare-first')!;
@@ -84,6 +91,11 @@ export function initServiceComparison(slot: HTMLElement | null, data: OptimizedH
   resetBtn.addEventListener('click', () => {
     a = '';
     b = '';
+    syncUrl();
+    render();
+  });
+  diffInput.addEventListener('change', () => {
+    diffOnly = diffInput.checked;
     syncUrl();
     render();
   });
@@ -109,6 +121,8 @@ export function initServiceComparison(slot: HTMLElement | null, data: OptimizedH
   window.addEventListener('popstate', () => {
     a = readSelection('compare');
     b = readSelection('with');
+    diffOnly = new URLSearchParams(window.location.search).get('diff') === '1';
+    diffInput.checked = diffOnly;
     const first = slot.querySelector<HTMLSelectElement>('#compare-first');
     const second = slot.querySelector<HTMLSelectElement>('#compare-second');
     if (first) first.value = a;
@@ -123,6 +137,7 @@ export function initServiceComparison(slot: HTMLElement | null, data: OptimizedH
 
     resetBtn.style.display = a !== '' || b !== '' ? '' : 'none';
     copyBtn.style.display = sel.kind === 'pair' ? '' : 'none';
+    diffToggle.style.display = sel.kind === 'pair' ? '' : 'none';
 
     switch (sel.kind) {
       case 'incomplete':
@@ -142,6 +157,7 @@ export function initServiceComparison(slot: HTMLElement | null, data: OptimizedH
           b: (mask & (1 << serviceIndex.get(sel.b)!)) !== 0,
         }));
         const count = (f: (r: (typeof rows)[number]) => boolean) => rows.filter(f).length;
+        const visibleRows = diffOnly ? rows.filter((r) => r.a !== r.b) : rows;
         body.innerHTML = `
 <div class="grid grid-cols-1 gap-3 pb-4 @xl:grid-cols-3">
   ${statCard('Both', count((r) => r.a && r.b), 'border-success/30 bg-success-muted/40')}
@@ -157,7 +173,11 @@ export function initServiceComparison(slot: HTMLElement | null, data: OptimizedH
       ${th(SERVICES[sel.b].name, 'text-center')}
       ${th('Status')}
     </tr></thead>
-    <tbody>${rows.map((r) => rowHtml(r, sel)).join('')}</tbody>
+    <tbody>${
+      visibleRows.length > 0
+        ? visibleRows.map((r) => rowHtml(r, sel)).join('')
+        : `<tr><td colspan="4" class="px-4 py-10 text-center text-sm text-muted-foreground">No differences: both services cover the same hosts.</td></tr>`
+    }</tbody>
   </table>
 </div>`;
       }
@@ -181,6 +201,8 @@ export function initServiceComparison(slot: HTMLElement | null, data: OptimizedH
     else params.delete('compare');
     if (b) params.set('with', b);
     else params.delete('with');
+    if (diffOnly) params.set('diff', '1');
+    else params.delete('diff');
     const query = params.toString();
     const hash = window.location.hash;
     try {
