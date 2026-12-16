@@ -102,7 +102,7 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
   // ---- static shell (built once; only thead/tbody/counter repaint) ----
   slot.innerHTML = `
 <div class="space-y-4">
-  <div class="flex flex-col items-center gap-3">
+  <div class="-mx-4 sticky top-14 z-20 flex flex-col items-center gap-3 bg-muted/95 px-4 py-2 backdrop-blur-sm sm:static sm:mx-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
     <div class="relative w-full max-w-md">
       ${icon('search', 'pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground')}
       <input type="search" id="${source}-host-search" name="${source}-host-search"
@@ -115,6 +115,18 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
     </div>
     <p data-counter aria-live="polite"
       class="mx-auto w-fit rounded-full border border-border bg-card px-3 py-0.5 text-center text-xs text-muted-foreground tabular-nums"></p>
+    <div class="flex items-center gap-2 text-xs text-muted-foreground sm:hidden">
+      <label class="flex items-center gap-2">
+        <span>Sort by</span>
+        <select data-mobile-sort aria-label="Sort hosts by"
+          class="h-9 rounded-md border border-input bg-background px-2 pr-7 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1">
+          <option value="host">Host</option>
+          ${services.map((s) => `<option value="${esc(s)}">${esc(SERVICES[s].name)}</option>`).join('')}
+        </select>
+      </label>
+      <button type="button" data-mobile-dir aria-label="Sort ascending"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-input bg-background text-foreground hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1">↑</button>
+    </div>
   </div>
   <div class="relative">
     <div id="${source}-hosts-region" data-host-surface="${source}" role="region" aria-label="${esc(label)}"
@@ -153,6 +165,8 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
   const tbody = slot.querySelector('tbody')!;
   const bottom = slot.querySelector<HTMLElement>('[data-bottom]')!;
   const mobileList = slot.querySelector<HTMLElement>('[data-mobile-list]')!;
+  const mobileSort = slot.querySelector<HTMLSelectElement>('[data-mobile-sort]')!;
+  const mobileDir = slot.querySelector<HTMLButtonElement>('[data-mobile-dir]')!;
 
   // Phones render compact expandable cards; tablet/desktop keep the matrix.
   const mobileMql = window.matchMedia('(max-width: 639px)');
@@ -167,6 +181,16 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
     input.value = state.query;
     clearBtn.style.display = 'inline-flex';
   }
+  mobileSort.addEventListener('change', () => {
+    state.sort = { key: mobileSort.value as SortKey, dir: 'asc' };
+    saveState();
+    render();
+  });
+  mobileDir.addEventListener('click', () => {
+    state.sort = { ...state.sort, dir: state.sort.dir === 'asc' ? 'desc' : 'asc' };
+    saveState();
+    render();
+  });
   let rafId = 0;
   input.addEventListener('input', () => {
     state.query = input.value;
@@ -427,6 +451,9 @@ export function initHostTable(slot: HTMLElement | null, opts: HostTableOptions):
           : visible.map(rowHtml).join('');
     }
 
+    mobileSort.value = state.sort.key;
+    mobileDir.textContent = state.sort.dir === 'asc' ? '↑' : '↓';
+    mobileDir.setAttribute('aria-label', state.sort.dir === 'asc' ? 'Sort ascending' : 'Sort descending');
     bottom.innerHTML =
       !showAll && filtered.length > initialLimit
         ? `<button type="button" data-load-all
