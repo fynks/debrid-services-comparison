@@ -30,6 +30,8 @@ jobs:
           restore-keys: ${{ runner.os }}-bun-
       - run: bun install
       - run: bun run typecheck
+      - run: bun run typecheck:tsc
+      - run: bun run lint
 
   test:
     runs-on: ubuntu-latest

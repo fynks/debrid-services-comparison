@@ -43,13 +43,17 @@ function buildPipelinePlugin(): Plugin {
       isBuild = config.command === 'build';
     },
     buildStart() {
-      optimizeAllHosts();
+      return optimizeAllHosts();
     },
     configureServer(server) {
       for (const inputPath of inputToOutput.keys()) server.watcher.add(inputPath);
       server.watcher.on('change', (changedPath) => {
         const outputPath = inputToOutput.get(path.resolve(changedPath));
-        if (outputPath) optimizeHostsFile(path.resolve(changedPath), outputPath);
+        if (outputPath) {
+          optimizeHostsFile(path.resolve(changedPath), outputPath).catch((error: unknown) => {
+            console.error('[optimize-json]', error);
+          });
+        }
       });
     },
     transformIndexHtml(html) {
