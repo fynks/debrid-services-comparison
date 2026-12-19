@@ -4,7 +4,7 @@ Static, backend-free Vite site comparing debrid services. `index.html` is the sh
 
 ## Commands
 
-- `bun install`
+- `bun install`: install deps; commit the regenerated `bun.lock` when dependencies change (CI installs with `--frozen-lockfile`)
 - `bun run dev`: local dev server
 - `bun test`: Bun's built-in test runner
 - `bun lint`: Bun 1.5's built-in linter (zero config, also wired into `verify`)
