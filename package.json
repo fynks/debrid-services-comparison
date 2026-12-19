@@ -5,20 +5,24 @@
   "type": "module",
   "description": "Compare leading debrid / multi-hoster services for pricing, host coverage, policies & tools.",
   "scripts": {
-    "dev": "vite",
+    "dev": "bun run --bun vite",
     "optimize-json": "bun scripts/optimize-json.ts",
     "pretypecheck": "bun run optimize-json",
     "typecheck": "bun check",
+    "typecheck:tsc": "tsc",
     "pretest": "bun run optimize-json",
     "test": "bun test",
-    "verify": "bun run typecheck && bun run test && bun run build",
-    "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "lint": "bun lint",
+    "verify": "bun run typecheck && bun run typecheck:tsc && bun run lint && bun run test && bun run build",
+    "build": "bun run --bun vite build",
+    "preview": "bun run --bun vite preview --host 0.0.0.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "@types/bun": "^1.5.0",
     "@types/node": "^26.6.12",
     "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
     "vite": "^8.4.4"
   }
 }

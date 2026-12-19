@@ -26,10 +26,12 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: ~/.bun/install/cache
-          key: ${{ runner.os }}-bun-${{ hashFiles('package.json') }}
+          key: ${{ runner.os }}-bun-${{ hashFiles('package.json', 'bun.lock') }}
           restore-keys: ${{ runner.os }}-bun-
-      - run: bun install
+      - run: bun install --frozen-lockfile
       - run: bun run typecheck
+      - run: bun run typecheck:tsc
+      - run: bun run lint
 
   test:
     runs-on: ubuntu-latest
@@ -41,9 +43,9 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: ~/.bun/install/cache
-          key: ${{ runner.os }}-bun-${{ hashFiles('package.json') }}
+          key: ${{ runner.os }}-bun-${{ hashFiles('package.json', 'bun.lock') }}
           restore-keys: ${{ runner.os }}-bun-
-      - run: bun install
+      - run: bun install --frozen-lockfile
       - run: bun run test --coverage
 
   build:
@@ -56,9 +58,9 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: ~/.bun/install/cache
-          key: ${{ runner.os }}-bun-${{ hashFiles('package.json') }}
+          key: ${{ runner.os }}-bun-${{ hashFiles('package.json', 'bun.lock') }}
           restore-keys: ${{ runner.os }}-bun-
-      - run: bun install
+      - run: bun install --frozen-lockfile
       - run: bun run build
       - uses: actions/upload-artifact@v7
         with:

@@ -5,8 +5,7 @@
 // `src/json/*-optimized.json`, where `supported[host]` is a bitmask with bit
 // `i` set when `services[i]` supports the host.
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { basename, dirname, resolve } from 'node:path';
+import { basename, resolve } from 'node:path';
 import { SERVICES, SERVICE_ORDER, type ServiceId } from '../src/data/services.ts';
 import type { OptimizedHostsData } from '../src/types.ts';
 
@@ -30,8 +29,8 @@ function serviceIdOf(rawName: string, sourceFile: string): ServiceId {
   return canonical;
 }
 
-export function optimizeHostsFile(inputPath: string, outputPath: string): void {
-  const rawText = readFileSync(inputPath, 'utf8');
+export async function optimizeHostsFile(inputPath: string, outputPath: string): Promise<void> {
+  const rawText = await Bun.file(inputPath).text();
   const rawData = JSON.parse(rawText) as Record<string, Record<string, unknown>>;
 
   const discovered = new Set<ServiceId>();
@@ -60,9 +59,12 @@ export function optimizeHostsFile(inputPath: string, outputPath: string): void {
 
   const outputData: OptimizedHostsData = { services, hostCount: hosts.length, supported };
   const serialized = JSON.stringify(outputData);
-  mkdirSync(dirname(outputPath), { recursive: true });
-  const updated = (existsSync(outputPath) ? readFileSync(outputPath, 'utf8') : null) !== serialized;
-  if (updated) writeFileSync(outputPath, serialized, 'utf8');
+  // Bun.write creates missing parent directories. Reading the previous payload
+  // through Bun.file skips the write entirely when nothing changed, so the
+  // dev-server watcher doesn't churn on no-op edits.
+  const previous = await Bun.file(outputPath).text().catch(() => null);
+  const updated = previous !== serialized;
+  if (updated) await Bun.write(outputPath, serialized);
 
   const originalBytes = Buffer.byteLength(rawText, 'utf8');
   const optimizedBytes = Buffer.byteLength(serialized, 'utf8');
@@ -74,8 +76,8 @@ export function optimizeHostsFile(inputPath: string, outputPath: string): void {
   );
 }
 
-export function optimizeAllHosts(): void {
-  for (const { input, output } of DEFAULT_TARGETS) optimizeHostsFile(input, output);
+export async function optimizeAllHosts(): Promise<void> {
+  for (const { input, output } of DEFAULT_TARGETS) await optimizeHostsFile(input, output);
 }
 
-if (import.meta.main) optimizeAllHosts();
+if (import.meta.main) await optimizeAllHosts();

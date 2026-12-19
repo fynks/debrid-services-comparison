@@ -1,5 +1,4 @@
 // Data and utility tests. Run with `bun test`.
-import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'bun:test';
 
@@ -16,12 +15,12 @@ import { RESOURCE_GROUPS } from '../src/data/resources';
 import type { OptimizedHostsData } from '../src/types';
 
 const ROOT = resolve(import.meta.dirname, '..');
-const read = (path: string) => readFileSync(resolve(ROOT, path), 'utf8');
-const loadHosts = (name: string): OptimizedHostsData =>
-  JSON.parse(read(`src/json/${name}-optimized.json`));
+const read = (path: string): Promise<string> => Bun.file(resolve(ROOT, path)).text();
+const loadHosts = async (name: string): Promise<OptimizedHostsData> =>
+  JSON.parse(await read(`src/json/${name}-optimized.json`));
 
-const fileHosts = loadHosts('file-hosts');
-const adultHosts = loadHosts('adult-hosts');
+const fileHosts = await loadHosts('file-hosts');
+const adultHosts = await loadHosts('adult-hosts');
 
 describe('Hostname utilities', () => {
   it('extracts hostnames from URLs', () => {
@@ -51,8 +50,8 @@ describe('Optimized host data', () => {
     expect(fileHosts.services.every((id) => id in SERVICES)).toBe(true);
   });
 
-  it('renders every file host as a row in README', () => {
-    const lines = read('README.md').split('\n');
+  it('renders every file host as a row in README', async () => {
+    const lines = (await read('README.md')).split('\n');
     const start = lines.findIndex((l) => l.startsWith('| **Service Name** |'));
     const end = lines.findIndex((l, i) => i > start && l.startsWith('| **Total** = '));
     const rows = lines.slice(start, end + 1).filter((l) => l.startsWith('|')).length;
@@ -105,9 +104,9 @@ describe('External links', () => {
 });
 
 describe('Published counts', () => {
-  it('matches the README badge and structured data to the service roster', () => {
-    const readme = read('README.md');
-    const html = read('index.html');
+  it('matches the README badge and structured data to the service roster', async () => {
+    const readme = await read('README.md');
+    const html = await read('index.html');
     const count = SERVICE_ORDER.length;
     expect(readme).toContain(`Services-${count}-4caf50`);
     expect(html).toContain(`Compare ${count} premium debrid services`);

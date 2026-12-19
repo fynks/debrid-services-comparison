@@ -4,13 +4,16 @@ Static, backend-free Vite site comparing debrid services. `index.html` is the sh
 
 ## Commands
 
-- `bun install`
+- `bun install`: install deps; commit the regenerated `bun.lock` when dependencies change (CI installs with `--frozen-lockfile`)
 - `bun run dev`: local dev server
 - `bun test`: Bun's built-in test runner
-- `bun run verify`: typecheck + tests + build; run before any PR
+- `bun lint`: Bun 1.5's built-in linter (zero config, also wired into `verify`)
+- `bun run typecheck`: `bun check`, Bun's built-in type checker
+- `bun run typecheck:tsc`: the `typescript` package's native `tsc` (same errors, cross-check)
+- `bun run verify`: typecheck + lint + tests + build; run before any PR
 - `bun run build` / `bun run preview`: production build and preview
 
-Bun is the package manager. Use `bun run <script>` for anything in `package.json`. Toolchain versions are pinned in `.bun-version` and `.nvmrc` / `.node-version`.
+Bun is the package manager. Use `bun run <script>` for anything in `package.json`. Toolchain versions are pinned in `.bun-version` and `.nvmrc` / `.node-version`. TypeScript 7.x (the native Go compiler) ships as the `typescript` devDependency for editors and the `tsc` cross-check; `bun check` is Bun's built-in checker and doesn't need the package installed. Vite runs on Bun's runtime via `bun run --bun`, because the `vite` bin's `node` shebang would otherwise pick up Node.
 
 ## Where things live
 
