@@ -9,11 +9,11 @@ Static, backend-free Vite site comparing debrid services. `index.html` is the sh
 - `bun test`: Bun's built-in test runner
 - `bun lint`: Bun 1.5's built-in linter (zero config, also wired into `verify`)
 - `bun run typecheck`: `bun check`, Bun's built-in type checker
-- `bun run typecheck:tsc`: the `typescript` package's native `tsc` (same errors, cross-check)
+- `bun run typecheck:tsc`: `tsc-rs`, a Rust port of the TypeScript 7 compiler (same errors, independent cross-check; ~3x faster than `tsc` here)
 - `bun run verify`: typecheck + lint + tests + build; run before any PR
 - `bun run build` / `bun run preview`: production build and preview
 
-Bun is the package manager. Use `bun run <script>` for anything in `package.json`. Toolchain versions are pinned in `.bun-version` and `.nvmrc` / `.node-version`. TypeScript 7.x (the native Go compiler) ships as the `typescript` devDependency for editors and the `tsc` cross-check; `bun check` is Bun's built-in checker and doesn't need the package installed. Vite runs on Bun's runtime via `bun run --bun`, because the `vite` bin's `node` shebang would otherwise pick up Node.
+Bun is the package manager. Use `bun run <script>` for anything in `package.json`. Toolchain versions are pinned in `.bun-version` and `.nvmrc` / `.node-version`. TypeScript 7.x (the native Go compiler) ships as the `typescript` devDependency for editors; `tsc-rs` (pinned to `0.9.1`, ports TypeScript 7.2.0-dev) runs the `typecheck:tsc` cross-check. `bun check` is Bun's built-in checker and doesn't need the package installed. Keep `tsc-rs` in default mode (no `--fast`) for CI: the project is small, so `--fast` gives no gain. Vite runs on Bun's runtime via `bun run --bun`, because the `vite` bin's `node` shebang would otherwise pick up Node.
 
 ## Where things live
 

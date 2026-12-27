@@ -9,6 +9,7 @@
         "@types/bun": "^1.5.0",
         "@types/node": "^26.6.12",
         "tailwindcss": "^4.3.5",
+        "tsc-rs": "0.9.1",
         "typescript": "^7.1.2",
         "vite": "^8.4.6",
       },
@@ -90,6 +91,18 @@
     "@tailwindcss/oxide-win32-x64-msvc": ["@tailwindcss/oxide-win32-x64-msvc@4.3.5", "", { "os": "win32", "cpu": "x64" }, "sha512-XiKFfIy1RWe7qK4WqByxNW7Oz1/nkOy8o/BWhHminyV1PmpUd8Eedj5v2A8h2kpqeVlz6xRnwk9Fr/ZXNLcZfg=="],
 
     "@tailwindcss/vite": ["@tailwindcss/vite@4.3.5", "", { "dependencies": { "@tailwindcss/node": "4.3.5", "@tailwindcss/oxide": "4.3.5", "tailwindcss": "4.3.5" }, "peerDependencies": { "vite": "^5.2.0 || ^6 || ^7 || ^8" } }, "sha512-BCNiY0a1ZjdOHVqw7kyb7U72BwfMF3dfUuN+tQsLWky/J5JOI/r7abibglXfygrZhVO/3u3V+E25kkKTeMkXaQ=="],
+
+    "@tsc-rs/darwin-arm64": ["@tsc-rs/darwin-arm64@0.9.1", "", { "os": "darwin", "cpu": "arm64" }, "sha512-RAM3x/mE7YjXld54e9UkwWIOkgxRyJn/McQvzJ32eQ2QDfI2ER/h5V+l3jWaX1S2XFa5MS60P33+13jxCxRvsQ=="],
+
+    "@tsc-rs/darwin-x64": ["@tsc-rs/darwin-x64@0.9.1", "", { "os": "darwin", "cpu": "x64" }, "sha512-OI13+mRC6uTJ3kKXjnCnY5VJ/52jr/AGTNKSFAc0TSC9m8vm2xOJijryWNgRHbm82mHx4ukA5+U++pKUQLJ3ZA=="],
+
+    "@tsc-rs/linux-arm64": ["@tsc-rs/linux-arm64@0.9.1", "", { "os": "linux", "cpu": "arm64" }, "sha512-0aRqSyLlplFje+QHHcopvCY1qQThNUPkb0UJK5bmcysYUlLHSpNDS9eZ7YMQC7Vq467iUuTaHbP/g7QAeQMuPg=="],
+
+    "@tsc-rs/linux-x64": ["@tsc-rs/linux-x64@0.9.1", "", { "os": "linux", "cpu": "x64" }, "sha512-bD6o76RXfZOImw1M+XrkuIhKqFkXLln9cL6N36/1dwK3X/E3NbCbJoH/fBP0olivRcsqbIbynVuYSyxHV4oN7A=="],
+
+    "@tsc-rs/win32-arm64": ["@tsc-rs/win32-arm64@0.9.1", "", { "os": "win32", "cpu": "arm64" }, "sha512-Af4OY26/c1zxABbEjj7dBagp3d57wZ1A+i2n538NyQuPJ6ekpMWBFPW0aVPzjNnBMcqMThMpNT76SbOncGgpcw=="],
+
+    "@tsc-rs/win32-x64": ["@tsc-rs/win32-x64@0.9.1", "", { "os": "win32", "cpu": "x64" }, "sha512-rk2H9qrPAQIZc/RyiKdTCPQJ+FHuNN570XcXqYrPZI8WNwkfWmGmmCxC0lxd87YVIn5FyLKjyugUJpn4eNAbFw=="],
 
     "@types/bun": ["@types/bun@1.5.0", "", { "dependencies": { "bun-types": "1.5.0" } }, "sha512-0M9ZFP/obsQnRCvch2JAtu4i4NOCs3Joij6C/vIeAnAql2Af90NZbgrFIOY/5KCZPQ0ModYyEfF6iCD95zsawQ=="],
 
@@ -196,6 +209,8 @@
     "tapable": ["tapable@2.3.6", "", {}, "sha512-PLvwBVHOkT+I3o03s88ZTNf9xid1+7kS5qGKxIXUsC8iEfpmvRYCzptLiajDcpbS8tVmMUlAFQk9NdgF1UUQWA=="],
 
     "tinyglobby": ["tinyglobby@0.2.17", "", { "dependencies": { "fdir": "^6.5.0", "picomatch": "^4.0.4" } }, "sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g=="],
+
+    "tsc-rs": ["tsc-rs@0.9.1", "", { "optionalDependencies": { "@tsc-rs/darwin-arm64": "0.9.1", "@tsc-rs/darwin-x64": "0.9.1", "@tsc-rs/linux-arm64": "0.9.1", "@tsc-rs/linux-x64": "0.9.1", "@tsc-rs/win32-arm64": "0.9.1", "@tsc-rs/win32-x64": "0.9.1" }, "hasInstallScript": true, "bin": { "tsc-rs": "bin/tsc-rs.js" } }, "sha512-q+Lte2NMGBvkqEwMi1V4odamVjZATPOg6sAQsbgGG7SxOKqF+UZ8Zk4G5NGqi2l5NcVHXNIl1b1pKrvWjMCBGg=="],
 
     "typescript": ["typescript@7.1.2", "", { "optionalDependencies": { "@typescript/typescript-aix-ppc64": "7.1.2", "@typescript/typescript-android-arm64": "7.1.2", "@typescript/typescript-darwin-arm64": "7.1.2", "@typescript/typescript-darwin-x64": "7.1.2", "@typescript/typescript-freebsd-arm64": "7.1.2", "@typescript/typescript-freebsd-x64": "7.1.2", "@typescript/typescript-linux-arm": "7.1.2", "@typescript/typescript-linux-arm64": "7.1.2", "@typescript/typescript-linux-loong64": "7.1.2", "@typescript/typescript-linux-mips64el": "7.1.2", "@typescript/typescript-linux-ppc64": "7.1.2", "@typescript/typescript-linux-riscv64": "7.1.2", "@typescript/typescript-linux-s390x": "7.1.2", "@typescript/typescript-linux-x64": "7.1.2", "@typescript/typescript-netbsd-arm64": "7.1.2", "@typescript/typescript-netbsd-x64": "7.1.2", "@typescript/typescript-openbsd-arm64": "7.1.2", "@typescript/typescript-openbsd-x64": "7.1.2", "@typescript/typescript-sunos-x64": "7.1.2", "@typescript/typescript-win32-arm64": "7.1.2", "@typescript/typescript-win32-x64": "7.1.2" }, "bin": { "tsc": "bin/tsc" } }, "sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog=="],
 
