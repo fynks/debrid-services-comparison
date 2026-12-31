@@ -74,6 +74,7 @@ export const PRICING_ROWS = [
       'High-Way': 'Basic €6.99 / Pro €9.99 / Unlimited €14.99',
       'World-Debrid': '€2.79 recurring / €3.49 one-time',
       Torrin: '$2.99 / $5.99 / $11.99',
+      Cocoleech: '$14.99 (one-time)',
     },
     isHighlight: true,
   },
@@ -114,10 +115,23 @@ export const PRICING_ROWS = [
     plan: '365 Days / 1 Year',
     cells: {
       Premiumize: '€69.99 / US$79.99 (€5.75 / US$6.57 per month)',
+      TorBox: 'Essential $33/yr / Standard $55/yr / Pro $110/yr',
       Deepbrid: '€32.99',
       'High-Way': 'Basic €69 / Pro €99 / Unlimited €149',
       Torrin: '$28.70 / $57.50 / $115',
       Cocoleech: '$79.99 (one-time)',
+    },
+  },
+  {
+    plan: '730 Days / 2 Years',
+    cells: {
+      'World-Debrid': '€44.99 (one-time)',
+    },
+  },
+  {
+    plan: '3 Years',
+    cells: {
+      Premiumize: 'US$179.99',
     },
   },
 ] satisfies PricingRow[];

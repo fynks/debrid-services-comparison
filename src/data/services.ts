@@ -48,7 +48,7 @@ export const SERVICES: Record<ServiceId, Service> = {
   },
   'Mega-Debrid': {
     name: 'Mega-Debrid',
-    statusPage: 'https://www.mega-debrid.eu/index.php?page=hebergeurs',
+    statusPage: 'https://www.mega-debrid.eu/index.php?page=hosters',
   },
   Deepbrid: {
     name: 'Deepbrid',

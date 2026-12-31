@@ -18,7 +18,6 @@ export interface PolicyRow {
 
 const link = (href: string, label: string): Doc => ({ kind: 'link', href, label });
 const note = (text: string): Doc => ({ kind: 'note', text });
-const none: Doc = { kind: 'none' };
 
 export const POLICY_ROWS = [
   {
@@ -60,7 +59,7 @@ export const POLICY_ROWS = [
     service: 'Premiumize',
     terms: link('https://www.premiumize.me/legal#tos', 'Legal'),
     privacy: link('https://www.premiumize.me/privacy', 'Privacy'),
-    refund: link('https://www.premiumize.me/legal#refund', 'Refund terms'),
+    refund: link('https://www.premiumize.me/legal#refund', 'All sales final; new-customer goodwill refund within 14 days'),
     support: link('https://www.premiumize.me/help', 'Help'),
   },
   {
@@ -93,16 +92,16 @@ export const POLICY_ROWS = [
   },
   {
     service: 'Torrin',
-    terms: none,
+    terms: link('https://torrin.app/terms', 'Terms'),
     privacy: link('https://torrin.app/privacy', 'Privacy'),
-    refund: note('Not stated'),
+    refund: link('https://torrin.app/terms', 'No refunds (all sales final)'),
     support: link('mailto:contact@torrin.app', 'Email'),
   },
   {
     service: 'Cocoleech',
     terms: link('https://members.cocoleech.com/terms', 'Terms'),
     privacy: link('https://members.cocoleech.com/privacy', 'Privacy'),
-    refund: link('https://members.cocoleech.com/refund-policy', '14-day money-back'),
+    refund: link('https://members.cocoleech.com/refund-policy', 'No refund after use; unused purchases reviewed'),
     support: link('https://members.cocoleech.com/support', 'Support'),
   },
 ] satisfies PolicyRow[];
@@ -133,7 +132,7 @@ export const STATUS_LINKS: Array<{
   { service: 'Premiumize', url: 'https://www.premiumize.me/services', description: 'Check service availability and features' },
   { service: 'LinkSnappy', url: 'https://linksnappy.com/myaccount/status', description: 'Monitor service status and hosts' },
   { service: 'Debrid-Link', url: 'https://debrid-link.com/webapp/status', description: 'View current status and host list' },
-  { service: 'Mega-Debrid', url: 'https://www.mega-debrid.eu/index.php?page=hebergeurs', description: 'Check supported file hosts' },
+  { service: 'Mega-Debrid', url: 'https://www.mega-debrid.eu/index.php?page=hosters', description: 'Check supported file hosts' },
   { service: 'Torrin', url: 'https://status.torrin.app', description: 'Official Torrin status page' },
   { service: 'Cocoleech', url: 'https://members.cocoleech.com/hosts', description: 'Host availability and daily quotas' },
 ];
