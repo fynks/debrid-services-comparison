@@ -104,9 +104,9 @@ Debrid ("multi-hoster") services sit between you and hundreds of file hosts for 
 | Your Priority | Recommended Service | See Details |
 |:-------------|:-------------------|:-----------|
 |**🏆 Best Overall / Stremio + Kodi** | **Premiumize** | [→ Pricing](#pricing-comparison) |
-|**Lowest Price** | AllDebrid | [→ Pricing](#pricing-comparison) |
+|**Lowest Price** | World-Debrid | [→ Pricing](#pricing-comparison) |
 |**Usenet + Torrents** | Premiumize / TorBox Pro | [→ Usenet support](#usenet-support) |
-|**Maximum Hosts** | LinkSnappy | [→ File Hosts](#available-hosts) |
+|**Maximum Hosts** | TorBox | [→ File Hosts](#available-hosts) |
 |**Persistent cloud storage** | Premiumize | [→ Pricing](#pricing-comparison) |
 |**Try Before Buy** | See [pricing](#pricing-comparison) | [→ Pricing](#pricing-comparison) |
 |**Plex/Jellyfin Setup** | Premiumize | [→ Media Tools](#tools-and-applications) |
@@ -130,11 +130,6 @@ Debrid ("multi-hoster") services sit between you and hundreds of file hosts for 
 **Choose AllDebrid if:**
 - ✅ You want a 30-day recurring plan listed at €2.99 or a one-time 30-day plan at €3.99
 - ✅ You want to try the 7-day free offer (SMS verification; new members; fair-use limits apply)
-
-**Choose LinkSnappy if:**
-- ✅ You need support for obscure file hosts
-- ✅ Maximum host coverage is critical
-- ✅ You download from many different sources
 
 **Choose Real-Debrid if (⚠️ with caution):**
 - ✅ You need legacy cache depth for older/niche content
@@ -207,7 +202,7 @@ Prices change often. Check the provider's official page for the current offer, V
 > - <span id="footnote-2">**² TorBox Free Tier**</span>: The official page lists 1 concurrent slot, 10 downloads/month, a 10GB maximum download size, and 250Mbps. See current limits on [TorBox pricing](https://torbox.app/pricing).
 > - <span id="footnote-3">**³ High-Way free access**</span>: Limited hoster access and free MB through forum activity. [Verify details →](https://high-way.me/pages/tariffs/)
 > - <span id="footnote-4">**⁴ AllDebrid one-time plans**</span>: These plans are non-recurring; the recurring 30-day plan is separate. [Official offer →](https://alldebrid.com/offer/)
-> - <span id="footnote-5">**⁵ High-Way plans**</span>: Monthly or yearly subscriptions. File host traffic per month: Basic 200GB, Pro 1TB, Unlimited fair use (unused volume rolls over, up to 400GB / 2TB); Usenet, torrents and the TV recorder do not count toward it. One-time traffic without expiry from €9.99/250GB; without a subscription it also pays for Usenet, torrents and TV, and finished downloads are deleted after 2 weeks. [Official tariffs →](https://cloud.high-way.me/tarife.php)
+> - <span id="footnote-5">**⁵ High-Way plans**</span>: Monthly or yearly subscriptions. File-host traffic per month: Basic 200 GB, Pro 1 TB, Unlimited fair use (unused rolls over, up to 400 GB / 2 TB). Usenet, torrents, and the TV recorder don't count toward it. One-time traffic (no expiry) from €9.99/250 GB; without a subscription it also covers Usenet, torrents, and TV, and finished downloads are deleted after 2 weeks. [Official tariffs →](https://cloud.high-way.me/tarife.php)
 > - <span id="footnote-6">**⁶ World-Debrid free tier**</span>: Free account with 1 unlocked link per month, no credit card. The 30-day plan also exists as a monthly subscription; the other plans are one-time payments. Torrents are Premium only. [Official offer →](https://world-debrid.com/en/plans)
 > - <span id="footnote-7">**⁷ Torrin plans**</span>: The table shows monthly prices. Seven-day, 15-day, yearly and lifetime options also exist; the public page does not list their prices. Self-hosting is free. [Official pricing →](https://torrin.app/#pricing)
 > - <span id="footnote-8">**⁸ TorBox yearly billing**</span>: Essential $33/yr, Standard $55/yr, Pro $110/yr. Monthly prices are in the table. [Official pricing →](https://torbox.app/pricing)
@@ -961,7 +956,7 @@ For a supported magnet or torrent, a debrid service may fetch it using its own i
 | **IP exposure** | Your client IP may be visible to peers | The provider may make the peer request; this is not a privacy guarantee |
 | **Seeding required** | Depends on client and torrent settings | Depends on provider and plan |
 
-**Services with torrent support:** AllDebrid, Deepbrid, High-Way, Mega-Debrid, Premiumize, Real-Debrid, TorBox, Torrin, World-Debrid (Premium only) ✅  
+**Services with torrent support:** AllDebrid, Debrid-Link, Deepbrid, High-Way, Mega-Debrid, Premiumize, Real-Debrid, TorBox, Torrin, World-Debrid (Premium only) ✅  
 **No torrent support:** LinkSnappy ❌
 
 </details>
@@ -978,7 +973,7 @@ For a supported magnet or torrent, a debrid service may fetch it using its own i
 
 **No Usenet support:** AllDebrid, Cocoleech, Debrid-Link, LinkSnappy, Mega-Debrid, Real-Debrid, World-Debrid ❌
 
-Usenet is a separate decentralised network: no P2P exposure, no seeding, consistent speeds. Worth considering if DMCA-driven cache removals keep biting.
+Usenet runs separately from torrents: no peers, no seeding. Worth considering while torrent caches are being filtered.
 
 </details>
 
@@ -1030,7 +1025,7 @@ Yes. The most common setup:
 3. Point Plex or Jellyfin at the mounted directory as a local media library
 4. Optionally use **Riven** or **CLI-Debrid** for automated Sonarr/Radarr-style library management with symlinks
 
-The result is a media server with effectively unlimited storage, backed by your debrid account.
+Your media server streams from the mount — nothing sits on your own drives.
 
 </details>
 
@@ -1095,12 +1090,11 @@ Refund terms differ and are conditional. For example, the linked official polici
 > [!IMPORTANT]
 > This is an **independent, community-maintained comparison guide**. We are not affiliated with any debrid service.
 
-This guide is kept current, but the debrid landscape moves fast. Keep in mind:
+Keep in mind:
 
 - **Services change often**: pricing, host support, refunds, and features move constantly — check official sites before buying.
 - **Final cost may vary**: exchange rates, regional taxes, and payment fees can change what you actually pay.
 - **Data accuracy**: community-sourced; uptime and feature availability are not guaranteed.
-- **No affiliation**: this project is independent and not affiliated with any listed service.
 - **Use your own judgment**: test with a short-term plan before committing.
 - **Not legal advice**: laws vary by jurisdiction — review local law and the provider's terms.
 
