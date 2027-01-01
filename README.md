@@ -22,9 +22,6 @@
 
 </div><br>
 
-> [!IMPORTANT]
-> Development is AI-assisted. Pricing, host support, and policies are checked by hand before anything is committed.
-
 ## Table of Contents
 
 <details><summary>Click to expand</summary>
@@ -1098,7 +1095,7 @@ Keep in mind:
 - **Use your own judgment**: test with a short-term plan before committing.
 - **Not legal advice**: laws vary by jurisdiction. Review local law and the provider's terms.
 
-> [!IMPORTANT]
+> [!WARNING]
 > This is an open-source, community-maintained guide. It does not endorse or promote unauthorized file sharing.
 
 <div align="right">
@@ -1163,6 +1160,9 @@ Useful contributions:
 </div>
 
 ---
+
+> [!IMPORTANT]
+> Development is AI-assisted. Pricing, host support, and policies are checked by hand before anything is committed.
 
 <div align="center">
 
