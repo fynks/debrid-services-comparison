@@ -98,7 +98,10 @@ describe('External links', () => {
     }
     for (const group of RESOURCE_GROUPS) {
       expect(group.items.length).toBeGreaterThan(0);
-      for (const item of group.items) expect(item.url === '#' || item.url.startsWith('http')).toBe(true);
+      for (const item of group.items) {
+        const urls = item.kind === 'link' ? [item.url] : item.links.map((l) => l.url);
+        for (const url of urls) expect(url).toMatch(/^http/);
+      }
     }
   });
 });

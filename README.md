@@ -1,5 +1,5 @@
 <div align="center">
-  <h1>⚡ Debrid Services Comparison</h1>
+  <h1>Debrid Services Comparison</h1>
 
   <p>Compare 12 debrid services: pricing, 250+ file hosts, limits, policies, and tools.</p>
 
@@ -27,7 +27,7 @@
 
 ## Table of Contents
 
-<details><summary>👉 Click to expand</summary>
+<details><summary>Click to expand</summary>
 
 - [What are Debrid Services?](#what-are-debrid-services)
   - [Key Benefits](#key-benefits)
@@ -44,13 +44,13 @@
 - [Policies](#policies)
 - [Speed Test](#speed-test)
 - [Tools and Applications](#tools-and-applications)
-  - [🎬 Media Centers \& Streaming Apps](#-media-centers--streaming-apps)
-  - [🔌 Streaming Add-ons](#-streaming-add-ons)
-  - [📚 Media Management \& Automation](#-media-management--automation)
-  - [📥 Download Managers](#-download-managers)
-  - [🌐 Browser Extensions](#-browser-extensions)
-  - [📱 Mobile Applications](#-mobile-applications)
-  - [🔧 Proxy \& Infrastructure](#-proxy--infrastructure)
+  - [Media Centers \& Streaming Apps](#media-centers--streaming-apps)
+  - [Streaming Add-ons](#streaming-add-ons)
+  - [Media Management \& Automation](#media-management--automation)
+  - [Download Managers](#download-managers)
+  - [Browser Extensions](#browser-extensions)
+  - [Mobile Applications](#mobile-applications)
+  - [Proxy \& Infrastructure](#proxy--infrastructure)
 - [Community Resources](#community-resources)
   - [Reddit Communities](#reddit-communities)
   - [Guides](#guides)
@@ -65,7 +65,7 @@
 
 ## What are Debrid Services?
 
-Debrid ("multi-hoster") services sit between you and hundreds of file hosts for a subscription. You hand over a link, torrent, or magnet; they hand back a direct download or stream link — fetched on demand or served from cache. Speed, cache coverage, and restrictions depend on the service, plan, host, and source.
+Debrid ("multi-hoster") services sit between you and hundreds of file hosts for a subscription. You hand over a link, torrent, or magnet; they hand back a direct download or stream link, fetched on demand or served from cache. Speed, cache coverage, and restrictions depend on the service, plan, host, and source.
 
 ### Key Benefits
 
@@ -103,14 +103,14 @@ Debrid ("multi-hoster") services sit between you and hundreds of file hosts for 
 
 | Your Priority | Recommended Service | See Details |
 |:-------------|:-------------------|:-----------|
-|**🏆 Best Overall / Stremio + Kodi** | **Premiumize** | [→ Pricing](#pricing-comparison) |
-|**Lowest Price** | AllDebrid | [→ Pricing](#pricing-comparison) |
+|**Best Overall / Stremio + Kodi** | **Premiumize** | [→ Pricing](#pricing-comparison) |
+|**Lowest Price** | World-Debrid | [→ Pricing](#pricing-comparison) |
 |**Usenet + Torrents** | Premiumize / TorBox Pro | [→ Usenet support](#usenet-support) |
-|**Maximum Hosts** | LinkSnappy | [→ File Hosts](#available-hosts) |
+|**Maximum Hosts** | TorBox | [→ File Hosts](#available-hosts) |
 |**Persistent cloud storage** | Premiumize | [→ Pricing](#pricing-comparison) |
 |**Try Before Buy** | See [pricing](#pricing-comparison) | [→ Pricing](#pricing-comparison) |
 |**Plex/Jellyfin Setup** | Premiumize | [→ Media Tools](#tools-and-applications) |
-|**Legacy Cache / Niche Content** | Real-Debrid ⚠️ | [→ RD Warning](#real-debrid-2026-changes) |
+|**Legacy Cache / Niche Content** | Real-Debrid | [→ RD Warning](#real-debrid-2026-changes) |
 
 
 <a id="torbox-note"></a>
@@ -118,7 +118,7 @@ Debrid ("multi-hoster") services sit between you and hundreds of file hosts for 
 > **Warning:** TorBox's Terms prohibit account/API-key sharing, and the service has had multiple outages. Review the current [Terms](https://torbox.app/policies/terms) and [status page](https://status.torbox.app/) before subscribing or renewing.
 
 <details>
-<summary><strong>🤔 Not sure? Choose by your situation</strong></summary>
+<summary><strong>Not sure? Choose by your situation</strong></summary>
 
 <br>
 
@@ -131,12 +131,7 @@ Debrid ("multi-hoster") services sit between you and hundreds of file hosts for 
 - ✅ You want a 30-day recurring plan listed at €2.99 or a one-time 30-day plan at €3.99
 - ✅ You want to try the 7-day free offer (SMS verification; new members; fair-use limits apply)
 
-**Choose LinkSnappy if:**
-- ✅ You need support for obscure file hosts
-- ✅ Maximum host coverage is critical
-- ✅ You download from many different sources
-
-**Choose Real-Debrid if (⚠️ with caution):**
+**Choose Real-Debrid if (with caution):**
 - ✅ You need legacy cache depth for older/niche content
 - ✅ You're already subscribed and some 1080p content still works
 - ❌ **Not recommended** as a primary service - copyright filtering blocks 50-70% of cached content as of June 2026
@@ -164,11 +159,11 @@ Debrid ("multi-hoster") services sit between you and hundreds of file hosts for 
  - Compare **[pricing](#pricing-comparison)** and **[host support](#available-hosts)**
 
 #### 2. **Sign up**
- - Create an account and copy your API key — most tools need it
+ - Create an account and copy your API key. Most tools need it
  - Payment methods and activation times vary by provider
 
 #### 3. **Start using it**
- - Add links or torrents from the web UI, a **[browser extension](#-browser-extensions)**, or a **[media tool](#tools-and-applications)**
+ - Add links or torrents from the web UI, a **[browser extension](#browser-extensions)**, or a **[media tool](#tools-and-applications)**
  - Cached items are ready immediately; everything else depends on the service and source
 
 > [!TIP]
@@ -194,20 +189,23 @@ Prices change often. Check the provider's official page for the current offer, V
 | **7 Days** | ❌ | ❌ | - | - | ❌ | $4.99 USD | ❌ | ❌ | ❌ | - | - | - |
 | **14 Days** | - | - | - | - | - | - | - | [€4.50](https://www.deepbrid.com/signup) | - | - | - | - |
 | **15 Days** | [€2.99 (one-time)⁴](#footnote-4) | ❌ | €3.00 | - | €3.00 | ❌ | ❌ | - | ❌ | €2.49 (one-time) | - | - |
-| **30 Days** | €2.99 recurring / [€3.99 one-time⁴](#footnote-4) | €9.99 / US$11.99 | €4.00 | Essential $3 / Standard $5 / Pro $10 | €4.00 | $12.99 USD | €4.00 | €4.99 | Basic €6.99 / Pro €9.99 / Unlimited €14.99[⁵](#footnote-5) | €2.79 recurring / €3.49 one-time | $2.99 / $5.99 / $11.99 | - |
+| **30 Days** | €2.99 recurring / [€3.99 one-time⁴](#footnote-4) | €9.99 / US$11.99 | €4.00 | Essential $3 / Standard $5 / Pro $10 | €4.00 | $12.99 USD | €4.00 | €4.99 | Basic €6.99 / Pro €9.99 / Unlimited €14.99[⁵](#footnote-5) | €2.79 recurring / €3.49 one-time | $2.99 / $5.99 / $11.99 | $14.99 (one-time) |
 | **90 Days** | [€8.99 (one-time)⁴](#footnote-4) | - | €9.00 | - | €9.00 | $29.99 USD | €9.00 | €12.99 | - | €9.99 (one-time) | - | $29.99 |
 | **180 Days** | [€15.99 (one-time)⁴](#footnote-4) | - | €16.00 | - | €16.00 | $54.99 USD | €16.00 | €19.99 | - | €14.99 (one-time) | - | - |
 | **300 Days** | [€24.99 (one-time)⁴](#footnote-4) | - | - | - | €25.00 | ❌ | ❌ | ❌ | ❌ | €23.99 (one-time) | - | - |
-| **365 Days / 1 Year** | ❌ | €69.99 / US$79.99 (€5.75 / US$6.57 per month) | - | - | ❌ | ❌ | ❌ | €32.99 | Basic €69 / Pro €99 / Unlimited €149[⁵](#footnote-5) | - | $28.70 / $57.50 / $115 | $79.99 |
+| **365 Days / 1 Year** | ❌ | €69.99 / US$79.99 (€5.75 / US$6.57 per month) | - | Essential $33/yr / Standard $55/yr / Pro $110/yr⁸ | ❌ | ❌ | ❌ | €32.99 | Basic €69 / Pro €99 / Unlimited €149[⁵](#footnote-5) | - | $28.70 / $57.50 / $115 | $79.99 |
+| **730 Days / 2 Years** | - | - | - | - | - | ❌ | ❌ | ❌ | ❌ | €44.99 (one-time) | - | - |
+| **3 Years** | - | US$179.99 | - | - | - | ❌ | ❌ | ❌ | ❌ | - | - | - |
 
 > [!NOTE]
 > - <span id="footnote-1">**¹ AllDebrid Free Tryout**</span>: 7 days, SMS verification, new members only, subject to fair-use limits. [Official offer →](https://alldebrid.com/offer/)
 > - <span id="footnote-2">**² TorBox Free Tier**</span>: The official page lists 1 concurrent slot, 10 downloads/month, a 10GB maximum download size, and 250Mbps. See current limits on [TorBox pricing](https://torbox.app/pricing).
 > - <span id="footnote-3">**³ High-Way free access**</span>: Limited hoster access and free MB through forum activity. [Verify details →](https://high-way.me/pages/tariffs/)
 > - <span id="footnote-4">**⁴ AllDebrid one-time plans**</span>: These plans are non-recurring; the recurring 30-day plan is separate. [Official offer →](https://alldebrid.com/offer/)
-> - <span id="footnote-5">**⁵ High-Way plans**</span>: Monthly or yearly subscriptions. File host traffic per month: Basic 200GB, Pro 1TB, Unlimited fair use; Usenet, torrents and the TV recorder do not count toward it. One-time traffic without expiry from €9.99/250GB; without a subscription it also pays for Usenet, torrents and TV, and finished downloads are deleted after 2 weeks. [Official tariffs →](https://cloud.high-way.me/tarife.php)
+> - <span id="footnote-5">**⁵ High-Way plans**</span>: Monthly or yearly subscriptions. File-host traffic per month: Basic 200 GB, Pro 1 TB, Unlimited fair use (unused rolls over, up to 400 GB / 2 TB). Usenet, torrents, and the TV recorder don't count toward it. One-time traffic (no expiry) from €9.99/250 GB; without a subscription it also covers Usenet, torrents, and TV, and finished downloads are deleted after 2 weeks. [Official tariffs →](https://cloud.high-way.me/tarife.php)
 > - <span id="footnote-6">**⁶ World-Debrid free tier**</span>: Free account with 1 unlocked link per month, no credit card. The 30-day plan also exists as a monthly subscription; the other plans are one-time payments. Torrents are Premium only. [Official offer →](https://world-debrid.com/en/plans)
 > - <span id="footnote-7">**⁷ Torrin plans**</span>: The table shows monthly prices. Seven-day, 15-day, yearly and lifetime options also exist; the public page does not list their prices. Self-hosting is free. [Official pricing →](https://torrin.app/#pricing)
+> - <span id="footnote-8">**⁸ TorBox yearly billing**</span>: Essential $33/yr, Standard $55/yr, Pro $110/yr. Monthly prices are in the table. [Official pricing →](https://torbox.app/pricing)
 >
 > **Price legend:** A dash (-) means no price is listed for that term. Confirm current offers before purchase.
 
@@ -215,7 +213,7 @@ Prices change often. Check the provider's official page for the current offer, V
 
 Current prices live on the providers' own sites:
 
-<details><summary>👉 Click to expand</summary>
+<details><summary>Click to expand</summary>
 
 | **Service** | **Official Pricing Page**                                                  |
 | :---------- | :------------------------------------------------------------------------- |
@@ -251,15 +249,15 @@ Published slots, size caps, traffic caps, and IP rules. "Not stated" means no fi
 | AllDebrid | 30 active magnets (1,000 total) | Not stated | 18 hosts have daily quotas, for example Mega 250 GB | Any IP; datacenter blocked, VPN needs approval | 7 days or 25 GB, SMS verification | 12 requests/s, 600 requests/min |
 | Real-Debrid | 100 active torrents | 2 TB | 72 hours to finish; no bandwidth cap | IP tracked, sharing flagged; VPS needs Remote Traffic | None | Not stated |
 | TorBox | 1 / 3 / 5 / 10 by tier | 10 GB / 200 GB / 200 GB / 1 TB | Abuse floors 5 / 10 / 20 / 30 TB per month | No IP restrictions | 10 downloads/month, 24h cooldown | Not stated |
-| Premiumize | Not stated | 1 TB cloud storage | 1,000-point fair-use pool, 1 point = 1 GiB | API keys and links work from any IP | None | Not stated |
+| Premiumize | Not stated | 1 TB cloud storage | 1,000 points max (1 point = 1 GB), +100 points/day | API keys and links work from any IP | None | Not stated |
 | Debrid-Link | 20 active torrents | 1 TB per torrent, 2,500 files | 50 uncached torrents/day, 400 GB/day | Any IP | None | Not stated |
 | LinkSnappy | Not stated | Not stated | Data limits on a few hosts only | Links locked to generating IP; VPN allowed | None | Not stated |
 | Mega-Debrid | 20 simultaneous downloads | 500 GB (auto-split at 200 GB) | 100 downloads/day | Not stated | Test quota on signup | Not stated |
 | Deepbrid | 50 active torrents | 200 GB max download | Unlimited bandwidth | VPN allowed on premium | 5 links/day | Not stated |
-| High-Way | 20 / 40 / 80 by tier, 10 without a plan | 300 GB torrent | 200 GB / 1 TB / fair-use host traffic | Not stated | Limited hosts | Not stated |
+| High-Way | 20 / 40 / 80 by tier, 10 without a plan | 300 GB torrent | 200 GB / 1 TB / fair-use host traffic (unused rolls over to 400 GB / 2 TB) | Not stated | Limited hosts | Not stated |
 | World-Debrid | Not stated | Not stated | Not stated | Not stated | 1 link/month | Not stated |
 | Torrin | 1 / 2 / 4 / 8 by tier | 50 GB / 100 GB / 250 GB / 1 TB | 500 GB / 2 TB / 4 TB / 8 TB uncached ingest per month | Server-side VPN, IP never exposed | 3-day trial | Not published for the hosted service |
-| Cocoleech | Not stated | Not stated | Per-hoster daily quotas, 3 GB to unlimited | VPN included; no account sharing | 1 download per 30 days for eligible accounts | Not published |
+| Cocoleech | Not stated | Not stated | Per-hoster daily quotas, 2 GB to unlimited | VPN included; no account sharing | 1 download per 30 days for eligible accounts | Not published |
 
 <div align="right">
 
@@ -273,7 +271,7 @@ Published slots, size caps, traffic caps, and IP rules. "Not stated" means no fi
 
 <div align="center">
 
-> **💡 Tip:** The [**web app ↗**](https://debridcompare.pages.dev) adds search, filters, and side-by-side comparison.
+> **Tip:** The [**web app ↗**](https://debridcompare.pages.dev) adds search, filters, and side-by-side comparison.
 
 </div><br>
 
@@ -291,7 +289,7 @@ Rapidgator may appear as supported for TorBox, but it is frequently marked offli
 Every supported host, with a checkmark for each service that handles it.
 
 <details>
-<summary><strong>👉 Show the full list</strong></summary><br>
+<summary><strong>Show the full list</strong></summary><br>
 
 
 | **Service Name** | **TorBox** | **Premiumize** | **AllDebrid** | **Deepbrid** | **Real-Debrid** | **High-Way** | **Mega-Debrid** | **Debrid-Link** | **LinkSnappy** | **World-Debrid** | **Torrin** | **Cocoleech** |
@@ -303,17 +301,17 @@ Every supported host, with a checkmark for each service that handles it.
 | Abcnews | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Acast | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | AkiraBox | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Alfafile | ✅ | ❌ | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ |
+| Alfafile | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ |
 | Annas archive | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Anonfiles | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ |
 | Aparat | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Apkadmin | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Archive.org | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Archive.org | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Audi-mediacenter | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Audioboom | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Audiomack | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Baidu video | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Bayfiles | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Bayfiles | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Bbc | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Bilibili | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Bluesky | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
@@ -325,92 +323,92 @@ Every supported host, with a checkmark for each service that handles it.
 | Camdemy | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Castbox | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Catbox | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Cc.com | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Cc.com | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Chilloutzone | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Cinemassacre | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | CivitAI | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Clicknupload | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ |
-| Cloudvideo | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Cloudvideo | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Clubic | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Comedy central | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Dagbladet | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Dailymail | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Dailymotion | ✅ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Dailyuploads | ✅ | ❌ | ❌ | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ |
+| Dailyuploads | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ |
 | Darkibox | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
 | Data nodes | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ |
 | Datafilehost | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ |
 | Datavaults | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Dctp | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Ddownload | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
-| Depositfiles | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| Depositfiles | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
 | Deviantart | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Discord | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Docker Hub | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Dotsub | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Downup | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ |
+| Downup | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ |
 | Driveseed | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Drop | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Drop.download | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ |
-| Dropapk | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Dropbox | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Drop.download | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ |
+| Dropapk | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Dropbox | ✅ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ |
 | Dropgalaxy | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ |
 | Dropmefiles | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Easybytez | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Easybytez | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Ebaumsworld | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Elitefile | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ |
-| Emload | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ |
-| Exload | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ |
-| Extmatrix | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| Emload | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ |
+| Exload | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ |
+| Extmatrix | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
 | Facebook | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Fastbit | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ |
-| Fastfile | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
-| File-upload | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ |
+| Fastfile | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| File-upload | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ |
 | File.al | ❌ | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | ✅ | ✅ |
-| File4safe | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| File4safe | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Fileaxa | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ |
 | Fileblade | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Filecat | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Filecat | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ |
 | Filecrypt | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Filedot | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ✅ | ✅ | ✅ |
 | Filefactory | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ |
-| Filefox | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
-| FileJoker | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ |
-| Filenext | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Filefox | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| FileJoker | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ✅ |
+| Filenext | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Filepress | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Fileq | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Filer | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ✅ |
-| Filerio | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ |
+| Filer | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ✅ |
+| Filerio | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ |
 | Files.vc | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Filesmonster | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
-| Filespace | ✅ | ❌ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | ✅ | ✅ |
+| Filesmonster | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| Filespace | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ | ✅ | ✅ | ✅ |
 | Filestank | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Filestore | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ | ✅ |
-| Filextras | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ |
-| Filezip | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ |
+| Filextras | ❌ | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ |
+| Filezip | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ |
 | Filezz | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ |
-| Fireget | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Fireget | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Flix555 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Formula1 | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Foxnews | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Free | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Free | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Fuckingfast | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ |
 | Gamersyde | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Gamestar | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Gigapeta | ❌ | ❌ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | ✅ | ❌ |
+| Gigapeta | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ | ✅ | ✅ | ❌ |
 | Github | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Gofile | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ |
-| Google | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Google drive | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ |
-| Hexupload | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | ✅ | ❌ |
+| Gofile | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ |
+| Google | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Google drive | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ |
+| Hexupload | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | ✅ | ✅ |
 | Hitfile | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ |
 | Hot4share | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ |
-| Hotlink | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Hotlink | ❌ | ✅ | ❌ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Hubcloud | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Hubdrive | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | HuggingFace | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Hulkshare | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ |
-| Icerbox | ❌ | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Hulkshare | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Icerbox | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Icloud drive | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ |
 | Idnes | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Imgbb | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
@@ -421,12 +419,12 @@ Every supported host, with a checkmark for each service that handles it.
 | Issuu | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Izlesene | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Jamendo | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Jumploads | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ |
-| K2s | ❌ | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ | ✅ |
+| Jumploads | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ |
+| K2s | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ | ✅ |
 | Kaggle | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Karrierevideos | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Katfile | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Keep2Share | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ |
+| Keep2Share | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ✅ |
 | Kenfiles | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Khanacademy | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Kick | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
@@ -444,22 +442,22 @@ Every supported host, with a checkmark for each service that handles it.
 | Megaload | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ |
 | Megaup | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Mixcloud | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Mixdrop | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ✅ | ✅ | ❌ |
+| Mixdrop | ✅ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | ✅ | ❌ |
 | ModelScope | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Modsbase | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Mp4upload | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ |
+| Mp4upload | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ |
 | Myspass | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Nbcsports | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Ndtv | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Nexusmods | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Nfl | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Niconico | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Nitroflare | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ✅ |
-| Nytimes | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Oboom | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Nitroflare | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ✅ |
+| Nytimes | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Oboom | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Odatv | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Odnoklassniki | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Ok.ru | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Odnoklassniki | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Ok.ru | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Ollama | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Pan baidu | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Panopto | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
@@ -473,44 +471,44 @@ Every supported host, with a checkmark for each service that handles it.
 | Qiwi | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Radiotunes | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Rapidgator | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Rapidrar | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| Rapidrar | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
 | Reddit | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Rootz | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Rte | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Rtve.es | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Rtve.es | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Ruhd | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Rutube | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Rutube | ✅ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Ruutu | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Safedock | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Salefiles | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Salefiles | ✅ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Scribd | ✅ | ❌ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | ✅ | ❌ |
 | Send | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ |
-| Sendit | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Sendspace | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| Sendit | ✅ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Sendspace | ✅ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
 | Sharemods | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Silkfiles | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ |
-| Simfileshare | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Simfileshare | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Slideshare | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Smotri | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Snapchat | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Solidfiles | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Soundcloud | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| Solidfiles | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Soundcloud | ✅ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
 | Steam | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Steam (video) | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Stream.cz | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Streamable | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Streamtape | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ |
+| Streamtape | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ |
 | Subyshare | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
 | Swisstransfer | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Syncs | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Sztv | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Takefile | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Takefile | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Teachertube | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Telebruxelles | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Telegram | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Telegram | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Terabox | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Terabytez | ✅ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ |
-| Tezfiles | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ |
+| Tezfiles | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ |
 | Tiktok | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Tlc | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Transfer.it | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
@@ -518,7 +516,7 @@ Every supported host, with a checkmark for each service that handles it.
 | Trilulilu | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Tumblr | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Turbobit | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Tusfiles | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| Tusfiles | ✅ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
 | Tv4 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Tweakers | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Twitch | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
@@ -526,46 +524,46 @@ Every supported host, with a checkmark for each service that handles it.
 | Up4ever | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Upload42 | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ |
 | Uploadbank | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ |
-| Uploadbox | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ |
-| Uploadboy | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Uploadgig | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ✅ |
+| Uploadbox | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ |
+| Uploadboy | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Uploadgig | ❌ | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ✅ |
 | Uploadhaven | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ |
-| Uploadrar | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ |
+| Uploadrar | ❌ | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ |
 | Uploady | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ✅ | ✅ | ❌ | ✅ | ❌ | ✅ |
-| Uptobox | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ |
+| Uptobox | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ |
 | Upvid | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ |
-| Userscloud | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
-| Usersdrive | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ |
-| Veoh | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Userscloud | ✅ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| Usersdrive | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ |
+| Veoh | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Verystream | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Vev | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ |
-| Vidoza | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Vev | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ |
+| Vidoza | ❌ | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Vidspot | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Viking file | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Vimeo | ✅ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Vk | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Vk | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Voe | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Vup | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Wayupload | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Wayupload | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Webofstories | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Webshare | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Webtoon | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Wipfiles | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ |
 | Workupload | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ |
-| World-files | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ✅ | ✅ | ✅ |
-| Worldbytez | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| World-files | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | ✅ | ✅ |
+| Worldbytez | ✅ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Worldstarhiphop | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Wupfile | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Wupfile / salefiles | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Wushare | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| Wupfile | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Wupfile / salefiles | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Wushare | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
 | Xboxclips | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Xiaohongshu | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Yandex disk | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Yandex video | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Youku | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Youtube | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Youtube | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | ZeroFS | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| **Total** = 269 | **142/269** | **30/269** | **34/269** | **77/269** | **33/269** | **18/269** | **83/269** | **44/269** | **11/269** | **49/269** | **37/269** | **49/269** |
+| **Total** = 269 | **150/269** | **34/269** | **34/269** | **80/269** | **87/269** | **24/269** | **84/269** | **44/269** | **11/269** | **49/269** | **37/269** | **52/269** |
 
 
 
@@ -591,7 +589,7 @@ Every supported host, with a checkmark for each service that handles it.
 
 ### Usenet Support
 
-Usenet runs on its own network — no peers, no seeding. Speed, completion, retention, and logging depend on the news provider, your plan, and the articles requested.
+Usenet runs on its own network, with no peers and no seeding. Speed, completion, retention, and logging depend on the news provider, your plan, and the articles requested.
 
 | Service | AllDebrid | TorBox | Premiumize | Real-Debrid | Debrid-Link | LinkSnappy | Mega-Debrid | Deepbrid | High-Way | World-Debrid | Torrin | Cocoleech |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -604,13 +602,13 @@ Usenet runs on its own network — no peers, no seeding. Speed, completion, rete
 
 > Support varies. Some services exclude adult content for legal/policy reasons.
 
-👉 [See Detailed Adult Host Support](./Adult-hosts.md)
+[See Detailed Adult Host Support](./Adult-hosts.md)
 
 ---
 
 ### Live Status
 
-Hosts go up and down constantly — these are the official status pages.
+Hosts go up and down constantly. These are the official status pages.
 
 | **Service**     | **Live Host Status Page**                                                         |
 | :-------------- | :-------------------------------------------------------------------------------- |
@@ -620,7 +618,7 @@ Hosts go up and down constantly — these are the official status pages.
 | **LinkSnappy**  | [linksnappy.com/myaccount/status](https://linksnappy.com/myaccount/status)        |
 | **TorBox**      | [torbox.app/hosters](https://torbox.app/hosters) · [status.torbox.app](https://status.torbox.app)                                  |
 | **Debrid-Link** | [debrid-link.com/webapp/status](https://debrid-link.com/webapp/status)            |
-| **Mega-Debrid** | [mega-debrid.eu/hebergeurs](https://www.mega-debrid.eu/index.php?page=hebergeurs) |
+| **Mega-Debrid** | [mega-debrid.eu/hosters](https://www.mega-debrid.eu/index.php?page=hosters) |
 | **Deepbrid**    | [deepbrid.com/status](https://www.deepbrid.com/status)                            |
 | **High-Way**    | [cloud.high-way.me/service-status.php](https://cloud.high-way.me/service-status.php) |
 | **World-Debrid** | [world-debrid.com/statut](https://world-debrid.com/en/statut)                    |
@@ -638,7 +636,7 @@ Hosts go up and down constantly — these are the official status pages.
 
 ## Policies
 
-Official *Terms*, *Privacy*, *Refund*, and *Support* pages — the source of truth. Refund rules differ by provider, so read the current policy before you pay.
+Links to each service's official Terms, Privacy, Refund, and Support pages. Refund rules differ by provider, so read the current policy before you pay.
 
 | **Service** | **Terms** | **Privacy** | **Refund Policy** | **Support/Contact** |
 | ----------- | --------- | --------- | ----------------- | ------------------- |
@@ -647,13 +645,13 @@ Official *Terms*, *Privacy*, *Refund*, and *Support* pages — the source of tru
 | LinkSnappy | [Terms](https://linksnappy.com/tos) | [Privacy](https://linksnappy.com/privacy-policy) | [Refund policy](https://linksnappy.com/refund-policy) | [Support](https://support.linksnappy.com/support/tickets/new) |
 | TorBox | [Current Terms](https://torbox.app/policies/terms) | [Current Privacy Policy](https://torbox.app/policies/privacy) | [Terms / refund provisions](https://torbox.app/policies/terms) | [Support](https://support.torbox.app/) |
 | Debrid-Link | [Terms](https://debrid-link.com/tos) | [Privacy](https://debrid-link.com/privacy) | [Unused accounts: up to 14 days](https://debrid-link.com/tos) | [Contact](https://debrid-link.com/contact) |
-| Premiumize | [Legal](https://www.premiumize.me/legal#tos) | [Privacy](https://www.premiumize.me/privacy) | [Refund terms](https://www.premiumize.me/legal#refund) | [Help](https://www.premiumize.me/help) |
+| Premiumize | [Legal](https://www.premiumize.me/legal#tos) | [Privacy](https://www.premiumize.me/privacy) | [All sales final; new-customer goodwill refund within 14 days](https://www.premiumize.me/legal#refund) | [Help](https://www.premiumize.me/help) |
 | Mega-Debrid | [Conditions](https://www.mega-debrid.eu/index.php?page=conditionsutilisation&lang=en) | [Privacy](https://www.mega-debrid.eu/index.php?page=privacy) | No public refund terms verified | [Help](https://help.mega-debrid.eu/) |
 | Deepbrid | [Terms](https://www.deepbrid.com/page/terms) | [Privacy](https://www.deepbrid.com/page/privacy) | [Refund policy](https://www.deepbrid.com/page/refund-policy) | [Helpdesk (login required)](https://www.deepbrid.com/helpdesk) |
 | High-Way | [Terms](https://high-way.me/help/terms) | [Privacy](https://high-way.me/help/privacy-policy) | [14-day withdrawal information](https://high-way.me/help/widerrufsbelehrung/) | [Contact](https://high-way.me/help/contact/) |
 | World-Debrid | [Terms](https://world-debrid.com/en/terms) | [Privacy](https://world-debrid.com/en/privacy) | [Within 14 days if no link was unlocked](https://world-debrid.com/en/terms) | [Support](https://world-debrid.com/en/support) |
-| Torrin | Not stated | [Privacy](https://torrin.app/privacy) | Not stated | [Email](mailto:contact@torrin.app) |
-| Cocoleech | [Terms](https://members.cocoleech.com/terms) | [Privacy](https://members.cocoleech.com/privacy) | [14-day money-back](https://members.cocoleech.com/refund-policy) | [Support](https://members.cocoleech.com/support) |
+| Torrin | [Terms](https://torrin.app/terms) | [Privacy](https://torrin.app/privacy) | [No refunds (all sales final)](https://torrin.app/terms) | [Email](mailto:contact@torrin.app) |
+| Cocoleech | [Terms](https://members.cocoleech.com/terms) | [Privacy](https://members.cocoleech.com/privacy) | [No refund after use; unused purchases reviewed](https://members.cocoleech.com/refund-policy) | [Support](https://members.cocoleech.com/support) |
 
 *Some support portals require an account*
 
@@ -685,7 +683,7 @@ Test straight from each provider's own servers:
 ### Run your own test
 
 <details>
-<summary>👉 Click to expand</summary>
+<summary>Click to expand</summary>
 
 
 1. **Choose a common test file** (e.g., a Linux ISO or public benchmark file) available on multiple hosts.
@@ -711,15 +709,15 @@ Test straight from each provider's own servers:
 
 > [!TIP]
 > **New to debrid tools?** Start with:
-> - 🎬 **Stremio** + **Comet** or **AIOStreams** for easy streaming
-> - 📦 **Debrid Media Manager** for library organization
-> - 🌐 **Browser extensions** for quick link unrestricting
-> - 🏠 **DUMB** for a full self-hosted debrid media server stack
-> - 🔁 **Riven** for automated Plex/Jellyfin library management
+> - **Stremio** + **Comet** or **AIOStreams** for easy streaming
+> - **Debrid Media Manager** for library organization
+> - **Browser extensions** for quick link unrestricting
+> - **DUMB** for a full self-hosted debrid media server stack
+> - **Riven** for automated Plex/Jellyfin library management
 >
 ---
 
-### 🎬 Media Centers & Streaming Apps
+### Media Centers & Streaming Apps
 
 *Main frontends for watching debrid content*
 
@@ -733,7 +731,7 @@ Test straight from each provider's own servers:
 
 <br>
 
-### 🔌 Streaming Add-ons
+### Streaming Add-ons
 
 *Stream straight into Stremio and other players*
 
@@ -750,7 +748,7 @@ Test straight from each provider's own servers:
 
 <br>
 
-### 📚 Media Management & Automation
+### Media Management & Automation
 
 *Organize and automate your library*
 
@@ -768,7 +766,7 @@ Test straight from each provider's own servers:
 
 <br>
 
-### 📥 Download Managers
+### Download Managers
 
 *Automate and manage your debrid downloads*
 
@@ -782,7 +780,7 @@ Test straight from each provider's own servers:
 
 <br>
 
-### 🌐 Browser Extensions
+### Browser Extensions
 
 *Unrestrict links without leaving the browser*
 
@@ -796,7 +794,7 @@ Test straight from each provider's own servers:
 
 <br>
 
-### 📱 Mobile Applications
+### Mobile Applications
 
 *Access your debrid service on the go*
 
@@ -813,7 +811,7 @@ Test straight from each provider's own servers:
 
 <br>
 
-### 🔧 Proxy & Infrastructure
+### Proxy & Infrastructure
 
 *Self-hosting and infrastructure tools*
 
@@ -895,7 +893,7 @@ For questions, corrections, and broken links, use the subreddits below or the pr
 <details>
 <summary><strong>What exactly is a debrid service?</strong></summary>
 
-A **debrid service** (also called a "multi-hoster") is a paid middleman between you and file hosts or torrent swarms. Submit a supported link or magnet, get back a direct download or stream link — served from cache or fetched on demand. That can skip host-side waits, but nothing is guaranteed: speed, cache coverage, ads, and limits vary by service, plan, host, and source.
+A debrid service (also called a "multi-hoster") is a paid middleman between you and file hosts or torrent swarms. Submit a supported link or magnet, get back a direct download or stream link, served from cache or fetched on demand. That can skip host-side waits, but nothing is guaranteed: speed, cache coverage, ads, and limits vary by service, plan, host, and source.
 
 </details>
 
@@ -906,7 +904,7 @@ A **debrid service** (also called a "multi-hoster") is a paid middleman between 
 
 See [Choosing the Right Service](#choosing-the-right-service).
 
-> ⚠️ **Real-Debrid:** copyright filtering has cut its cache, and its terms require personal use with no account or link sharing. See [2026 changes](#real-debrid-2026-changes), the [official terms](https://real-debrid.com/terms), and the [TorBox note](#torbox-note).
+> **Real-Debrid:** copyright filtering has cut its cache, and its terms require personal use with no account or link sharing. See [2026 changes](#real-debrid-2026-changes), the [official terms](https://real-debrid.com/terms), and the [TorBox note](#torbox-note).
 
 </details>
 
@@ -915,9 +913,9 @@ See [Choosing the Right Service](#choosing-the-right-service).
 ### Real-Debrid: 2026 changes
 
 <details>
-<summary><strong>⚠️ What's happening with Real-Debrid in 2026?</strong></summary>
+<summary><strong>What's happening with Real-Debrid in 2026?</strong></summary>
 
-Since May 2026, Real-Debrid has run a **keyword-based content filter** that blocks cached files whose names contain common release tags (WEB-DL, WEBDL, WEBRip, AMZN, NF, CR, YTS, RARBG, and others). In Stremio, Kodi, and other apps this shows up as "File was removed from debrid service due to copyright infringement".
+Since May 2026, Real-Debrid has run a keyword-based content filter that blocks cached files whose names contain common release tags (WEB-DL, WEBDL, WEBRip, AMZN, NF, CR, YTS, RARBG, and others). In Stremio, Kodi, and other apps this shows up as "File was removed from debrid service due to copyright infringement".
 
 **Key facts (sourced from [TorrentFreak](https://torrentfreak.com/real-debrids-renewed-piracy-crackdown-follows-corporate-restructuring/), Reddit communities, and RD's own statements):**
 
@@ -932,7 +930,7 @@ Since May 2026, Real-Debrid has run a **keyword-based content filter** that bloc
 
 **Current state (June 2026):** Real-Debrid still works for some content (particularly 1080p non-WEB releases and older/niche cache), but its reliability for mainstream streaming is severely degraded.
 
-**Current alternatives:** **Premiumize** (strong hosters/seeders, Usenet, 1TB cloud storage) is the most commonly recommended replacement on Reddit and community guides. **AllDebrid** is a popular budget alternative. Some power users run multiple services in parallel for redundancy.
+**Current alternatives:** Premiumize (strong hosters/seeders, Usenet, 1TB cloud storage) is the most commonly recommended replacement on Reddit and community guides. AllDebrid is a popular budget alternative. Some power users run multiple services in parallel for redundancy.
 
 </details>
 
@@ -958,7 +956,7 @@ For a supported magnet or torrent, a debrid service may fetch it using its own i
 | **IP exposure** | Your client IP may be visible to peers | The provider may make the peer request; this is not a privacy guarantee |
 | **Seeding required** | Depends on client and torrent settings | Depends on provider and plan |
 
-**Services with torrent support:** AllDebrid, Deepbrid, High-Way, Mega-Debrid, Premiumize, Real-Debrid, TorBox, Torrin, World-Debrid (Premium only) ✅  
+**Services with torrent support:** AllDebrid, Debrid-Link, Deepbrid, High-Way, Mega-Debrid, Premiumize, Real-Debrid, TorBox, Torrin, World-Debrid (Premium only) ✅  
 **No torrent support:** LinkSnappy ❌
 
 </details>
@@ -975,7 +973,7 @@ For a supported magnet or torrent, a debrid service may fetch it using its own i
 
 **No Usenet support:** AllDebrid, Cocoleech, Debrid-Link, LinkSnappy, Mega-Debrid, Real-Debrid, World-Debrid ❌
 
-Usenet is a separate decentralised network: no P2P exposure, no seeding, consistent speeds. Worth considering if DMCA-driven cache removals keep biting.
+Usenet runs separately from torrents: no peers, no seeding. Worth considering while torrent caches are being filtered.
 
 </details>
 
@@ -984,7 +982,7 @@ Usenet is a separate decentralised network: no P2P exposure, no seeding, consist
 <details>
 <summary><strong>What is torrent caching / "instant" availability?</strong></summary>
 
-Cached items come back immediately. Uncached ones have to be fetched first, so completion time and availability vary by provider, plan, and content. An add-on’s **⚡** marker is that add-on's own indicator, not a guarantee of availability or instant playback. Real-Debrid's cache coverage has been significantly reduced by its ongoing copyright filter.
+Cached items come back immediately. Uncached ones have to be fetched first, so completion time and availability vary by provider, plan, and content. An add-on’s ⚡ marker is that add-on's own indicator, not a guarantee of availability or instant playback. Real-Debrid's cache coverage has been significantly reduced by its ongoing copyright filter.
 
 </details>
 
@@ -1027,7 +1025,7 @@ Yes. The most common setup:
 3. Point Plex or Jellyfin at the mounted directory as a local media library
 4. Optionally use **Riven** or **CLI-Debrid** for automated Sonarr/Radarr-style library management with symlinks
 
-The result is a media server with effectively unlimited storage, backed by your debrid account.
+Your media server streams from the mount. Nothing sits on your own drives.
 
 </details>
 
@@ -1040,7 +1038,7 @@ Policies vary by service:
 
 - **TorBox** - See the [central terms and downtime note](#torbox-note) and review its current [Terms](https://torbox.app/policies/terms).
 - **Real-Debrid** ❌ - Terms say the account is for personal use, connections are recorded to detect sharing, and account/generated-link sharing may lead to suspension ([official Terms](https://real-debrid.com/terms))
-- **AllDebrid / Premiumize / Debrid-Link** ⚠️ - Check each service's current Terms of Service
+- **AllDebrid / Premiumize / Debrid-Link** - Check each service's current Terms of Service
 
 </details>
 
@@ -1090,19 +1088,18 @@ Refund terms differ and are conditional. For example, the linked official polici
 ## Disclaimer
 
 > [!IMPORTANT]
-> This is an **independent, community-maintained comparison guide**. We are not affiliated with any debrid service.
+> This is an independent, community-maintained comparison guide. We are not affiliated with any debrid service.
 
-This guide is kept current, but the debrid landscape moves fast. Keep in mind:
+Keep in mind:
 
-- **Services change often**: pricing, host support, refunds, and features move constantly — check official sites before buying.
+- **Services change often**: pricing, host support, refunds, and features move constantly. Check official sites before buying.
 - **Final cost may vary**: exchange rates, regional taxes, and payment fees can change what you actually pay.
 - **Data accuracy**: community-sourced; uptime and feature availability are not guaranteed.
-- **No affiliation**: this project is independent and not affiliated with any listed service.
 - **Use your own judgment**: test with a short-term plan before committing.
-- **Not legal advice**: laws vary by jurisdiction — review local law and the provider's terms.
+- **Not legal advice**: laws vary by jurisdiction. Review local law and the provider's terms.
 
 > [!IMPORTANT]
-> **This is an open-source, community-maintained guide. It does not endorse or promote unauthorized file sharing.**
+> This is an open-source, community-maintained guide. It does not endorse or promote unauthorized file sharing.
 
 <div align="right">
 
@@ -1114,7 +1111,7 @@ This guide is kept current, but the debrid landscape moves fast. Keep in mind:
 
 ## Contributing
 
-**Found something wrong? Fix it — or open an issue.**
+Found something wrong? Fix it or open an issue.
 
 Useful contributions:
 
@@ -1127,7 +1124,7 @@ Useful contributions:
 
 > All PRs are checked against official sources before merging.
 
-**[📖 See Contribution Guidelines →](./CONTRIBUTING.md)**
+**[See Contribution Guidelines →](./CONTRIBUTING.md)**
 
 <div align="right">
 
@@ -1141,7 +1138,7 @@ Useful contributions:
 
 ## Support This Project
 
-> ✨ This guide is **free, open-source, and community-run**. Stars and corrections keep it maintained. Some links below are referrals — if you sign up through one, the project may earn a small benefit. The provider sets the price; taxes, payment fees, and currency conversion may still apply.
+> This guide is free, open-source, and community-run. Stars and corrections keep it maintained. Some links below are referrals. If you sign up through one, the project may earn a small benefit. The provider sets the price; taxes, payment fees, and currency conversion may still apply.
 
 | Service     | Referral Link                                           | Direct Signup                                                    |
 | :---------- | :------------------------------------------------------ | :--------------------------------------------------------------- |

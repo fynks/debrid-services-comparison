@@ -1,146 +1,90 @@
 // Card grids: status pages, speed tests, resource groups, disclaimers.
+// Link cards share one template; resource entries render by union kind.
 
-import { esc, icon } from '../dom.ts';
+import { badge, esc, icon } from '../dom.ts';
 import { SERVICES } from '../data/services.ts';
 import { SPEED_TEST_LINKS, STATUS_LINKS } from '../data/policies.ts';
-import { RESOURCE_GROUPS } from '../data/resources.ts';
+import { RESOURCE_GROUPS, type ResourceEntry } from '../data/resources.ts';
 import type { IconName } from '../types.ts';
 
-const GRID = 'grid grid-cols-1 gap-3 @md:grid-cols-2 @3xl:grid-cols-3';
+interface LinkCard {
+  url: string;
+  aria: string;
+  title: string;
+  badgeText?: string;
+  body?: string;
+  foot?: string;
+}
+
+function linkCard(c: LinkCard): string {
+  return `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(c.aria)}" class="card card-link">
+    <div class="card-head"><span class="card-title">${esc(c.title)}</span>${c.badgeText ? badge(c.badgeText) : icon('arrow-up-right', 'arr h-4 w-4 shrink-0 text-muted-foreground')}</div>
+    ${c.body ? `<p class="card-body">${esc(c.body)}</p>` : ''}
+    ${c.foot ? `<span class="card-foot">${esc(c.foot)}${icon('arrow-up-right', 'arr h-3 w-3')}</span>` : ''}
+  </a>`;
+}
 
 export function initStatusGrid(slot: HTMLElement | null): void {
   if (!slot) return;
-  slot.innerHTML = `
-<div class="${GRID}">
-  ${STATUS_LINKS.map(({ service, url, description }) => {
+  slot.innerHTML = `<div class="cards">${STATUS_LINKS.map(({ service, url, description }) => {
     const name = SERVICES[service].name;
-    return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer"
-      aria-label="Open ${esc(name)} status page"
-      class="group flex flex-col rounded-lg border border-border bg-card p-4 transition-colors hover:border-foreground/30 hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
-      <div class="flex items-center justify-between gap-2">
-        <span class="text-sm font-semibold leading-tight text-foreground">${esc(name)}</span>
-        <span class="inline-flex items-center rounded-md border border-border bg-muted px-2 py-0.5 text-2xs font-medium text-muted-foreground">Official</span>
-      </div>
-      <p class="mt-2 text-sm leading-relaxed text-muted-foreground">${esc(description)}</p>
-      <span class="mt-3 inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground">Open status page${
-        icon('arrow-up-right', 'h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5')
-      }</span>
-    </a>`;
-  }).join('')}
-</div>`;
+    return linkCard({ url, aria: `Open ${name} status page`, title: name, badgeText: 'Official', body: description, foot: 'Open status page' });
+  }).join('')}</div>`;
 }
 
 export function initSpeedTestGrid(slot: HTMLElement | null): void {
   if (!slot) return;
-  slot.innerHTML = `
-<div class="${GRID}">
-  ${SPEED_TEST_LINKS.map(({ service, url, label }) => `
-    <a href="${esc(url)}" target="_blank" rel="noopener noreferrer"
-      class="group flex items-center justify-between gap-3 rounded-lg border border-border bg-card p-4 transition-colors hover:border-foreground/30 hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
-      <div class="flex items-center gap-3">
-        ${icon('gauge', 'h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground')}
-        <div>
-          <span class="text-sm font-semibold leading-tight text-foreground">${esc(SERVICES[service].name)}</span>
-          <p class="mt-0.5 text-xs text-muted-foreground">${esc(label ?? 'Speed Test')}</p>
-        </div>
-      </div>
-      ${icon('arrow-up-right', 'h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground')}
-    </a>`).join('')}
-</div>`;
+  slot.innerHTML = `<div class="cards">${SPEED_TEST_LINKS.map(({ service, url, label }) =>
+    linkCard({ url, aria: `${SERVICES[service].name} speed test`, title: SERVICES[service].name, body: label ?? 'Speed Test' }),
+  ).join('')}</div>`;
 }
 
 const DISCLAIMERS: Array<{ icon: IconName; title: string; body: string }> = [
-  {
-    icon: 'file-text',
-    title: 'Services change often',
-    body: 'Pricing, host support, refunds, and features change without notice. Check the official site before buying.',
-  },
-  {
-    icon: 'banknote',
-    title: 'Final cost may vary',
-    body: 'Exchange rates, regional taxes, and payment fees can change what you actually pay.',
-  },
-  {
-    icon: 'check',
-    title: 'Data accuracy',
-    body: 'This comparison is built from community reports and public information. Uptime, speed, and feature availability are not guaranteed.',
-  },
-  {
-    icon: 'heart',
-    title: 'No affiliation',
-    body: 'This project is independent and not affiliated with any listed service.',
-  },
-  {
-    icon: 'alert-triangle',
-    title: 'Use your own judgment',
-    body: 'Test a short-term plan first and read the terms before committing.',
-  },
-  {
-    icon: 'scale',
-    title: 'Not legal advice',
-    body: 'Legality depends on jurisdiction, content, and authorization. Review local law and the provider’s terms yourself.',
-  },
+  { icon: 'file-text', title: 'Services change often', body: 'Pricing, hosts, refunds and features change without notice. Check official sites before buying.' },
+  { icon: 'banknote', title: 'Final cost may vary', body: 'Taxes, payment fees and exchange rates can change what you pay.' },
+  { icon: 'check', title: 'Data accuracy', body: 'Built from community reports and public sources. Uptime, speed and availability are not guaranteed.' },
+  { icon: 'heart', title: 'No affiliation', body: 'Independent project. Not affiliated with any listed service.' },
+  { icon: 'alert-triangle', title: 'Use your own judgment', body: 'Try a short plan first. Read the terms before committing.' },
+  { icon: 'scale', title: 'Not legal advice', body: 'Legality depends on jurisdiction, content and authorization. Check local law and the provider terms.' },
 ];
 
 export function initDisclaimerCards(slot: HTMLElement | null): void {
   if (!slot) return;
-  slot.innerHTML = `
-<div class="${GRID}">
-  ${DISCLAIMERS.map(
-    ({ icon: name, title, body }) => `<article class="rounded-lg border border-border bg-card p-4">
-      <div class="flex items-center gap-2">
-        ${icon(name, 'h-4 w-4 shrink-0 text-muted-foreground')}
-        <h3 class="text-sm font-semibold leading-tight tracking-tight text-foreground">${esc(title)}</h3>
-      </div>
-      <p class="mt-2 text-sm leading-relaxed text-muted-foreground">${esc(body)}</p>
-    </article>`
-  ).join('')}
-</div>`;
+  slot.innerHTML = `<div class="cards">${DISCLAIMERS.map(
+    ({ icon: name, title, body }) => `<article class="card">
+      <div class="flex items-center gap-2">${icon(name, 'h-4 w-4 shrink-0 text-muted-foreground')}<h3 class="card-title">${esc(title)}</h3></div>
+      <p class="card-body">${esc(body)}</p>
+    </article>`,
+  ).join('')}</div>`;
+}
+
+function resourceCard(item: ResourceEntry): string {
+  const shell = (extra: string): string => `<div class="card card-link relative">
+    <div class="card-head relative z-10"><span class="card-title">${esc(item.name)}</span>${item.kind === 'link' ? icon('arrow-up-right', 'arr h-3.5 w-3.5 shrink-0 text-muted-foreground') : ''}</div>
+    <p class="card-body relative z-10">${esc(item.description)}</p>
+    <div class="relative z-10 mt-4 flex flex-wrap gap-1.5">${item.tags.map((t) => badge(t)).join('')}</div>
+    ${extra}
+  </div>`;
+  if (item.kind === 'multi') {
+    const links = item.links
+      .map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" class="lnk lnk-p inline-flex items-center gap-0.5">${esc(l.label)}${icon('arrow-up-right', 'h-3 w-3')}</a>`)
+      .join('');
+    return shell(`<div class="relative z-10 mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs">${links}</div>`);
+  }
+  return shell(`<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(item.name)}" class="stretch absolute inset-0 z-0 rounded-lg"><span class="sr-only">${esc(item.name)}</span></a>`);
 }
 
 export function initResourceGroups(slot: HTMLElement | null): void {
   if (!slot) return;
   slot.innerHTML = RESOURCE_GROUPS.map(
-    (group, idx) => `
-<details id="${esc(group.id)}" class="group rounded-lg border border-border bg-card open:bg-card"${idx === 0 ? ' open' : ''}>
-  <summary class="flex cursor-pointer list-none items-center gap-2 px-4 py-3 transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
-    ${icon(group.icon, 'h-3.5 w-3.5 shrink-0 text-muted-foreground')}
-    <h3 class="flex-1 text-2xs font-semibold text-muted-foreground sm:text-xs">${esc(group.title)}</h3>
-    <span class="text-2xs tabular-nums text-muted-foreground sm:text-xs">${group.items.length}</span>
-    ${icon('chevron-down', 'h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180')}
-  </summary>
-  <div class="border-t border-border p-3 sm:p-4">
-    <div class="${GRID}">${group.items.map(resourceCard).join('')}</div>
-  </div>
-</details>`
+    (group, i) => `<details id="${esc(group.id)}" class="card card-plain group"${i === 0 ? ' open' : ''}>
+      <summary class="flex cursor-pointer items-center gap-2 px-4 py-3 transition-colors hover:bg-muted/40">
+        ${icon(group.icon, 'h-3.5 w-3.5 shrink-0 text-muted-foreground')}
+        <h3 class="flex-1 text-2xs font-semibold text-muted-foreground sm:text-xs">${esc(group.title)}</h3>
+        <span class="text-2xs tabular-nums text-muted-foreground sm:text-xs">${group.items.length}</span>
+        ${icon('chevron-down', 'h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180')}
+      </summary>
+      <div class="border-t border-border p-3 sm:p-4"><div class="cards">${group.items.map(resourceCard).join('')}</div></div>
+    </details>`,
   ).join('');
-}
-
-function resourceCard(item: (typeof RESOURCE_GROUPS)[number]['items'][number]): string {
-  const extras = item.extraLinks ?? [];
-  return `
-<div class="group/card relative flex flex-col rounded-lg border border-border bg-background p-4 transition-colors hover:border-foreground/30 hover:bg-muted/40">
-  ${extras.length === 0
-    ? `<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(item.name)}"
-        class="absolute inset-0 z-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"><span class="sr-only">${esc(item.name)}</span></a>`
-    : ''}
-  <div class="relative z-10 flex items-start justify-between gap-2">
-    <span class="text-sm font-semibold leading-tight text-foreground">${esc(item.name)}</span>
-    ${extras.length === 0 ? icon('arrow-up-right', 'h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform group-hover/card:-translate-y-0.5 group-hover/card:translate-x-0.5 group-hover/card:text-foreground') : ''}
-  </div>
-  <p class="relative z-10 mt-2 text-sm leading-relaxed text-muted-foreground">${esc(item.description)}</p>
-  <div class="relative z-10 mt-4 flex flex-wrap gap-1.5">
-    ${item.tags.map((t) => `<span class="inline-flex items-center rounded-md border border-transparent bg-muted px-2 py-0.5 text-2xs font-medium text-muted-foreground">${esc(t)}</span>`).join('')}
-  </div>
-  ${extras.length > 0
-    ? `<div class="relative z-10 mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs">
-        ${extras
-          .map(
-            (link) =>
-              `<a href="${esc(link.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-0.5 rounded font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">${esc(link.label)}${icon('arrow-up-right', 'h-3 w-3')}</a>`
-          )
-          .join('')}
-      </div>`
-    : ''}
-</div>`;
 }

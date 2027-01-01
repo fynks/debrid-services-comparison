@@ -12,7 +12,7 @@ Thanks for helping keep this comparison accurate and up to date.
    - Change observed (e.g., "AllDebrid now supports Terabox")
    - Proof: **link to the official page or a screenshot**
    - Date you saw it
-4. Submit — maintainers review and update
+4. Submit. Maintainers review and update.
 
 ### Submit a Pull Request
 1. Fork the repository
@@ -29,4 +29,4 @@ Thanks for helping keep this comparison accurate and up to date.
 
 ---
 
-**Thanks for keeping this accurate — it only works because people chip in. 🚀**
+**Thanks for keeping this accurate. It only works because people chip in.**

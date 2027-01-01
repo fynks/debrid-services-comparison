@@ -1,15 +1,17 @@
-// Grouped resource / tool / community links.
+// Grouped resource/tool/community links. An entry either has one destination
+// (`link`) or several (`multi`, rendered as sub-links).
 
 import type { IconName } from '../types.ts';
 
-export interface ResourceEntry {
+interface ResourceBase {
   name: string;
-  url: string;
   description: string;
   tags: string[];
-  /** Optional sub-links for resources that have multiple destinations. */
-  extraLinks?: Array<{ label: string; url: string }>;
 }
+
+export type ResourceEntry =
+  | (ResourceBase & { kind: 'link'; url: string })
+  | (ResourceBase & { kind: 'multi'; links: Array<{ label: string; url: string }> });
 
 export interface ResourceGroup {
   id: string;
@@ -18,537 +20,133 @@ export interface ResourceGroup {
   items: ResourceEntry[];
 }
 
+const link = (name: string, url: string, description: string, tags: string[]): ResourceEntry =>
+  ({ kind: 'link', name, url, description, tags });
+const multi = (name: string, description: string, tags: string[], links: Array<{ label: string; url: string }>): ResourceEntry =>
+  ({ kind: 'multi', name, description, tags, links });
+
 export const RESOURCE_GROUPS: ResourceGroup[] = [
   {
-    id: 'media-centers',
-    title: 'Media Centers & Streaming Apps',
-    icon: 'tv',
+    id: 'media-centers', title: 'Media Centers & Streaming Apps', icon: 'tv',
     items: [
-      {
-        name: 'Stremio',
-        url: 'https://www.stremio.com/downloads',
-        description:
-          'Media center with a large debrid add-on ecosystem',
-        tags: ['All Platforms', 'Add-ons'],
-      },
-      {
-        name: 'Kodi',
-        url: 'https://kodi.tv/',
-        description:
-          'Established media center with mature debrid add-ons (Seren, Fen Light, Umbrella)',
-        tags: ['All Platforms', 'Add-ons'],
-      },
-      {
-        name: 'Plex',
-        url: 'https://www.plex.tv/',
-        description:
-          'Media server with debrid integration via Zurg + Rclone',
-        tags: ['All Platforms', 'Zurg/Rclone'],
-      },
-      {
-        name: 'Jellyfin',
-        url: 'https://jellyfin.org/',
-        description:
-          'Free open-source media server; a common Plex alternative with debrid support',
-        tags: ['Open-source', 'Self-hosted'],
-      },
-      {
-        name: 'Infuse',
-        url: 'https://firecore.com/infuse',
-        description:
-          'Apple media player with WebDAV debrid streaming',
-        tags: ['Apple TV', 'iOS/macOS'],
-      },
+      link('Stremio', 'https://www.stremio.com/downloads', 'Media center with a large debrid add-on ecosystem.', ['All Platforms', 'Add-ons']),
+      link('Kodi', 'https://kodi.tv/', 'Media center. Mature debrid add-ons (Seren, Fen Light, Umbrella).', ['All Platforms', 'Add-ons']),
+      link('Plex', 'https://www.plex.tv/', 'Media server with debrid integration via Zurg + Rclone.', ['All Platforms', 'Zurg/Rclone']),
+      link('Jellyfin', 'https://jellyfin.org/', 'Free, open-source Plex alternative with debrid support.', ['Open-source', 'Self-hosted']),
+      link('Infuse', 'https://firecore.com/infuse', 'Apple media player with WebDAV debrid streaming.', ['Apple TV', 'iOS/macOS']),
     ],
   },
   {
-    id: 'media-management',
-    title: 'Media Management & Automation',
-    icon: 'database',
+    id: 'media-management', title: 'Media Management & Automation', icon: 'database',
     items: [
-      {
-        name: 'Debrid Media Manager',
-        url: 'https://debridmediamanager.com/',
-        description:
-          'Web-based manager for organizing and streaming debrid content with Trakt integration',
-        tags: ['Web-based', 'Trakt'],
-      },
-      {
-        name: 'Riven',
-        url: 'https://github.com/rivenmedia/riven',
-        description:
-          'Media automation: list polling, indexer search, debrid fetch, symlinks',
-        tags: ['Automation', 'Plex/Jellyfin'],
-      },
-      {
-        name: 'CineSync',
-        url: 'https://github.com/sureshfizzy/CineSync',
-        description:
-          'Automated media organization and symlink manager for Plex/Jellyfin/Emby with Bazarr support',
-        tags: ['Automation', 'Plex', 'Jellyfin'],
-      },
-      {
-        name: 'zurg',
-        url: 'https://zurg.debridmediamanager.com/',
-        description:
-          'Every debrid account and Usenet in one folder for Plex, Jellyfin, Emby and Infuse; public release is Real-Debrid only, the rest is for sponsors',
-        tags: ['WebDAV', 'Mount', 'Usenet'],
-      },
-      {
-        name: 'rex',
-        url: 'https://rex.debridmediamanager.com/',
-        description:
-          'Media server that owns no files: zurg, Stremio add-ons or your own app in every Plex app',
-        tags: ['Plex', 'Media Server'],
-      },
-      {
-        name: 'CLI-Debrid',
-        url: 'https://github.com/godver3/cli_debrid',
-        description:
-          'Lightweight CLI-based debrid downloader and media manager with Trakt integration',
-        tags: ['CLI', 'Automation'],
-      },
-      {
-        name: 'DUMB',
-        url: 'https://github.com/I-am-PUID-0/DUMB',
-        description:
-          'Debrid Unlimited Media Bridge - Docker AIO stack (Zurg+Rclone+Riven+Plex/Jellyfin)',
-        tags: ['Docker', 'All-in-One'],
-      },
+      link('Debrid Media Manager', 'https://debridmediamanager.com/', 'Web manager for debrid libraries, with Trakt integration.', ['Web-based', 'Trakt']),
+      link('Riven', 'https://github.com/rivenmedia/riven', 'Media automation: list polling, indexer search, debrid fetch, symlinks.', ['Automation', 'Plex/Jellyfin']),
+      link('CineSync', 'https://github.com/sureshfizzy/CineSync', 'Organizes media and manages symlinks for Plex/Jellyfin/Emby. Bazarr support.', ['Automation', 'Plex', 'Jellyfin']),
+      link('zurg', 'https://zurg.debridmediamanager.com/', 'All debrid accounts and Usenet in one folder (Plex/Jellyfin/Emby/Infuse). Public build: Real-Debrid only.', ['WebDAV', 'Mount', 'Usenet']),
+      link('rex', 'https://rex.debridmediamanager.com/', 'Media server that owns no files: zurg, Stremio add-ons or your own app in every Plex app.', ['Plex', 'Media Server']),
+      link('CLI-Debrid', 'https://github.com/godver3/cli_debrid', 'CLI debrid downloader and media manager, with Trakt.', ['CLI', 'Automation']),
+      link('DUMB', 'https://github.com/I-am-PUID-0/DUMB', 'Docker all-in-one: Zurg + Rclone + Riven + Plex/Jellyfin.', ['Docker', 'All-in-One']),
     ],
   },
   {
-    id: 'streaming-addons',
-    title: 'Streaming Add-ons',
-    icon: 'play',
+    id: 'streaming-addons', title: 'Streaming Add-ons', icon: 'play',
     items: [
-      {
-        name: 'Comet',
-        url: 'https://github.com/g0ldyy/comet',
-        description:
-          'Torrent/debrid add-on for Stremio with CometNet P2P, proxy, and 10+ scraper support',
-        tags: ['Stremio', 'P2P'],
-      },
-      {
-        name: 'AIOStreams',
-        url: 'https://github.com/Viren070/AIOStreams',
-        description:
-          'Consolidates Torrentio, Comet, MediaFusion into one add-on with advanced filtering',
-        tags: ['Stremio', 'Meta-Addon'],
-      },
-      {
-        name: 'Torrentio',
-        url: 'https://torrentio.strem.fun/',
-        description:
-          'Most popular Stremio add-on; simple setup with reliable debrid integration',
-        tags: ['Stremio', 'Popular'],
-      },
-      {
-        name: 'MediaFusion',
-        url: 'https://github.com/mhdzumair/MediaFusion',
-        description:
-          'Universal add-on for Movies, Series, Sports & Live TV; private tracker support',
-        tags: ['Stremio', 'Sports', 'Live TV'],
-      },
-      {
-        name: 'Jackettio',
-        url: 'https://github.com/arvida42/jackettio',
-        description:
-          'Integrates Jackett with debrid for private tracker support in Stremio',
-        tags: ['Stremio', 'Private Trackers'],
-      },
-      {
-        name: 'StremThru',
-        url: 'https://github.com/MunifTanjim/stremthru',
-        description:
-          'Wraps Stremio add-ons, proxies streams and manages debrid libraries across services; supports RD, AD, TB, PM, DL',
-        tags: ['Proxy', 'Multi-Debrid', 'Stremio'],
-      },
+      link('Comet', 'https://github.com/g0ldyy/comet', 'Torrent/debrid add-on for Stremio with CometNet P2P, proxy, and 10+ scraper support.', ['Stremio', 'P2P']),
+      link('AIOStreams', 'https://github.com/Viren070/AIOStreams', 'Torrentio, Comet and MediaFusion in one add-on, with filtering.', ['Stremio', 'Meta-Addon']),
+      link('Torrentio', 'https://torrentio.strem.fun/', 'Most popular Stremio add-on. Simple setup, reliable debrid support.', ['Stremio', 'Popular']),
+      link('MediaFusion', 'https://github.com/mhdzumair/MediaFusion', 'Movies, series, sports and live TV. Private-tracker support.', ['Stremio', 'Sports', 'Live TV']),
+      link('Jackettio', 'https://github.com/arvida42/jackettio', 'Jackett + debrid for Stremio, with private-tracker support.', ['Stremio', 'Private Trackers']),
+      link('StremThru', 'https://github.com/MunifTanjim/stremthru', 'Proxies Stremio add-ons and manages debrid libraries (RD, AD, TB, PM, DL).', ['Proxy', 'Multi-Debrid', 'Stremio']),
     ],
   },
   {
-    id: 'download-managers',
-    title: 'Download Managers',
-    icon: 'download',
+    id: 'download-managers', title: 'Download Managers', icon: 'download',
     items: [
-      {
-        name: 'RDT Client',
-        url: 'https://github.com/rogerfar/rdt-client',
-        description:
-          'Web-based torrent client for RD/AD/PM/TB/DL with qBittorrent API and Usenet support',
-        tags: ['Web UI', 'Sonarr/Radarr'],
-      },
-      {
-        name: 'Decypharr',
-        url: 'https://github.com/sirrobot01/decypharr',
-        description:
-          'Go-based bridge between Sonarr/Radarr and debrid; qBittorrent-compatible API',
-        tags: ['Go', '*Arr Bridge'],
-      },
-      {
-        name: 'Seanime',
-        url: 'https://github.com/5rahim/seanime',
-        description:
-          'Self-hosted anime media server with AniList integration and auto-download features',
-        tags: ['Anime', 'AniList'],
-      },
-      {
-        name: 'pyLoad',
-        url: 'https://github.com/pyload/pyload',
-        description:
-          'Free and open-source download manager supporting 100+ file hosts with plugin system',
-        tags: ['Open-source', '100+ Hosts'],
-      },
-      {
-        name: 'JDownloader',
-        url: 'https://jdownloader.org/',
-        description:
-          'Popular download manager with extensive host support and automatic link extraction',
-        tags: ['Popular', 'Auto-extract'],
-      },
+      link('RDT Client', 'https://github.com/rogerfar/rdt-client', 'Web-based torrent client for RD/AD/PM/TB/DL with qBittorrent API and Usenet support.', ['Web UI', 'Sonarr/Radarr']),
+      link('Decypharr', 'https://github.com/sirrobot01/decypharr', 'Go-based bridge between Sonarr/Radarr and debrid; qBittorrent-compatible API.', ['Go', '*Arr Bridge']),
+      link('Seanime', 'https://github.com/5rahim/seanime', 'Self-hosted anime server. AniList integration, auto-downloads.', ['Anime', 'AniList']),
+      link('pyLoad', 'https://github.com/pyload/pyload', 'Open-source download manager. 100+ hosts, plugin system.', ['Open-source', '100+ Hosts']),
+      link('JDownloader', 'https://jdownloader.org/', 'Popular download manager. Wide host support, automatic link extraction.', ['Popular', 'Auto-extract']),
     ],
   },
   {
-    id: 'browser-extensions',
-    title: 'Browser Extensions',
-    icon: 'globe',
+    id: 'browser-extensions', title: 'Browser Extensions', icon: 'globe',
     items: [
-      {
-        name: 'Magnetar',
-        url: 'https://github.com/ArrCee76/magnetar',
-        description:
-          'Hash detection & one-click adding to RD/TB/AD/PM with popup blocker',
-        tags: ['Chrome', 'Firefox', 'Multi-Debrid'],
-      },
-      {
-        name: 'Real-Debrid Extension',
-        url: 'https://chromewebstore.google.com/detail/real-debrid-extension/oefkkgfcahbeccgckjgbnfclcmnjgidg',
-        description:
-          'One-click torrent adding with context menu integration for Chrome and Firefox',
-        tags: ['Chrome', 'Firefox'],
-      },
-      {
-        name: 'AllDebrid Helper',
-        url: 'https://alldebrid.com/tools/',
-        description:
-          'Quick link unrestrict with clipboard monitoring and browser notifications',
-        tags: ['Quick unrestrict', 'Clipboard'],
-      },
-      {
-        name: 'Deepbrid Extension',
-        url: '#',
-        description:
-          'Browser extension for easy link unrestricting and download management',
-        tags: ['Chrome', 'Firefox'],
-        extraLinks: [
-          {
-            label: 'Chrome',
-            url: 'https://chromewebstore.google.com/detail/deepbrid-%E2%80%93-browser-extens/ampccappllebdaplacfcopfdgofmohmh',
-          },
-          {
-            label: 'Firefox',
-            url: 'https://addons.mozilla.org/en-US/firefox/addon/deepbrid-browser-extension/',
-          },
-        ],
-      },
-      {
-        name: 'World-Debrid Extension',
-        url: '#',
-        description:
-          'Official extension that adds a button next to compatible links and magnets',
-        tags: ['Chrome', 'Firefox'],
-        extraLinks: [
-          {
-            label: 'Chrome',
-            url: 'https://chromewebstore.google.com/detail/world-debrid/ccegpimidfpanbifnoonpjlgainfjloi',
-          },
-          {
-            label: 'Firefox',
-            url: 'https://addons.mozilla.org/firefox/addon/world-debrid/',
-          },
-        ],
-      },
+      link('Magnetar', 'https://github.com/ArrCee76/magnetar', 'One-click magnet adding for RD/TB/AD/PM. Popup blocker.', ['Chrome', 'Firefox', 'Multi-Debrid']),
+      link('Real-Debrid Extension', 'https://chromewebstore.google.com/detail/real-debrid-extension/oefkkgfcahbeccgckjgbnfclcmnjgidg', 'One-click torrent adding, context menu (Chrome/Firefox).', ['Chrome', 'Firefox']),
+      link('AllDebrid Helper', 'https://alldebrid.com/tools/', 'Quick unrestrict, clipboard monitoring, notifications.', ['Quick unrestrict', 'Clipboard']),
+      multi('Deepbrid Extension', 'Link unrestricting and download management.', ['Chrome', 'Firefox'], [
+        { label: 'Chrome', url: 'https://chromewebstore.google.com/detail/deepbrid-%E2%80%93-browser-extens/ampccappllebdaplacfcopfdgofmohmh' },
+        { label: 'Firefox', url: 'https://addons.mozilla.org/en-US/firefox/addon/deepbrid-browser-extension/' },
+      ]),
+      multi('World-Debrid Extension', 'Adds a button next to compatible links and magnets.', ['Chrome', 'Firefox'], [
+        { label: 'Chrome', url: 'https://chromewebstore.google.com/detail/world-debrid/ccegpimidfpanbifnoonpjlgainfjloi' },
+        { label: 'Firefox', url: 'https://addons.mozilla.org/firefox/addon/world-debrid/' },
+      ]),
     ],
   },
   {
-    id: 'mobile-applications',
-    title: 'Mobile & Desktop Apps',
-    icon: 'smartphone',
+    id: 'mobile-applications', title: 'Mobile & Desktop Apps', icon: 'smartphone',
     items: [
-      {
-        name: 'Syncler',
-        url: 'https://syncler.net/',
-        description:
-          'Android TV app with native debrid support and a Netflix-style interface',
-        tags: ['Android/ATV', 'Netflix UI'],
-      },
-      {
-        name: 'Debrify',
-        url: 'https://github.com/varunsalian/debrify',
-        description:
-          'Open-source Flutter debrid manager for Android, iOS, Windows, macOS, Linux',
-        tags: ['Cross-platform', 'Open-source'],
-      },
-      {
-        name: 'Unchained',
-        url: 'https://github.com/LivingWithHippos/unchained-android',
-        description:
-          'Community-driven Real-Debrid app for managing downloads',
-        tags: ['Android', 'Open-source'],
-      },
-      {
-        name: 'AllDebrid App',
-        url: 'https://alldebrid.com/m/',
-        description: 'Official AllDebrid PWA for link management and downloads',
-        tags: ['PWA', 'Official'],
-      },
-      {
-        name: 'Ferrite',
-        url: 'https://github.com/Ferrite-iOS/Ferrite',
-        description:
-          'iOS media search engine with Real-Debrid integration',
-        tags: ['iOS', 'RD'],
-      },
-      {
-        name: 'VLC',
-        url: 'https://play.google.com/store/apps/details?id=org.videolan.vlc',
-        description:
-          'Universal media player with direct link playback and subtitle support',
-        tags: ['Media Player', 'Universal'],
-      },
-      {
-        name: 'Premiumize Web',
-        url: 'https://www.premiumize.me/features',
-        description:
-          'Official overview of cloud storage, remote upload, WebDAV, RSS, and API features',
-        tags: ['Web', 'Official'],
-      },
+      link('Syncler', 'https://syncler.net/', 'Android TV app. Native debrid support, Netflix-style UI.', ['Android/ATV', 'Netflix UI']),
+      link('Debrify', 'https://github.com/varunsalian/debrify', 'Open-source debrid manager (Android, iOS, Windows, macOS, Linux).', ['Cross-platform', 'Open-source']),
+      link('Unchained', 'https://github.com/LivingWithHippos/unchained-android', 'Community Real-Debrid app for downloads.', ['Android', 'Open-source']),
+      link('AllDebrid App', 'https://alldebrid.com/m/', 'Official AllDebrid PWA for link management and downloads.', ['PWA', 'Official']),
+      link('Ferrite', 'https://github.com/Ferrite-iOS/Ferrite', 'iOS media search with Real-Debrid integration.', ['iOS', 'RD']),
+      link('VLC', 'https://play.google.com/store/apps/details?id=org.videolan.vlc', 'Media player. Direct-link playback, subtitles.', ['Media Player', 'Universal']),
+      link('Premiumize Web', 'https://www.premiumize.me/features', 'Overview: cloud storage, remote upload, WebDAV, RSS, API.', ['Web', 'Official']),
     ],
   },
   {
-    id: 'proxy-infrastructure',
-    title: 'Proxy & Infrastructure',
-    icon: 'network',
+    id: 'proxy-infrastructure', title: 'Proxy & Infrastructure', icon: 'network',
     items: [
-      {
-        name: 'MediaFlow Proxy',
-        url: 'https://github.com/mhdzumair/mediaflow-proxy',
-        description:
-          'High-performance proxy for HTTP(S)/HLS/DASH streams with DRM decryption',
-        tags: ['Proxy', 'DRM'],
-      },
-      {
-        name: 'Rclone',
-        url: 'https://rclone.org/',
-        description:
-          'Mount cloud/debrid storage as local drive; VFS cache for optimal Plex performance',
-        tags: ['Mount', 'Cloud'],
-      },
-      {
-        name: 'DavDebrid',
-        url: 'https://github.com/arvida42/davdebrid',
-        description:
-          'WebDAV for DebridLink/AllDebrid with auto media organization',
-        tags: ['WebDAV', 'Auto-organize'],
-      },
+      link('MediaFlow Proxy', 'https://github.com/mhdzumair/mediaflow-proxy', 'High-performance proxy for HTTP(S)/HLS/DASH streams with DRM decryption.', ['Proxy', 'DRM']),
+      link('Rclone', 'https://rclone.org/', 'Mounts cloud/debrid storage locally. VFS cache for Plex.', ['Mount', 'Cloud']),
+      link('DavDebrid', 'https://github.com/arvida42/davdebrid', 'WebDAV for DebridLink/AllDebrid with auto media organization.', ['WebDAV', 'Auto-organize']),
     ],
   },
   {
-    id: 'reddit-communities',
-    title: 'Reddit Communities',
-    icon: 'users',
+    id: 'reddit-communities', title: 'Reddit Communities', icon: 'users',
     items: [
-      {
-        name: 'r/Piracy',
-        url: 'https://www.reddit.com/r/piracy',
-        description: 'General piracy discussion and guides',
-        tags: ['Reddit', 'General'],
-      },
-      {
-        name: 'r/RealDebrid',
-        url: 'https://www.reddit.com/r/RealDebrid/',
-        description: 'Real-Debrid support and updates',
-        tags: ['Reddit'],
-      },
-      {
-        name: 'r/AllDebrid',
-        url: 'https://www.reddit.com/r/AllDebrid/',
-        description: 'AllDebrid discussion and support',
-        tags: ['Reddit'],
-      },
-      {
-        name: 'r/TorBoxApp',
-        url: 'https://www.reddit.com/r/TorBoxApp/',
-        description: 'TorBox ecosystem, updates, and community support',
-        tags: ['Reddit', 'Official'],
-      },
-      {
-        name: 'r/Premiumize',
-        url: 'https://www.reddit.com/r/Premiumize/',
-        description: 'Premiumize users and discussions',
-        tags: ['Reddit'],
-      },
-      {
-        name: 'r/debridmediamanager',
-        url: 'https://www.reddit.com/r/debridmediamanager/',
-        description: 'DMM support and tutorials',
-        tags: ['Reddit'],
-      },
-      {
-        name: 'r/StremioAddons',
-        url: 'https://www.reddit.com/r/StremioAddons/',
-        description: 'Stremio add-ons and configuration',
-        tags: ['Reddit'],
-      },
-      {
-        name: 'r/Addons4Kodi',
-        url: 'https://www.reddit.com/r/Addons4Kodi/',
-        description: 'Kodi debrid add-on discussions and support',
-        tags: ['Reddit', 'Kodi'],
-      },
-      {
-        name: 'r/usenet',
-        url: 'https://www.reddit.com/r/usenet/',
-        description: 'Usenet and debrid discussion',
-        tags: ['Reddit'],
-      },
-      {
-        name: 'r/seedboxes',
-        url: 'https://www.reddit.com/r/seedboxes/',
-        description: 'Seedbox and cloud torrent discussions',
-        tags: ['Reddit'],
-      },
-      {
-        name: 'r/DataHoarder',
-        url: 'https://www.reddit.com/r/DataHoarder/',
-        description: 'Data archiving and storage',
-        tags: ['Reddit'],
-      },
-      {
-        name: 'r/SynclerApp',
-        url: 'https://www.reddit.com/r/SynclerApp/',
-        description: 'Syncler streaming app community',
-        tags: ['Reddit'],
-      },
-      {
-        name: 'r/aiostreams',
-        url: 'https://www.reddit.com/r/aiostreams/',
-        description: 'AIOStreams help and configuration',
-        tags: ['Reddit', 'Add-ons'],
-      },
-      {
-        name: 'r/Nuvio',
-        url: 'https://www.reddit.com/r/Nuvio/',
-        description: 'Open-source Stremio add-on player community',
-        tags: ['Reddit', 'Apps'],
-      },
-      {
-        name: 'r/DebridVault',
-        url: 'https://www.reddit.com/r/DebridVault/',
-        description: 'Debrid Vault and Eclipse media apps',
-        tags: ['Reddit', 'Apps'],
-      },
+      link('r/Piracy', 'https://www.reddit.com/r/piracy', 'General piracy discussion and guides.', ['Reddit', 'General']),
+      link('r/RealDebrid', 'https://www.reddit.com/r/RealDebrid/', 'Real-Debrid support and updates.', ['Reddit']),
+      link('r/AllDebrid', 'https://www.reddit.com/r/AllDebrid/', 'AllDebrid discussion and support.', ['Reddit']),
+      link('r/TorBoxApp', 'https://www.reddit.com/r/TorBoxApp/', 'TorBox updates and community support.', ['Reddit', 'Official']),
+      link('r/Premiumize', 'https://www.reddit.com/r/Premiumize/', 'Premiumize users and discussions.', ['Reddit']),
+      link('r/debridmediamanager', 'https://www.reddit.com/r/debridmediamanager/', 'DMM support and tutorials.', ['Reddit']),
+      link('r/StremioAddons', 'https://www.reddit.com/r/StremioAddons/', 'Stremio add-ons and configuration.', ['Reddit']),
+      link('r/Addons4Kodi', 'https://www.reddit.com/r/Addons4Kodi/', 'Kodi debrid add-on discussions and support.', ['Reddit', 'Kodi']),
+      link('r/usenet', 'https://www.reddit.com/r/usenet/', 'Usenet and debrid discussion.', ['Reddit']),
+      link('r/seedboxes', 'https://www.reddit.com/r/seedboxes/', 'Seedbox and cloud torrent discussions.', ['Reddit']),
+      link('r/DataHoarder', 'https://www.reddit.com/r/DataHoarder/', 'Data archiving and storage.', ['Reddit']),
+      link('r/SynclerApp', 'https://www.reddit.com/r/SynclerApp/', 'Syncler streaming app community.', ['Reddit']),
+      link('r/aiostreams', 'https://www.reddit.com/r/aiostreams/', 'AIOStreams help and configuration.', ['Reddit', 'Add-ons']),
+      link('r/Nuvio', 'https://www.reddit.com/r/Nuvio/', 'Open-source Stremio add-on player community.', ['Reddit', 'Apps']),
+      link('r/DebridVault', 'https://www.reddit.com/r/DebridVault/', 'Debrid Vault and Eclipse media apps.', ['Reddit', 'Apps']),
     ],
   },
   {
-    id: 'guides',
-    title: 'Guides',
-    icon: 'file-text',
+    id: 'guides', title: 'Guides', icon: 'file-text',
     items: [
-      {
-        name: 'Viren070 Guides',
-        url: 'https://guides.viren070.me/',
-        description: 'Stremio and debrid setup guides',
-        tags: ['Guide', 'Stremio'],
-      },
-      {
-        name: 'Stremio Perfect Setup',
-        url: 'https://luckynumb3rs.github.io/stremio-perfect-setup/',
-        description: 'Beginner guide to Stremio with debrid and AIOStreams',
-        tags: ['Guide', 'Beginner'],
-      },
+      link('Viren070 Guides', 'https://guides.viren070.me/', 'Stremio and debrid setup guides.', ['Guide', 'Stremio']),
+      link('Stremio Perfect Setup', 'https://luckynumb3rs.github.io/stremio-perfect-setup/', 'Beginner guide to Stremio with debrid and AIOStreams.', ['Guide', 'Beginner']),
     ],
   },
   {
-    id: 'useful-links',
-    title: 'Useful Resources',
-    icon: 'star',
+    id: 'useful-links', title: 'Useful Resources', icon: 'star',
     items: [
-      {
-        name: 'Awesome Debrid',
-        url: 'https://github.com/debridmediamanager/awesome-debrid',
-        description:
-          'Curated list of 200+ debrid tools, services, and resources',
-        tags: ['Curated', 'GitHub'],
-      },
-      {
-        name: 'TorrentFreak',
-        url: 'https://torrentfreak.com/',
-        description: 'News from the debrid and torrent scene',
-        tags: ['News'],
-      },
-      {
-        name: 'StreamStack',
-        url: 'https://streamstack.media/',
-        description:
-          '20+ apps compared with Plex/Kodi/TorBox/Infuse setup guides',
-        tags: ['Guides', 'Comparison'],
-      },
-      {
-        name: 'Savvy Guides',
-        url: 'https://savvyguides.wiki/',
-        description:
-          "Sailarr's Guide, Zurg setup, and debrid recommendations",
-        tags: ['Guides', 'Setup'],
-      },
-      {
-        name: 'GitHub Issues',
-        url: 'https://github.com/fynks/debrid-services-comparison/issues',
-        description: 'Report questions, corrections, and broken links',
-        tags: ['Feedback', 'Community'],
-      },
-      {
-        name: 'Is Real-Debrid Down',
-        url: 'https://debridmediamanager.com/is-real-debrid-down-or-just-me',
-        description: 'Community-run Real-Debrid status checker',
-        tags: ['Status'],
-      },
-      {
-        name: 'Stremio Addons Directory',
-        url: 'https://stremio-addons.net/',
-        description: 'Community-maintained directory of Stremio add-ons',
-        tags: ['Directory', 'Community'],
-      },
-      {
-        name: 'LeechListing',
-        url: 'https://leechlisting.com/',
-        description: 'Directory of free premium link generators',
-        tags: ['Directory', 'Free PLGs'],
-      },
-      {
-        name: 'Real-Debrid Terms of Service',
-        url: 'https://real-debrid.com/terms',
-        description: 'Official account-use, sharing, and service terms',
-        tags: ['Official', 'Terms'],
-      },
-      {
-        name: 'TorBox Help Center',
-        url: 'https://support.torbox.app/en/',
-        description: 'Official docs on TorBox limits, features, and troubleshooting',
-        tags: ['Official', 'Documentation'],
-      },
-      {
-        name: 'TorBox Post-Mortems',
-        url: 'https://github.com/TorBox-App/torbox-post-mortems',
-        description: 'Official write-ups of the April and June 2026 outages',
-        tags: ['Official', 'Incidents'],
-      },
-      {
-        name: 'open-alldebrid',
-        url: 'https://github.com/pierre-emmanuelJ/open-alldebrid',
-        description: 'OpenAPI spec of the AllDebrid API with SDKs in several languages',
-        tags: ['API', 'Open-source'],
-      },
+      link('Awesome Debrid', 'https://github.com/debridmediamanager/awesome-debrid', '200+ debrid tools and resources, curated.', ['Curated', 'GitHub']),
+      link('TorrentFreak', 'https://torrentfreak.com/', 'Debrid and torrent news.', ['News']),
+      link('StreamStack', 'https://streamstack.media/', '20+ apps compared. Plex/Kodi/TorBox/Infuse guides.', ['Guides', 'Comparison']),
+      link('Savvy Guides', 'https://savvyguides.wiki/', "Sailarr's Guide, Zurg setup, and debrid recommendations.", ['Guides', 'Setup']),
+      link('GitHub Issues', 'https://github.com/fynks/debrid-services-comparison/issues', 'Report questions, corrections, and broken links.', ['Feedback', 'Community']),
+      link('Is Real-Debrid Down', 'https://debridmediamanager.com/is-real-debrid-down-or-just-me', 'Community-run Real-Debrid status checker.', ['Status']),
+      link('Stremio Addons Directory', 'https://stremio-addons.net/', 'Community directory of Stremio add-ons.', ['Directory', 'Community']),
+      link('LeechListing', 'https://leechlisting.com/', 'Directory of free premium link generators.', ['Directory', 'Free PLGs']),
+      link('Real-Debrid Terms of Service', 'https://real-debrid.com/terms', 'Official terms: account use and sharing.', ['Official', 'Terms']),
+      link('TorBox Help Center', 'https://support.torbox.app/en/', 'Official docs: limits, features, troubleshooting.', ['Official', 'Documentation']),
+      link('TorBox Post-Mortems', 'https://github.com/TorBox-App/torbox-post-mortems', 'Official write-ups of the April and June 2026 outages.', ['Official', 'Incidents']),
+      link('open-alldebrid', 'https://github.com/pierre-emmanuelJ/open-alldebrid', 'AllDebrid API spec (OpenAPI) and SDKs.', ['API', 'Open-source']),
     ],
   },
 ];
