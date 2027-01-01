@@ -1,5 +1,5 @@
 // Per-service limits. "Not stated" means the provider publishes no figure we
-// could verify — not that no limit exists.
+// could verify (a limit may still exist).
 
 import type { ServiceId } from './services.ts';
 

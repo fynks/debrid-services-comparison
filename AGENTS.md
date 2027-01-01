@@ -23,7 +23,7 @@ Bun is the package manager. Use `bun run <script>` for anything in `package.json
 - `data/*.json` → `scripts/optimize-json.ts` → `src/json/*-optimized.json`. Edit the raw `data/` files only; the optimized files are generated before `typecheck`.
 - `src/dom.ts` (escaping, `#i-*` sprite icons, shared table/badge/alert renderers, storage), `src/search.ts` (fuzzy host matching), `src/ui.ts` (theme, nav, scroll spy, back-to-top, deep links, service worker).
 - `src/components/`: `host-table.ts` (searchable host matrix), `compare.ts` (side-by-side), `tables.ts` (pricing/limits/usenet/policies), `cards.ts` (status/speed/resources/disclaimers).
-- `src/styles/globals.css`: Tailwind 4 + theme tokens; theme flips via `data-theme` on `<html>`. Shared component classes (`.btn`, `.card`, `.badge`, `.field`, `.alert`, `.data-table`, `.lnk`, `.nav-link`) live in `@layer components` at the end — prefer them over per-element utilities.
+- `src/styles/globals.css`: Tailwind 4 + theme tokens; theme flips via `data-theme` on `<html>`. Shared component classes (`.btn`, `.card`, `.badge`, `.field`, `.alert`, `.data-table`, `.lnk`, `.nav-link`) live in `@layer components` at the end. Prefer them over per-element utilities.
 - `README.md`, `Adult-hosts.md`: hand-maintained tables. Keep them in sync with `src/data/` and `data/`, and update the "Last updated" line.
 - `dist/`: generated output, never edit directly.
 

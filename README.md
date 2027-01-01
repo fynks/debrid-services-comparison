@@ -1,5 +1,5 @@
 <div align="center">
-  <h1>⚡ Debrid Services Comparison</h1>
+  <h1>Debrid Services Comparison</h1>
 
   <p>Compare 12 debrid services: pricing, 250+ file hosts, limits, policies, and tools.</p>
 
@@ -27,7 +27,7 @@
 
 ## Table of Contents
 
-<details><summary>👉 Click to expand</summary>
+<details><summary>Click to expand</summary>
 
 - [What are Debrid Services?](#what-are-debrid-services)
   - [Key Benefits](#key-benefits)
@@ -44,13 +44,13 @@
 - [Policies](#policies)
 - [Speed Test](#speed-test)
 - [Tools and Applications](#tools-and-applications)
-  - [🎬 Media Centers \& Streaming Apps](#-media-centers--streaming-apps)
-  - [🔌 Streaming Add-ons](#-streaming-add-ons)
-  - [📚 Media Management \& Automation](#-media-management--automation)
-  - [📥 Download Managers](#-download-managers)
-  - [🌐 Browser Extensions](#-browser-extensions)
-  - [📱 Mobile Applications](#-mobile-applications)
-  - [🔧 Proxy \& Infrastructure](#-proxy--infrastructure)
+  - [Media Centers \& Streaming Apps](#media-centers--streaming-apps)
+  - [Streaming Add-ons](#streaming-add-ons)
+  - [Media Management \& Automation](#media-management--automation)
+  - [Download Managers](#download-managers)
+  - [Browser Extensions](#browser-extensions)
+  - [Mobile Applications](#mobile-applications)
+  - [Proxy \& Infrastructure](#proxy--infrastructure)
 - [Community Resources](#community-resources)
   - [Reddit Communities](#reddit-communities)
   - [Guides](#guides)
@@ -65,7 +65,7 @@
 
 ## What are Debrid Services?
 
-Debrid ("multi-hoster") services sit between you and hundreds of file hosts for a subscription. You hand over a link, torrent, or magnet; they hand back a direct download or stream link — fetched on demand or served from cache. Speed, cache coverage, and restrictions depend on the service, plan, host, and source.
+Debrid ("multi-hoster") services sit between you and hundreds of file hosts for a subscription. You hand over a link, torrent, or magnet; they hand back a direct download or stream link, fetched on demand or served from cache. Speed, cache coverage, and restrictions depend on the service, plan, host, and source.
 
 ### Key Benefits
 
@@ -103,14 +103,14 @@ Debrid ("multi-hoster") services sit between you and hundreds of file hosts for 
 
 | Your Priority | Recommended Service | See Details |
 |:-------------|:-------------------|:-----------|
-|**🏆 Best Overall / Stremio + Kodi** | **Premiumize** | [→ Pricing](#pricing-comparison) |
+|**Best Overall / Stremio + Kodi** | **Premiumize** | [→ Pricing](#pricing-comparison) |
 |**Lowest Price** | World-Debrid | [→ Pricing](#pricing-comparison) |
 |**Usenet + Torrents** | Premiumize / TorBox Pro | [→ Usenet support](#usenet-support) |
 |**Maximum Hosts** | TorBox | [→ File Hosts](#available-hosts) |
 |**Persistent cloud storage** | Premiumize | [→ Pricing](#pricing-comparison) |
 |**Try Before Buy** | See [pricing](#pricing-comparison) | [→ Pricing](#pricing-comparison) |
 |**Plex/Jellyfin Setup** | Premiumize | [→ Media Tools](#tools-and-applications) |
-|**Legacy Cache / Niche Content** | Real-Debrid ⚠️ | [→ RD Warning](#real-debrid-2026-changes) |
+|**Legacy Cache / Niche Content** | Real-Debrid | [→ RD Warning](#real-debrid-2026-changes) |
 
 
 <a id="torbox-note"></a>
@@ -118,7 +118,7 @@ Debrid ("multi-hoster") services sit between you and hundreds of file hosts for 
 > **Warning:** TorBox's Terms prohibit account/API-key sharing, and the service has had multiple outages. Review the current [Terms](https://torbox.app/policies/terms) and [status page](https://status.torbox.app/) before subscribing or renewing.
 
 <details>
-<summary><strong>🤔 Not sure? Choose by your situation</strong></summary>
+<summary><strong>Not sure? Choose by your situation</strong></summary>
 
 <br>
 
@@ -131,7 +131,7 @@ Debrid ("multi-hoster") services sit between you and hundreds of file hosts for 
 - ✅ You want a 30-day recurring plan listed at €2.99 or a one-time 30-day plan at €3.99
 - ✅ You want to try the 7-day free offer (SMS verification; new members; fair-use limits apply)
 
-**Choose Real-Debrid if (⚠️ with caution):**
+**Choose Real-Debrid if (with caution):**
 - ✅ You need legacy cache depth for older/niche content
 - ✅ You're already subscribed and some 1080p content still works
 - ❌ **Not recommended** as a primary service - copyright filtering blocks 50-70% of cached content as of June 2026
@@ -159,11 +159,11 @@ Debrid ("multi-hoster") services sit between you and hundreds of file hosts for 
  - Compare **[pricing](#pricing-comparison)** and **[host support](#available-hosts)**
 
 #### 2. **Sign up**
- - Create an account and copy your API key — most tools need it
+ - Create an account and copy your API key. Most tools need it
  - Payment methods and activation times vary by provider
 
 #### 3. **Start using it**
- - Add links or torrents from the web UI, a **[browser extension](#-browser-extensions)**, or a **[media tool](#tools-and-applications)**
+ - Add links or torrents from the web UI, a **[browser extension](#browser-extensions)**, or a **[media tool](#tools-and-applications)**
  - Cached items are ready immediately; everything else depends on the service and source
 
 > [!TIP]
@@ -213,7 +213,7 @@ Prices change often. Check the provider's official page for the current offer, V
 
 Current prices live on the providers' own sites:
 
-<details><summary>👉 Click to expand</summary>
+<details><summary>Click to expand</summary>
 
 | **Service** | **Official Pricing Page**                                                  |
 | :---------- | :------------------------------------------------------------------------- |
@@ -271,7 +271,7 @@ Published slots, size caps, traffic caps, and IP rules. "Not stated" means no fi
 
 <div align="center">
 
-> **💡 Tip:** The [**web app ↗**](https://debridcompare.pages.dev) adds search, filters, and side-by-side comparison.
+> **Tip:** The [**web app ↗**](https://debridcompare.pages.dev) adds search, filters, and side-by-side comparison.
 
 </div><br>
 
@@ -289,7 +289,7 @@ Rapidgator may appear as supported for TorBox, but it is frequently marked offli
 Every supported host, with a checkmark for each service that handles it.
 
 <details>
-<summary><strong>👉 Show the full list</strong></summary><br>
+<summary><strong>Show the full list</strong></summary><br>
 
 
 | **Service Name** | **TorBox** | **Premiumize** | **AllDebrid** | **Deepbrid** | **Real-Debrid** | **High-Way** | **Mega-Debrid** | **Debrid-Link** | **LinkSnappy** | **World-Debrid** | **Torrin** | **Cocoleech** |
@@ -589,7 +589,7 @@ Every supported host, with a checkmark for each service that handles it.
 
 ### Usenet Support
 
-Usenet runs on its own network — no peers, no seeding. Speed, completion, retention, and logging depend on the news provider, your plan, and the articles requested.
+Usenet runs on its own network, with no peers and no seeding. Speed, completion, retention, and logging depend on the news provider, your plan, and the articles requested.
 
 | Service | AllDebrid | TorBox | Premiumize | Real-Debrid | Debrid-Link | LinkSnappy | Mega-Debrid | Deepbrid | High-Way | World-Debrid | Torrin | Cocoleech |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -602,13 +602,13 @@ Usenet runs on its own network — no peers, no seeding. Speed, completion, rete
 
 > Support varies. Some services exclude adult content for legal/policy reasons.
 
-👉 [See Detailed Adult Host Support](./Adult-hosts.md)
+[See Detailed Adult Host Support](./Adult-hosts.md)
 
 ---
 
 ### Live Status
 
-Hosts go up and down constantly — these are the official status pages.
+Hosts go up and down constantly. These are the official status pages.
 
 | **Service**     | **Live Host Status Page**                                                         |
 | :-------------- | :-------------------------------------------------------------------------------- |
@@ -636,7 +636,7 @@ Hosts go up and down constantly — these are the official status pages.
 
 ## Policies
 
-Official *Terms*, *Privacy*, *Refund*, and *Support* pages — the source of truth. Refund rules differ by provider, so read the current policy before you pay.
+Links to each service's official Terms, Privacy, Refund, and Support pages. Refund rules differ by provider, so read the current policy before you pay.
 
 | **Service** | **Terms** | **Privacy** | **Refund Policy** | **Support/Contact** |
 | ----------- | --------- | --------- | ----------------- | ------------------- |
@@ -683,7 +683,7 @@ Test straight from each provider's own servers:
 ### Run your own test
 
 <details>
-<summary>👉 Click to expand</summary>
+<summary>Click to expand</summary>
 
 
 1. **Choose a common test file** (e.g., a Linux ISO or public benchmark file) available on multiple hosts.
@@ -709,15 +709,15 @@ Test straight from each provider's own servers:
 
 > [!TIP]
 > **New to debrid tools?** Start with:
-> - 🎬 **Stremio** + **Comet** or **AIOStreams** for easy streaming
-> - 📦 **Debrid Media Manager** for library organization
-> - 🌐 **Browser extensions** for quick link unrestricting
-> - 🏠 **DUMB** for a full self-hosted debrid media server stack
-> - 🔁 **Riven** for automated Plex/Jellyfin library management
+> - **Stremio** + **Comet** or **AIOStreams** for easy streaming
+> - **Debrid Media Manager** for library organization
+> - **Browser extensions** for quick link unrestricting
+> - **DUMB** for a full self-hosted debrid media server stack
+> - **Riven** for automated Plex/Jellyfin library management
 >
 ---
 
-### 🎬 Media Centers & Streaming Apps
+### Media Centers & Streaming Apps
 
 *Main frontends for watching debrid content*
 
@@ -731,7 +731,7 @@ Test straight from each provider's own servers:
 
 <br>
 
-### 🔌 Streaming Add-ons
+### Streaming Add-ons
 
 *Stream straight into Stremio and other players*
 
@@ -748,7 +748,7 @@ Test straight from each provider's own servers:
 
 <br>
 
-### 📚 Media Management & Automation
+### Media Management & Automation
 
 *Organize and automate your library*
 
@@ -766,7 +766,7 @@ Test straight from each provider's own servers:
 
 <br>
 
-### 📥 Download Managers
+### Download Managers
 
 *Automate and manage your debrid downloads*
 
@@ -780,7 +780,7 @@ Test straight from each provider's own servers:
 
 <br>
 
-### 🌐 Browser Extensions
+### Browser Extensions
 
 *Unrestrict links without leaving the browser*
 
@@ -794,7 +794,7 @@ Test straight from each provider's own servers:
 
 <br>
 
-### 📱 Mobile Applications
+### Mobile Applications
 
 *Access your debrid service on the go*
 
@@ -811,7 +811,7 @@ Test straight from each provider's own servers:
 
 <br>
 
-### 🔧 Proxy & Infrastructure
+### Proxy & Infrastructure
 
 *Self-hosting and infrastructure tools*
 
@@ -893,7 +893,7 @@ For questions, corrections, and broken links, use the subreddits below or the pr
 <details>
 <summary><strong>What exactly is a debrid service?</strong></summary>
 
-A **debrid service** (also called a "multi-hoster") is a paid middleman between you and file hosts or torrent swarms. Submit a supported link or magnet, get back a direct download or stream link — served from cache or fetched on demand. That can skip host-side waits, but nothing is guaranteed: speed, cache coverage, ads, and limits vary by service, plan, host, and source.
+A debrid service (also called a "multi-hoster") is a paid middleman between you and file hosts or torrent swarms. Submit a supported link or magnet, get back a direct download or stream link, served from cache or fetched on demand. That can skip host-side waits, but nothing is guaranteed: speed, cache coverage, ads, and limits vary by service, plan, host, and source.
 
 </details>
 
@@ -904,7 +904,7 @@ A **debrid service** (also called a "multi-hoster") is a paid middleman between 
 
 See [Choosing the Right Service](#choosing-the-right-service).
 
-> ⚠️ **Real-Debrid:** copyright filtering has cut its cache, and its terms require personal use with no account or link sharing. See [2026 changes](#real-debrid-2026-changes), the [official terms](https://real-debrid.com/terms), and the [TorBox note](#torbox-note).
+> **Real-Debrid:** copyright filtering has cut its cache, and its terms require personal use with no account or link sharing. See [2026 changes](#real-debrid-2026-changes), the [official terms](https://real-debrid.com/terms), and the [TorBox note](#torbox-note).
 
 </details>
 
@@ -913,9 +913,9 @@ See [Choosing the Right Service](#choosing-the-right-service).
 ### Real-Debrid: 2026 changes
 
 <details>
-<summary><strong>⚠️ What's happening with Real-Debrid in 2026?</strong></summary>
+<summary><strong>What's happening with Real-Debrid in 2026?</strong></summary>
 
-Since May 2026, Real-Debrid has run a **keyword-based content filter** that blocks cached files whose names contain common release tags (WEB-DL, WEBDL, WEBRip, AMZN, NF, CR, YTS, RARBG, and others). In Stremio, Kodi, and other apps this shows up as "File was removed from debrid service due to copyright infringement".
+Since May 2026, Real-Debrid has run a keyword-based content filter that blocks cached files whose names contain common release tags (WEB-DL, WEBDL, WEBRip, AMZN, NF, CR, YTS, RARBG, and others). In Stremio, Kodi, and other apps this shows up as "File was removed from debrid service due to copyright infringement".
 
 **Key facts (sourced from [TorrentFreak](https://torrentfreak.com/real-debrids-renewed-piracy-crackdown-follows-corporate-restructuring/), Reddit communities, and RD's own statements):**
 
@@ -930,7 +930,7 @@ Since May 2026, Real-Debrid has run a **keyword-based content filter** that bloc
 
 **Current state (June 2026):** Real-Debrid still works for some content (particularly 1080p non-WEB releases and older/niche cache), but its reliability for mainstream streaming is severely degraded.
 
-**Current alternatives:** **Premiumize** (strong hosters/seeders, Usenet, 1TB cloud storage) is the most commonly recommended replacement on Reddit and community guides. **AllDebrid** is a popular budget alternative. Some power users run multiple services in parallel for redundancy.
+**Current alternatives:** Premiumize (strong hosters/seeders, Usenet, 1TB cloud storage) is the most commonly recommended replacement on Reddit and community guides. AllDebrid is a popular budget alternative. Some power users run multiple services in parallel for redundancy.
 
 </details>
 
@@ -982,7 +982,7 @@ Usenet runs separately from torrents: no peers, no seeding. Worth considering wh
 <details>
 <summary><strong>What is torrent caching / "instant" availability?</strong></summary>
 
-Cached items come back immediately. Uncached ones have to be fetched first, so completion time and availability vary by provider, plan, and content. An add-on’s **⚡** marker is that add-on's own indicator, not a guarantee of availability or instant playback. Real-Debrid's cache coverage has been significantly reduced by its ongoing copyright filter.
+Cached items come back immediately. Uncached ones have to be fetched first, so completion time and availability vary by provider, plan, and content. An add-on’s ⚡ marker is that add-on's own indicator, not a guarantee of availability or instant playback. Real-Debrid's cache coverage has been significantly reduced by its ongoing copyright filter.
 
 </details>
 
@@ -1025,7 +1025,7 @@ Yes. The most common setup:
 3. Point Plex or Jellyfin at the mounted directory as a local media library
 4. Optionally use **Riven** or **CLI-Debrid** for automated Sonarr/Radarr-style library management with symlinks
 
-Your media server streams from the mount — nothing sits on your own drives.
+Your media server streams from the mount. Nothing sits on your own drives.
 
 </details>
 
@@ -1038,7 +1038,7 @@ Policies vary by service:
 
 - **TorBox** - See the [central terms and downtime note](#torbox-note) and review its current [Terms](https://torbox.app/policies/terms).
 - **Real-Debrid** ❌ - Terms say the account is for personal use, connections are recorded to detect sharing, and account/generated-link sharing may lead to suspension ([official Terms](https://real-debrid.com/terms))
-- **AllDebrid / Premiumize / Debrid-Link** ⚠️ - Check each service's current Terms of Service
+- **AllDebrid / Premiumize / Debrid-Link** - Check each service's current Terms of Service
 
 </details>
 
@@ -1088,18 +1088,18 @@ Refund terms differ and are conditional. For example, the linked official polici
 ## Disclaimer
 
 > [!IMPORTANT]
-> This is an **independent, community-maintained comparison guide**. We are not affiliated with any debrid service.
+> This is an independent, community-maintained comparison guide. We are not affiliated with any debrid service.
 
 Keep in mind:
 
-- **Services change often**: pricing, host support, refunds, and features move constantly — check official sites before buying.
+- **Services change often**: pricing, host support, refunds, and features move constantly. Check official sites before buying.
 - **Final cost may vary**: exchange rates, regional taxes, and payment fees can change what you actually pay.
 - **Data accuracy**: community-sourced; uptime and feature availability are not guaranteed.
 - **Use your own judgment**: test with a short-term plan before committing.
-- **Not legal advice**: laws vary by jurisdiction — review local law and the provider's terms.
+- **Not legal advice**: laws vary by jurisdiction. Review local law and the provider's terms.
 
 > [!IMPORTANT]
-> **This is an open-source, community-maintained guide. It does not endorse or promote unauthorized file sharing.**
+> This is an open-source, community-maintained guide. It does not endorse or promote unauthorized file sharing.
 
 <div align="right">
 
@@ -1111,7 +1111,7 @@ Keep in mind:
 
 ## Contributing
 
-**Found something wrong? Fix it — or open an issue.**
+Found something wrong? Fix it or open an issue.
 
 Useful contributions:
 
@@ -1124,7 +1124,7 @@ Useful contributions:
 
 > All PRs are checked against official sources before merging.
 
-**[📖 See Contribution Guidelines →](./CONTRIBUTING.md)**
+**[See Contribution Guidelines →](./CONTRIBUTING.md)**
 
 <div align="right">
 
@@ -1138,7 +1138,7 @@ Useful contributions:
 
 ## Support This Project
 
-> ✨ This guide is **free, open-source, and community-run**. Stars and corrections keep it maintained. Some links below are referrals — if you sign up through one, the project may earn a small benefit. The provider sets the price; taxes, payment fees, and currency conversion may still apply.
+> This guide is free, open-source, and community-run. Stars and corrections keep it maintained. Some links below are referrals. If you sign up through one, the project may earn a small benefit. The provider sets the price; taxes, payment fees, and currency conversion may still apply.
 
 | Service     | Referral Link                                           | Direct Signup                                                    |
 | :---------- | :------------------------------------------------------ | :--------------------------------------------------------------- |
